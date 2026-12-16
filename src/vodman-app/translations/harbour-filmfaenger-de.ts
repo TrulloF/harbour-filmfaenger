@@ -230,19 +230,19 @@
         <translation>Drücke auf den Knopf um es erneut zu versuchen</translation>
     </message>
     <message id="nofification-download-ytdl-update-available-summary">
-        <location filename="../qml/harbour-filmfaenger.qml" line="144"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="163"/>
         <source>Update available</source>
         <oldsource>%1 update available</oldsource>
         <translation>Update verfügbar</translation>
     </message>
     <message id="nofification-ytdl-update-available-body">
-        <location filename="../qml/harbour-filmfaenger.qml" line="147"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="166"/>
         <source>%1 version %2 available</source>
         <oldsource>youtube-dl version %1 available</oldsource>
         <translation>%1 Version %2 verfügbar</translation>
     </message>
     <message id="nofification-ytdl-update-available-action">
-        <location filename="../qml/harbour-filmfaenger.qml" line="152"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="171"/>
         <source>Update</source>
         <oldsource>Update youtube-dl</oldsource>
         <translation>Aktualisieren</translation>
@@ -640,47 +640,152 @@
         <source>Tags {title} {id} {formatid} will be substituded from the VOD&apos;s meta data.</source>
         <translation>Die Platzhalter {title} {id} {formatid} werden durch Werte aus den Video Metadaten ersetzt.</translation>
     </message>
+    <message id="settings-deno-header">
+        <location filename="../qml/pages/SettingsPage.qml" line="336"/>
+        <source>YouTube</source>
+        <translation>YouTube</translation>
+    </message>
+    <message id="settings-deno-explain">
+        <location filename="../qml/pages/SettingsPage.qml" line="348"/>
+        <source>YouTube downloads need an add-on (Deno). Without it the better qualities are often missing and downloads can fail. It is a one-time download of about 41 MB and takes about 90 MB on the phone.</source>
+        <translation>YouTube-Downloads brauchen eine Zusatzkomponente (Deno). Ohne sie fehlen oft die besseren Qualitäten, und Downloads können fehlschlagen. Sie wird einmalig heruntergeladen (etwa 41 MB) und belegt etwa 90 MB auf dem Telefon.</translation>
+    </message>
+    <message id="settings-deno-state-update">
+        <location filename="../qml/pages/SettingsPage.qml" line="362"/>
+        <source>Add-on installed (version %1). A newer version is available.</source>
+        <translation>Zusatzkomponente installiert (Version %1). Eine neuere Version ist verfügbar.</translation>
+    </message>
+    <message id="settings-deno-state-ready">
+        <location filename="../qml/pages/SettingsPage.qml" line="364"/>
+        <source>Add-on installed (version %1).</source>
+        <translation>Zusatzkomponente installiert (Version %1).</translation>
+    </message>
+    <message id="settings-deno-state-downloading">
+        <location filename="../qml/pages/SettingsPage.qml" line="367"/>
+        <source>Downloading the add-on… %1 %</source>
+        <translation>Zusatzkomponente wird heruntergeladen… %1 %</translation>
+    </message>
+    <message id="settings-deno-state-installing">
+        <location filename="../qml/pages/SettingsPage.qml" line="370"/>
+        <source>Installing the add-on…</source>
+        <translation>Zusatzkomponente wird installiert…</translation>
+    </message>
+    <message id="settings-deno-state-missing">
+        <location filename="../qml/pages/SettingsPage.qml" line="373"/>
+        <source>Add-on not installed.</source>
+        <translation>Zusatzkomponente nicht installiert.</translation>
+    </message>
+    <message id="settings-deno-error">
+        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
+        <source>Something went wrong: %1</source>
+        <translation>Etwas ist schiefgegangen: %1</translation>
+    </message>
+    <message id="settings-deno-button-stop">
+        <location filename="../qml/pages/SettingsPage.qml" line="405"/>
+        <source>Stop</source>
+        <translation>Anhalten</translation>
+    </message>
+    <message id="settings-deno-button-update">
+        <location filename="../qml/pages/SettingsPage.qml" line="408"/>
+        <source>Update add-on</source>
+        <translation>Zusatzkomponente aktualisieren</translation>
+    </message>
+    <message id="settings-deno-button-install">
+        <location filename="../qml/pages/SettingsPage.qml" line="411"/>
+        <source>Install add-on</source>
+        <translation>Zusatzkomponente installieren</translation>
+    </message>
+    <message id="settings-deno-button-remove">
+        <location filename="../qml/pages/SettingsPage.qml" line="427"/>
+        <source>Remove add-on</source>
+        <translation>Zusatzkomponente entfernen</translation>
+    </message>
+    <message id="settings-login-header">
+        <location filename="../qml/pages/SettingsPage.qml" line="433"/>
+        <source>Signing in to websites</source>
+        <translation>Bei Webseiten anmelden</translation>
+    </message>
+    <message id="settings-login-explain">
+        <location filename="../qml/pages/SettingsPage.qml" line="443"/>
+        <source>Some videos are only available when you are signed in, for example age-restricted or private ones. Filmfänger can use the sign-in from the Sailfish Browser for them.</source>
+        <translation>Manche Videos gibt es nur, wenn du angemeldet bist, zum Beispiel altersbeschränkte oder private. Filmfänger kann dafür deine Anmeldung aus dem Sailfish-Browser verwenden.</translation>
+    </message>
+    <message id="settings-login-browser">
+        <location filename="../qml/pages/SettingsPage.qml" line="448"/>
+        <source>Use sign-in from the Sailfish Browser</source>
+        <translation>Anmeldung aus dem Sailfish-Browser verwenden</translation>
+    </message>
+    <message id="settings-login-browser-desc">
+        <location filename="../qml/pages/SettingsPage.qml" line="451"/>
+        <source>First sign in to the website in the Sailfish Browser, then close the browser. Filmfänger then downloads as you.</source>
+        <translation>Melde dich zuerst im Sailfish-Browser bei der Webseite an und schließe dann den Browser. Filmfänger lädt danach mit deiner Anmeldung herunter.</translation>
+    </message>
+    <message id="settings-login-browser-missing">
+        <location filename="../qml/pages/SettingsPage.qml" line="453"/>
+        <source>The Sailfish Browser has not been used yet.</source>
+        <translation>Der Sailfish-Browser wurde noch nicht benutzt.</translation>
+    </message>
+    <message id="settings-login-file">
+        <location filename="../qml/pages/SettingsPage.qml" line="462"/>
+        <source>Use a cookie file (for experts)</source>
+        <translation>Cookie-Datei verwenden (für Fortgeschrittene)</translation>
+    </message>
+    <message id="settings-login-file-desc">
+        <location filename="../qml/pages/SettingsPage.qml" line="464"/>
+        <source>A cookies.txt file exported on the computer with a browser add-on.</source>
+        <translation>Eine cookies.txt-Datei, die am Computer mit einem Browser-Add-on exportiert wurde.</translation>
+    </message>
+    <message id="settings-login-file-label">
+        <location filename="../qml/pages/SettingsPage.qml" line="473"/>
+        <source>Cookie file</source>
+        <translation>Cookie-Datei</translation>
+    </message>
+    <message id="settings-login-file-choose">
+        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
+        <source>Choose</source>
+        <translation>Auswählen</translation>
+    </message>
     <message id="settings-ytdl-downloading">
-        <location filename="../qml/pages/SettingsPage.qml" line="356"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="511"/>
         <source>Update is being downloaded</source>
         <oldsource>%1 is being downloaded</oldsource>
         <translation>Update wird heruntergeladen</translation>
     </message>
     <message id="settings-ytdl-unavailable">
-        <location filename="../qml/pages/SettingsPage.qml" line="360"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="515"/>
         <source>Update is not available</source>
         <oldsource>%1 is not available</oldsource>
         <translation>Kein Update vorhanden</translation>
     </message>
     <message id="settings-ytdl-version">
-        <location filename="../qml/pages/SettingsPage.qml" line="363"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="518"/>
         <source>%1 version %2</source>
         <translation>%1 Version %2</translation>
     </message>
     <message id="settings-ytdl-update-available">
-        <location filename="../qml/pages/SettingsPage.qml" line="375"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="530"/>
         <source>%1 version %2 is available for update</source>
         <oldsource>%1 version %1 is available for update</oldsource>
         <translation>%1 Version %2 verfügbar</translation>
     </message>
     <message id="settings-ytdl-update">
-        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="541"/>
         <source>Update</source>
         <translation>Aktualisieren</translation>
     </message>
     <message id="settings-ytdl-use-part-files-text">
-        <location filename="../qml/pages/SettingsPage.qml" line="398"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="553"/>
         <source>Use .part files</source>
         <translation>Download mit .part-Dateien</translation>
     </message>
     <message id="settings-ytdl-use-part-files-desc">
-        <location filename="../qml/pages/SettingsPage.qml" line="400"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="555"/>
         <source>Partial download files are used by default to keep track of download progress. With the setting off, video data is written directly to the target file. Some downloads will only succeed with this setting turned off.</source>
         <oldsource>Partial download files are used by default to keep track of download progress. With the setting off, output is written directly to the target file. Some downloads will only succeed with this setting turned off.</oldsource>
         <translation>Die .part-Dateien werden genutzt, um den Fortschritt eines Downloads festzuhalten. Wenn diese Einstellung deaktiviert ist, werden die VOD-Daten direkt in die Zieldatei geschrieben. Mache Downloads gelingen nur, wenn diese Einstellung deaktiviert ist.</translation>
     </message>
     <message id="settings-page-header">
-        <location filename="../qml/pages/SettingsPage.qml" line="436"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="591"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>

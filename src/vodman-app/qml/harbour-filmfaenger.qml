@@ -86,6 +86,21 @@ ApplicationWindow {
         }
     }
 
+    // 0: no cookies, 1: cookies of the Sailfish Browser, 2: cookies.txt file
+    ConfigValue {
+        id: settingCookieSource
+        key: "/cookies/source"
+        defaultValue: 0
+        onValueChanged: _updateYtdlOptions()
+    }
+
+    ConfigValue {
+        id: settingCookieFile
+        key: "/cookies/file"
+        defaultValue: ""
+        onValueChanged: _updateYtdlOptions()
+    }
+
     ConfigValue {
         id: settingPreferHwCodecs
         key: "/format/prefer-hw-codecs"
@@ -104,6 +119,10 @@ ApplicationWindow {
 
     Component.onCompleted: {
         YTDL.cacheDirectory = StandardPaths.cache + "/youtube-dl/cache"
+        _updateYtdlOptions()
+        if (Deno.status === Deno.StatusReady && YTDLDownloader.isOnline) {
+            Deno.checkForUpdate()
+        }
         YTDL.ytdlVerbose = debugApp.value
         YTDLDownloader.isUpdateAvailableChanged.connect(_ytdlUpdateAvailableChanged)
         _setMode()
@@ -158,6 +177,34 @@ ApplicationWindow {
     }
 
 
+
+    function _updateYtdlOptions() {
+        var options = []
+        if (Deno.status === Deno.StatusReady) {
+            // YouTube needs a JavaScript runtime for its player code
+            options.push("--js-runtimes", "deno:" + Deno.path)
+        }
+        switch (settingCookieSource.value) {
+        case 1:
+            // The Sailfish Browser is Gecko based: yt-dlp reads its
+            // cookies.sqlite like a Firefox profile.
+            options.push("--cookies-from-browser", "firefox:" + App.browserProfile)
+            break
+        case 2:
+            if (settingCookieFile.value) {
+                options.push("--cookies", settingCookieFile.value)
+            }
+            break
+        }
+        console.debug("yt-dlp options: " + options.join(" "))
+        YTDL.customYtdlOptions = options
+        YTDL.clearCache()
+    }
+
+    Connections {
+        target: Deno
+        onStatusChanged: _updateYtdlOptions()
+    }
 
     function _setYtdlPath() {
         if (YTDLDownloader.downloadStatus === YTDLDownloader.StatusReady) {

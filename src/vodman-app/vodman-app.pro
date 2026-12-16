@@ -1,6 +1,6 @@
 # known to qmake
 VER_MAJ = 0
-VER_MIN = 1
+VER_MIN = 2
 VER_PAT = 1
 
 VERSION = $${VER_MAJ}.$${VER_MIN}.$${VER_PAT}
@@ -69,7 +69,8 @@ SOURCES += harbour-filmfaenger.cpp \
     VMQuickVodPlaylistDownload.cpp \
     VMQuickVodPlaylistDownloadModel.cpp \
     VMApp.cpp \
-    VMQuickConfigValue.cpp
+    VMQuickConfigValue.cpp \
+    FFDenoInstaller.cpp
 
 
 
@@ -77,7 +78,8 @@ HEADERS += \
     VMQuickVodPlaylistDownload.h \
     VMQuickVodPlaylistDownloadModel.h \
     VMApp.h \
-    VMQuickConfigValue.h
+    VMQuickConfigValue.h \
+    FFDenoInstaller.h
 
 
 

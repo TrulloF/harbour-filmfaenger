@@ -332,6 +332,161 @@ Page {
         }
 
         SectionHeader {
+            //% "YouTube"
+            text: qsTrId("settings-deno-header")
+            visible: Deno.supported
+        }
+
+        Label {
+            x: Theme.horizontalPageMargin
+            width: parent.width - 2*x
+            visible: Deno.supported
+            wrapMode: Text.WordWrap
+            font.pixelSize: Theme.fontSizeSmall
+            color: Theme.secondaryHighlightColor
+            //% "YouTube downloads need an add-on (Deno). Without it the better qualities are often missing and downloads can fail. It is a one-time download of about 41 MB and takes about 90 MB on the phone."
+            text: qsTrId("settings-deno-explain")
+        }
+
+        Label {
+            x: Theme.horizontalPageMargin
+            width: parent.width - 2*x
+            visible: Deno.supported
+            wrapMode: Text.WordWrap
+            color: Theme.highlightColor
+            text: {
+                switch (Deno.status) {
+                case Deno.StatusReady:
+                    return Deno.updateAvailable
+                            //% "Add-on installed (version %1). A newer version is available."
+                            ? qsTrId("settings-deno-state-update").arg(Deno.version)
+                            //% "Add-on installed (version %1)."
+                            : qsTrId("settings-deno-state-ready").arg(Deno.version)
+                case Deno.StatusDownloading:
+                    //% "Downloading the add-on… %1 %"
+                    return qsTrId("settings-deno-state-downloading").arg(Math.round(100 * Deno.progress))
+                case Deno.StatusInstalling:
+                    //% "Installing the add-on…"
+                    return qsTrId("settings-deno-state-installing")
+                default:
+                    //% "Add-on not installed."
+                    return qsTrId("settings-deno-state-missing")
+                }
+            }
+        }
+
+        Label {
+            x: Theme.horizontalPageMargin
+            width: parent.width - 2*x
+            visible: Deno.supported && !!Deno.error
+            wrapMode: Text.WordWrap
+            font.pixelSize: Theme.fontSizeSmall
+            color: Theme.errorColor
+            //% "Something went wrong: %1"
+            text: qsTrId("settings-deno-error").arg(Deno.error)
+        }
+
+        ProgressBar {
+            width: parent.width
+            visible: Deno.supported && Deno.status === Deno.StatusDownloading
+            minimumValue: 0
+            maximumValue: 1
+            value: Deno.progress
+        }
+
+        Button {
+            anchors.horizontalCenter: parent.horizontalCenter
+            visible: Deno.supported && Deno.status !== Deno.StatusInstalling
+                     && !(Deno.status === Deno.StatusReady && !Deno.updateAvailable)
+            text: {
+                switch (Deno.status) {
+                case Deno.StatusDownloading:
+                    //% "Stop"
+                    return qsTrId("settings-deno-button-stop")
+                case Deno.StatusReady:
+                    //% "Update add-on"
+                    return qsTrId("settings-deno-button-update")
+                default:
+                    //% "Install add-on"
+                    return qsTrId("settings-deno-button-install")
+                }
+            }
+            onClicked: {
+                if (Deno.status === Deno.StatusDownloading) {
+                    Deno.cancel()
+                } else {
+                    Deno.download()
+                }
+            }
+        }
+
+        Button {
+            anchors.horizontalCenter: parent.horizontalCenter
+            visible: Deno.supported && Deno.status === Deno.StatusReady
+            //% "Remove add-on"
+            text: qsTrId("settings-deno-button-remove")
+            onClicked: Deno.remove()
+        }
+
+        SectionHeader {
+            //% "Signing in to websites"
+            text: qsTrId("settings-login-header")
+        }
+
+        Label {
+            x: Theme.horizontalPageMargin
+            width: parent.width - 2*x
+            wrapMode: Text.WordWrap
+            font.pixelSize: Theme.fontSizeSmall
+            color: Theme.secondaryHighlightColor
+            //% "Some videos are only available when you are signed in, for example age-restricted or private ones. Filmfänger can use the sign-in from the Sailfish Browser for them."
+            text: qsTrId("settings-login-explain")
+        }
+
+        TextSwitch {
+            //% "Use sign-in from the Sailfish Browser"
+            text: qsTrId("settings-login-browser")
+            description: App.browserProfileExists
+                         //% "First sign in to the website in the Sailfish Browser, then close the browser. Filmfänger then downloads as you."
+                         ? qsTrId("settings-login-browser-desc")
+                         //% "The Sailfish Browser has not been used yet."
+                         : qsTrId("settings-login-browser-missing")
+            enabled: App.browserProfileExists
+            checked: settingCookieSource.value === 1
+            automaticCheck: false
+            onClicked: settingCookieSource.value = settingCookieSource.value === 1 ? 0 : 1
+        }
+
+        TextSwitch {
+            //% "Use a cookie file (for experts)"
+            text: qsTrId("settings-login-file")
+            //% "A cookies.txt file exported on the computer with a browser add-on."
+            description: qsTrId("settings-login-file-desc")
+            checked: settingCookieSource.value === 2
+            automaticCheck: false
+            onClicked: settingCookieSource.value = settingCookieSource.value === 2 ? 0 : 2
+        }
+
+        ValueButton {
+            visible: settingCookieSource.value === 2
+            //% "Cookie file"
+            label: qsTrId("settings-login-file-label")
+            //% "Choose"
+            value: settingCookieFile.value ? settingCookieFile.value : qsTrId("settings-login-file-choose")
+            onClicked: pageStack.push(cookieFilePicker)
+        }
+
+        Component {
+            id: cookieFilePicker
+            FilePickerPage {
+                nameFilters: [ "*.txt" ]
+                onSelectedContentPropertiesChanged: {
+                    settingCookieFile.value = selectedContentProperties.filePath
+                }
+            }
+        }
+
+        SectionHeader {
             text: YTDLDownloader.ytdlName
         }
 

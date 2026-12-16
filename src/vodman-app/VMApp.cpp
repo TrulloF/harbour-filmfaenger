@@ -25,6 +25,7 @@
 #include "VMYTDL.h"
 
 #include <QDesktopServices>
+#include <QDir>
 #include <QFileInfo>
 #include <QProcess>
 #include <QUrl>
@@ -50,4 +51,14 @@ VMApp::playVideo(const QString& filePath) const {
         return;
     }
     QDesktopServices::openUrl(QUrl(url));
+}
+
+QString
+VMApp::browserProfile() const {
+    return QDir::homePath() + QStringLiteral("/.local/share/org.sailfishos/browser/.mozilla");
+}
+
+bool
+VMApp::browserProfileExists() const {
+    return QFileInfo::exists(browserProfile() + QStringLiteral("/cookies.sqlite"));
 }

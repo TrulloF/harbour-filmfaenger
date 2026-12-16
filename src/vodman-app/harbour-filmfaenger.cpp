@@ -34,6 +34,7 @@
 #include "VMQuickYTDLDownloader.h"
 #include "VMYTDL.h"
 #include "VMQuickConfigValue.h"
+#include "FFDenoInstaller.h"
 
 static QObject *vmAppProvider(QQmlEngine *, QJSEngine *)
 {
@@ -43,6 +44,11 @@ static QObject *vmAppProvider(QQmlEngine *, QJSEngine *)
 static QObject *vmQuickYTDLDownloadProvider(QQmlEngine *, QJSEngine *)
 {
     return new VMQuickYTDLDownloader();
+}
+
+static QObject *ffDenoProvider(QQmlEngine *, QJSEngine *)
+{
+    return new FFDenoInstaller();
 }
 
 static QObject *vmYTDLProvider(QQmlEngine *, QJSEngine *)
@@ -66,6 +72,7 @@ int main(int argc, char *argv[])
     qmlRegisterType<VMQuickConfigValue>(VODMAN_NAMESPACE, 1, 0, "ConfigValue");
     qmlRegisterUncreatableType<VMVodEnums>(VODMAN_LIB_NAMESPACE, VODMAN_LIB_VERSION_MAJOR, VODMAN_LIB_VERSION_MINOR, "VM", QStringLiteral("wrapper around C++ enums"));
     qmlRegisterSingletonType<VMApp>(VODMAN_NAMESPACE, 1, 0, "App", vmAppProvider);
+    qmlRegisterSingletonType<FFDenoInstaller>(VODMAN_NAMESPACE, 1, 0, "Deno", ffDenoProvider);
     qmlRegisterSingletonType<VMQuickYTDLDownloader>(VODMAN_LIB_NAMESPACE, VODMAN_LIB_VERSION_MAJOR, VODMAN_LIB_VERSION_MINOR, "YTDLDownloader", vmQuickYTDLDownloadProvider);
     qmlRegisterSingletonType<VMYTDL>(VODMAN_LIB_NAMESPACE, VODMAN_LIB_VERSION_MAJOR, VODMAN_LIB_VERSION_MINOR, "YTDL", vmYTDLProvider);
 

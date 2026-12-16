@@ -230,19 +230,19 @@
         <translation>Click the button below to try again</translation>
     </message>
     <message id="nofification-download-ytdl-update-available-summary">
-        <location filename="../qml/harbour-filmfaenger.qml" line="144"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="163"/>
         <source>Update available</source>
         <oldsource>%1 update available</oldsource>
         <translation>Update available</translation>
     </message>
     <message id="nofification-ytdl-update-available-body">
-        <location filename="../qml/harbour-filmfaenger.qml" line="147"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="166"/>
         <source>%1 version %2 available</source>
         <oldsource>youtube-dl version %1 available</oldsource>
         <translation>%1 version %2 available</translation>
     </message>
     <message id="nofification-ytdl-update-available-action">
-        <location filename="../qml/harbour-filmfaenger.qml" line="152"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="171"/>
         <source>Update</source>
         <oldsource>Update youtube-dl</oldsource>
         <translation>Update</translation>
@@ -640,47 +640,152 @@
         <source>Tags {title} {id} {formatid} will be substituded from the VOD&apos;s meta data.</source>
         <translation>Tags {title} {id} {formatid} will be substituded from the VOD&apos;s meta data.</translation>
     </message>
+    <message id="settings-deno-header">
+        <location filename="../qml/pages/SettingsPage.qml" line="336"/>
+        <source>YouTube</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-deno-explain">
+        <location filename="../qml/pages/SettingsPage.qml" line="348"/>
+        <source>YouTube downloads need an add-on (Deno). Without it the better qualities are often missing and downloads can fail. It is a one-time download of about 41 MB and takes about 90 MB on the phone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-deno-state-update">
+        <location filename="../qml/pages/SettingsPage.qml" line="362"/>
+        <source>Add-on installed (version %1). A newer version is available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-deno-state-ready">
+        <location filename="../qml/pages/SettingsPage.qml" line="364"/>
+        <source>Add-on installed (version %1).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-deno-state-downloading">
+        <location filename="../qml/pages/SettingsPage.qml" line="367"/>
+        <source>Downloading the add-on… %1 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-deno-state-installing">
+        <location filename="../qml/pages/SettingsPage.qml" line="370"/>
+        <source>Installing the add-on…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-deno-state-missing">
+        <location filename="../qml/pages/SettingsPage.qml" line="373"/>
+        <source>Add-on not installed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-deno-error">
+        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
+        <source>Something went wrong: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-deno-button-stop">
+        <location filename="../qml/pages/SettingsPage.qml" line="405"/>
+        <source>Stop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-deno-button-update">
+        <location filename="../qml/pages/SettingsPage.qml" line="408"/>
+        <source>Update add-on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-deno-button-install">
+        <location filename="../qml/pages/SettingsPage.qml" line="411"/>
+        <source>Install add-on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-deno-button-remove">
+        <location filename="../qml/pages/SettingsPage.qml" line="427"/>
+        <source>Remove add-on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-login-header">
+        <location filename="../qml/pages/SettingsPage.qml" line="433"/>
+        <source>Signing in to websites</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-login-explain">
+        <location filename="../qml/pages/SettingsPage.qml" line="443"/>
+        <source>Some videos are only available when you are signed in, for example age-restricted or private ones. Filmfänger can use the sign-in from the Sailfish Browser for them.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-login-browser">
+        <location filename="../qml/pages/SettingsPage.qml" line="448"/>
+        <source>Use sign-in from the Sailfish Browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-login-browser-desc">
+        <location filename="../qml/pages/SettingsPage.qml" line="451"/>
+        <source>First sign in to the website in the Sailfish Browser, then close the browser. Filmfänger then downloads as you.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-login-browser-missing">
+        <location filename="../qml/pages/SettingsPage.qml" line="453"/>
+        <source>The Sailfish Browser has not been used yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-login-file">
+        <location filename="../qml/pages/SettingsPage.qml" line="462"/>
+        <source>Use a cookie file (for experts)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-login-file-desc">
+        <location filename="../qml/pages/SettingsPage.qml" line="464"/>
+        <source>A cookies.txt file exported on the computer with a browser add-on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-login-file-label">
+        <location filename="../qml/pages/SettingsPage.qml" line="473"/>
+        <source>Cookie file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-login-file-choose">
+        <location filename="../qml/pages/SettingsPage.qml" line="475"/>
+        <source>Choose</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="settings-ytdl-downloading">
-        <location filename="../qml/pages/SettingsPage.qml" line="356"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="511"/>
         <source>Update is being downloaded</source>
         <oldsource>%1 is being downloaded</oldsource>
         <translation>Update is being downloaded</translation>
     </message>
     <message id="settings-ytdl-unavailable">
-        <location filename="../qml/pages/SettingsPage.qml" line="360"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="515"/>
         <source>Update is not available</source>
         <oldsource>%1 is not available</oldsource>
         <translation>Update is not available</translation>
     </message>
     <message id="settings-ytdl-version">
-        <location filename="../qml/pages/SettingsPage.qml" line="363"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="518"/>
         <source>%1 version %2</source>
         <translation>%1 version %2</translation>
     </message>
     <message id="settings-ytdl-update-available">
-        <location filename="../qml/pages/SettingsPage.qml" line="375"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="530"/>
         <source>%1 version %2 is available for update</source>
         <oldsource>%1 version %1 is available for update</oldsource>
         <translation>%1 version %2 is available for update</translation>
     </message>
     <message id="settings-ytdl-update">
-        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="541"/>
         <source>Update</source>
         <translation>Update</translation>
     </message>
     <message id="settings-ytdl-use-part-files-text">
-        <location filename="../qml/pages/SettingsPage.qml" line="398"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="553"/>
         <source>Use .part files</source>
         <translation></translation>
     </message>
     <message id="settings-ytdl-use-part-files-desc">
-        <location filename="../qml/pages/SettingsPage.qml" line="400"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="555"/>
         <source>Partial download files are used by default to keep track of download progress. With the setting off, video data is written directly to the target file. Some downloads will only succeed with this setting turned off.</source>
         <oldsource>Partial download files are used by default to keep track of download progress. With the setting off, output is written directly to the target file. Some downloads will only succeed with this setting turned off.</oldsource>
         <translation>Partial download files are used by default to keep track of download progress. With the setting off, video data is written directly to the target file. Some downloads will only succeed with this setting turned off.</translation>
     </message>
     <message id="settings-page-header">
-        <location filename="../qml/pages/SettingsPage.qml" line="436"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="591"/>
         <source>Settings</source>
         <translation>Settings</translation>
     </message>

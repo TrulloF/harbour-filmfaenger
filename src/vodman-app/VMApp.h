@@ -32,10 +32,15 @@ class VMApp : public QObject
     Q_OBJECT
     Q_PROPERTY(QString version READ version CONSTANT)
     Q_PROPERTY(QString displayName READ displayName CONSTANT)
+    Q_PROPERTY(QString browserProfile READ browserProfile CONSTANT)
+    Q_PROPERTY(bool browserProfileExists READ browserProfileExists CONSTANT)
 
 public:
     QString version() const;
     QString displayName() const;
+    // Gecko profile of the Sailfish Browser (cookies.sqlite)
+    QString browserProfile() const;
+    bool browserProfileExists() const;
 
     // Opens a downloaded file in Flimmer, or in the default player
     // if Flimmer is not installed.
