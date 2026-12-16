@@ -186,6 +186,15 @@ Page {
             }
         }
 
+        TextSwitch {
+            //% "Prefer hardware-decodable codecs"
+            text: qsTrId("settings-prefer-hw-codecs-text")
+            //% "Picks VP9 or H.264 instead of AV1, so Flimmer can decode the video in hardware."
+            description: qsTrId("settings-prefer-hw-codecs-desc")
+            checked: settingPreferHwCodecs.value
+            onClicked: settingPreferHwCodecs.value = checked
+        }
+
         SectionHeader {
             //% "Location"
             text: qsTrId("settings-save-location-header")

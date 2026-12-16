@@ -41,7 +41,7 @@ CoverBackground {
 
             Image {
                 anchors.fill: parent
-                source: "/usr/share/harbour-vodman/icons/tape.png"
+                source: "/usr/share/harbour-filmfaenger/icons/tape.png"
                 fillMode: Image.PreserveAspectFit
             }
         }

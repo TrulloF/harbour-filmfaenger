@@ -243,6 +243,12 @@ Page {
 //        }
         path = path + "/" + fileName + ".%(ext)s"
 
+        if (settingPreferHwCodecs.value) {
+            // The J2 decodes VP9 profile 0 and H.264 in hardware, but not AV1
+            // or 10-bit VP9: rank those below VP9.
+            search += ",vcodec:vp9"
+        }
+
         console.debug("search=" + search)
         console.debug("path=" + path)
         vodDownloadModel.startDownloadPlaylist(token, playlist, search, path, displayFormat)
@@ -353,9 +359,9 @@ Page {
                                                //% "Retry"
                                                "displayName": qsTrId("retry"),
                                                "icon": "icon-cover-refresh",
-                                               "service": "org.duckdns.jgressmann.vodman.app",
+                                               "service": "org.tplabs.filmfaenger",
                                                "path": "/instance",
-                                               "iface": "org.duckdns.jgressmann.vodman.app",
+                                               "iface": "org.tplabs.filmfaenger",
                                                "method": "download",
                                                "arguments": [ url ]
                                            } ]
@@ -372,9 +378,9 @@ Page {
                                                  //% "Play"
                                                  "displayName": qsTrId("play"),
                                                  "icon": "icon-cover-play",
-                                                 "service": "org.duckdns.jgressmann.vodman.app",
+                                                 "service": "org.tplabs.filmfaenger",
                                                  "path": "/instance",
-                                                 "iface": "org.duckdns.jgressmann.vodman.app",
+                                                 "iface": "org.tplabs.filmfaenger",
                                                  "method": "play",
                                                  "arguments": [ download.file(0).filePath ]
                                              } ]
@@ -396,11 +402,11 @@ Page {
     DBusAdaptor {
         id: dbus
         bus: DBus.SessionBus
-        service: 'org.duckdns.jgressmann.vodman.app'
-        iface: 'org.duckdns.jgressmann.vodman.app'
+        service: 'org.tplabs.filmfaenger'
+        iface: 'org.tplabs.filmfaenger'
         path: '/instance'
         xml:
-"<interface name=\"org.duckdns.jgressmann.vodman.app\">\n" +
+"<interface name=\"org.tplabs.filmfaenger\">\n" +
 "   <property name=\"canStartDownload\" type=\"boolean\" access=\"readonly\"/>\n" +
 "   <method name=\"download\">\n" +
 "       <arg name=\"url\" type=\"s\" direction=\"in\"/>\n" +
@@ -415,7 +421,7 @@ Page {
         readonly property bool canStartDownload: page.canStartDownload
         function play(filePath) {
             console.debug("play path=" + filePath)
-            Qt.openUrlExternally("file://" + filePath)
+            App.playVideo(filePath)
         }
 
         function download(url) {
@@ -460,7 +466,7 @@ Page {
     Notification {
          id: errorNotification
          appName: App.displayName
-         appIcon: "/usr/share/icons/hicolor/86x86/apps/harbour-vodman.png"
+         appIcon: "/usr/share/icons/hicolor/86x86/apps/harbour-filmfaenger.png"
          icon: appIcon
          //% "Download failed"
          summary: qsTrId("nofification-download-failed-summary")
@@ -470,7 +476,7 @@ Page {
     Notification {
          id: transientNotification
          appName: App.displayName
-         appIcon: "/usr/share/icons/hicolor/86x86/apps/harbour-vodman.png"
+         appIcon: "/usr/share/icons/hicolor/86x86/apps/harbour-filmfaenger.png"
          icon: appIcon
          isTransient: true
     }
@@ -479,7 +485,7 @@ Page {
         id: successNotification
         category: "x-nemo.transfer.complete"
         appName: App.displayName
-        appIcon: "/usr/share/icons/hicolor/86x86/apps/harbour-vodman.png"
+        appIcon: "/usr/share/icons/hicolor/86x86/apps/harbour-filmfaenger.png"
         icon: appIcon
         //% "Download finished"
         summary: qsTrId("nofification-download-finished-summary")
@@ -489,7 +495,7 @@ Page {
     Notification {
         id: startedNotification
         appName: App.displayName
-        appIcon: "/usr/share/icons/hicolor/86x86/apps/harbour-vodman.png"
+        appIcon: "/usr/share/icons/hicolor/86x86/apps/harbour-filmfaenger.png"
         icon: appIcon
         //% "Download started"
         previewSummary: qsTrId("nofification-download-started-preview-summary")
@@ -879,7 +885,7 @@ Page {
                             //% "Play"
                             text: qsTrId("play")
                             visible: !!download.data.file(0).filePath
-                            onClicked: Qt.openUrlExternally("file://" + download.data.file(0).filePath)
+                            onClicked: App.playVideo(download.data.file(0).filePath)
                         }
 
                         MenuItem {

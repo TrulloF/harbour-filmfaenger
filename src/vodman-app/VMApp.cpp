@@ -24,6 +24,11 @@
 #include "VMApp.h"
 #include "VMYTDL.h"
 
+#include <QDesktopServices>
+#include <QFileInfo>
+#include <QProcess>
+#include <QUrl>
+
 
 QString
 VMApp::version() const {
@@ -32,5 +37,17 @@ VMApp::version() const {
 
 QString
 VMApp::displayName() const {
-    return QStringLiteral("Vodman");
+    return QStringLiteral("Filmfänger");
+}
+
+void
+VMApp::playVideo(const QString& filePath) const {
+    const QString url = QUrl::fromLocalFile(filePath).toString();
+    const QString flimmer = QStringLiteral("/usr/share/applications/harbour-flimmer.desktop");
+    if (QFileInfo::exists(flimmer)
+            && QProcess::startDetached(QStringLiteral("/usr/bin/lca-tool"),
+                                       QStringList() << QStringLiteral("--triggerdesktop") << flimmer << url)) {
+        return;
+    }
+    QDesktopServices::openUrl(QUrl(url));
 }

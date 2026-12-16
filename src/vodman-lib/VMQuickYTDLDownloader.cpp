@@ -29,6 +29,7 @@
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QJsonArray>
 #include <QJsonValue>
 #include <QNetworkRequest>
 #include <QNetworkReply>
@@ -38,13 +39,53 @@
 
 namespace
 {
-const QString s_ConfigFileUrl = QStringLiteral("https://www.dropbox.com/s/o8t4hypflnj6gr2/config.json?dl=1");
+// Filmfaenger: yt-dlp comes straight from its GitHub releases. The reply is
+// turned into Vodman's configuration file format (version 1) so the rest of
+// the download/update logic stays as it was.
+const QString s_ConfigFileUrl = QStringLiteral("https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest");
+
+QByteArray githubReleaseToConfig(const QByteArray& bytes)
+{
+    auto doc = QJsonDocument::fromJson(bytes);
+    if (!doc.isObject()) {
+        return bytes;
+    }
+
+    auto root = doc.object();
+    auto version = root.value(QStringLiteral("tag_name")).toString();
+    QString url;
+    const auto assets = root.value(QStringLiteral("assets")).toArray();
+    for (const auto& value : assets) {
+        auto asset = value.toObject();
+        if (asset.value(QStringLiteral("name")).toString() == QStringLiteral("yt-dlp")) {
+            url = asset.value(QStringLiteral("browser_download_url")).toString();
+            break;
+        }
+    }
+
+    if (version.isEmpty() || url.isEmpty()) {
+        qCritical("GitHub release reply has no yt-dlp asset\n");
+        return bytes;
+    }
+
+    QJsonObject mode;
+    mode.insert(QStringLiteral("url"), url);
+    mode.insert(QStringLiteral("version"), version);
+    mode.insert(QStringLiteral("name"), QStringLiteral("yt-dlp"));
+    QJsonObject ytdl;
+    ytdl.insert(QStringLiteral("release"), mode);
+    ytdl.insert(QStringLiteral("test"), mode);
+    QJsonObject config;
+    config.insert(QStringLiteral("version"), 1);
+    config.insert(QStringLiteral("youtube-dl"), ytdl);
+    return QJsonDocument(config).toJson();
+}
 
 QNetworkRequest makeRequest(const QUrl& url)
 {
     QNetworkRequest request;
     request.setUrl(url);
-    request.setRawHeader("User-Agent", "vodman-lib " QT_STRINGIFY(VODMAN_LIB_MAJOR) "." QT_STRINGIFY(VODMAN_LIB_MINOR) "." QT_STRINGIFY(VODMAN_LIB_PATCH)); // must be set else no reply
+    request.setRawHeader("User-Agent", "harbour-filmfaenger"); // GitHub rejects requests without one
 
     return request;
 }
@@ -176,7 +217,7 @@ VMQuickYTDLDownloader::VMQuickYTDLDownloader(QObject* parent)
     m_dead = false;
     m_stage = None;
     m_mode = ModeRelease;
-    /* /home/nemo/.cache/harbour-vodman/harbour-vodman */
+    /* /home/nemo/.cache/harbour-filmfaenger/harbour-filmfaenger */
     m_BaseDir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
 
     connect(&m_networkAccessManager, &QNetworkAccessManager::finished, this, &VMQuickYTDLDownloader::requestFinished);
@@ -424,6 +465,7 @@ VMQuickYTDLDownloader::requestFinished(QNetworkReply *reply)
             auto bytes = reply->readAll();
             switch (m_stage) {
             case ConfigFile: {
+                bytes = githubReleaseToConfig(bytes);
                 if (StatusDownloading == m_DownloadStatus) {
                     QFile f(m_configFilePath);
                     if (f.open(QIODevice::Truncate | QIODevice::WriteOnly)) {

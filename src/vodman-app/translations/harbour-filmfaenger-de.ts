@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1" language="zh_CN">
+<TS version="2.1" language="de">
 <context>
     <name></name>
     <message id="format-label">
@@ -8,28 +8,28 @@
         <location filename="../qml/pages/SelectFormatDialog.qml" line="89"/>
         <location filename="../qml/pages/SettingsPage.qml" line="164"/>
         <source>Format</source>
-        <translation>格式</translation>
+        <translation>Format</translation>
     </message>
     <message id="format-best">
         <location filename="../qml/FormatComboBox.qml" line="41"/>
         <source>best quality (largest)</source>
-        <translation>最佳质量 (文件体积最大)</translation>
+        <translation>Bestes (größte Datei)</translation>
     </message>
     <message id="format-worst">
         <location filename="../qml/FormatComboBox.qml" line="45"/>
         <source>worst quality (smallest)</source>
-        <translation>最低质量 (文件体积最小)</translation>
+        <translation>Schlechtestes (kleinste Datei)</translation>
     </message>
     <message id="format-combobox-ask">
         <location filename="../qml/FormatComboBox.qml" line="54"/>
         <source>ask every time</source>
-        <translation>总是询问</translation>
+        <translation>Immer nachfragen</translation>
     </message>
     <message id="about-page-header">
         <location filename="../qml/pages/AboutPage.qml" line="43"/>
         <source>About %1</source>
         <oldsource>About Vodman</oldsource>
-        <translation>关于 %1</translation>
+        <translation>Über %1</translation>
     </message>
     <message id="about-version-text">
         <location filename="../qml/pages/AboutPage.qml" line="86"/>
@@ -37,96 +37,93 @@
         <translation>%1 %2</translation>
     </message>
     <message id="about-description-header">
-        <location filename="../qml/pages/AboutPage.qml" line="110"/>
-        <source>Description</source>
-        <translation>描述</translation>
-    </message>
-    <message id="about-description-text">
         <location filename="../qml/pages/AboutPage.qml" line="117"/>
-        <source>%1 is a versatile tool for downloading videos on demand (VODs) to your device from popular sites such as &lt;a href=&apos;https://www.youtube.com/&apos;&gt;Youtube&lt;/a&gt; or &lt;a href=&apos;https://www.twitch.tv/&apos;&gt;Twitch&lt;/a&gt;.</source>
-        <oldsource>%1 is a versatile tool...</oldsource>
-        <translation>%1 是一个用以从受欢迎的网站例如 &lt;a href=&quot;https://www.youtube.com/&quot;&gt;Youtube&lt;/a&gt; or &lt;a href=&quot;https://www.twitch.tv/&quot;&gt;Twitch&lt;/a&gt;.下载你想要的视频的多用途工具 (VODs)</translation>
+        <source>Description</source>
+        <translation>Beschreibung</translation>
     </message>
     <message id="about-licensing-header">
-        <location filename="../qml/pages/AboutPage.qml" line="126"/>
-        <source>Licensing</source>
-        <translation>许可证</translation>
-    </message>
-    <message id="about-licensing-text">
         <location filename="../qml/pages/AboutPage.qml" line="133"/>
-        <source>Copyright © 2018-2024 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 is available under the &lt;a href=&apos;https://opensource.org/licenses/MIT&apos;&gt;MIT&lt;/a&gt; license.&lt;br/&gt;%1 uses %2 which is in the &lt;a href=&apos;http://unlicense.org/&apos;&gt;public domain&lt;/a&gt;.</source>
-        <oldsource>Copyright © 2018-2022 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 is available under the &lt;a href=&apos;https://opensource.org/licenses/MIT&apos;&gt;MIT&lt;/a&gt; license.&lt;br/&gt;%1 uses %2 which is in the &lt;a href=&apos;http://unlicense.org/&apos;&gt;public domain&lt;/a&gt;.</oldsource>
-        <translation>版权所有 © 2018-2024 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 通过 &lt;a href=&quot;https://opensource.org/licenses/MIT&quot;&gt;MIT&lt;/a&gt; 许可条款获得许可。&lt;br/&gt;%1 使用%2，位于 &lt;a href=&quot;http://unlicense.org/&quot;&gt;公共领域&lt;/a&gt;</translation>
+        <source>Licensing</source>
+        <translation>Lizenz</translation>
     </message>
     <message id="about-sources-header">
-        <location filename="../qml/pages/AboutPage.qml" line="142"/>
-        <source>Sources</source>
-        <translation>源</translation>
-    </message>
-    <message id="about-sources-text">
         <location filename="../qml/pages/AboutPage.qml" line="149"/>
-        <source>The sources are available on &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;GitHub&lt;/a&gt;.</source>
-        <oldsource>Sources are on Github</oldsource>
-        <translation>源代码位于 &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;GitHub&lt;/a&gt;</translation>
+        <source>Sources</source>
+        <translation>Quellen</translation>
     </message>
     <message id="about-translations-header">
-        <location filename="../qml/pages/AboutPage.qml" line="158"/>
+        <location filename="../qml/pages/AboutPage.qml" line="165"/>
         <source>Translations</source>
-        <translation>翻译</translation>
+        <translation>Übersetzungen</translation>
     </message>
     <message id="about-translations-english-label">
-        <location filename="../qml/pages/AboutPage.qml" line="168"/>
+        <location filename="../qml/pages/AboutPage.qml" line="175"/>
         <source>English</source>
         <oldsource>names of translators</oldsource>
-        <translation>英语</translation>
+        <translation>englisch</translation>
     </message>
     <message id="about-translations-english-value">
-        <location filename="../qml/pages/AboutPage.qml" line="170"/>
+        <location filename="../qml/pages/AboutPage.qml" line="177"/>
         <source>English translator names</source>
         <oldsource>names of translators</oldsource>
         <translation>Jean Gressmann</translation>
     </message>
     <message id="about-translations-french-label">
-        <location filename="../qml/pages/AboutPage.qml" line="196"/>
+        <location filename="../qml/pages/AboutPage.qml" line="203"/>
         <source>French</source>
-        <translation type="unfinished"></translation>
+        <translation>französisch</translation>
     </message>
     <message id="about-translations-french-value">
-        <location filename="../qml/pages/AboutPage.qml" line="198"/>
+        <location filename="../qml/pages/AboutPage.qml" line="205"/>
         <source>French translator names</source>
         <translation>Bérenger Arnaud</translation>
     </message>
     <message id="about-translations-german-label">
-        <location filename="../qml/pages/AboutPage.qml" line="175"/>
+        <location filename="../qml/pages/AboutPage.qml" line="182"/>
         <source>German</source>
         <oldsource>names of translators</oldsource>
-        <translation>德语</translation>
+        <translation>deutsch</translation>
+    </message>
+    <message id="ff-about-description-text">
+        <location filename="../qml/pages/AboutPage.qml" line="124"/>
+        <source>%1 downloads videos from the many sites %2 supports and plays them with Flimmer.</source>
+        <translation>%1 lädt Videos von den vielen Seiten herunter, die %2 unterstützt, und spielt sie mit Flimmer ab.</translation>
+    </message>
+    <message id="ff-about-licensing-text">
+        <location filename="../qml/pages/AboutPage.qml" line="140"/>
+        <source>%1 is a fork of &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;Vodman&lt;/a&gt;, Copyright © 2018-2024 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 is available under the &lt;a href=&apos;https://opensource.org/licenses/MIT&apos;&gt;MIT&lt;/a&gt; license.&lt;br/&gt;%1 uses %2 which is in the &lt;a href=&apos;http://unlicense.org/&apos;&gt;public domain&lt;/a&gt;.</source>
+        <translation>%1 ist ein Fork von &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;Vodman&lt;/a&gt;, Copyright © 2018-2024 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 steht unter der &lt;a href=&apos;https://opensource.org/licenses/MIT&apos;&gt;MIT&lt;/a&gt;-Lizenz.&lt;br/&gt;%1 nutzt %2, das &lt;a href=&apos;http://unlicense.org/&apos;&gt;gemeinfrei&lt;/a&gt; ist.</translation>
+    </message>
+    <message id="ff-about-sources-text">
+        <location filename="../qml/pages/AboutPage.qml" line="156"/>
+        <source>The sources of Vodman are available on &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;GitHub&lt;/a&gt;.</source>
+        <translation>Der Quellcode von Vodman ist auf &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;GitHub&lt;/a&gt; verfügbar.</translation>
     </message>
     <message id="about-translations-german-value">
-        <location filename="../qml/pages/AboutPage.qml" line="177"/>
+        <location filename="../qml/pages/AboutPage.qml" line="184"/>
         <source>German translator names</source>
         <oldsource>names of translators</oldsource>
         <translation>Jean Gressmann</translation>
     </message>
     <message id="about-translations-swedish-label">
-        <location filename="../qml/pages/AboutPage.qml" line="182"/>
+        <location filename="../qml/pages/AboutPage.qml" line="189"/>
         <source>Swedish</source>
         <oldsource>names of translators</oldsource>
-        <translation>瑞典语</translation>
+        <translation>schwedisch</translation>
     </message>
     <message id="about-translations-swedish-value">
-        <location filename="../qml/pages/AboutPage.qml" line="184"/>
+        <location filename="../qml/pages/AboutPage.qml" line="191"/>
         <source>Swedish translator names</source>
         <oldsource>names of translators</oldsource>
         <translation>Åke Engelbrektson</translation>
     </message>
     <message id="about-translations-zh-cn-label">
-        <location filename="../qml/pages/AboutPage.qml" line="189"/>
+        <location filename="../qml/pages/AboutPage.qml" line="196"/>
         <source>Chinese (People&apos;s Republic of China)</source>
-        <translation>汉语</translation>
+        <translation>chinesisch (Volksrepublik China)</translation>
     </message>
     <message id="about-translations-zh-cn-value">
-        <location filename="../qml/pages/AboutPage.qml" line="191"/>
+        <location filename="../qml/pages/AboutPage.qml" line="198"/>
         <source>Chinese translator names</source>
         <oldsource>names of translators</oldsource>
         <translation>dashinfantry, Zichen Wang</translation>
@@ -134,547 +131,558 @@
     <message id="cover-no-downloads">
         <location filename="../qml/cover/CoverPage.qml" line="56"/>
         <source>No downloads at present</source>
-        <translation>暂无下载</translation>
+        <translation>Keine Downloads aktiv</translation>
     </message>
     <message id="ytdl-unvailable">
         <location filename="../qml/pages/YTDLPage.qml" line="56"/>
         <source>You seem to be missing a working %1</source>
         <oldsource>You seem to be missing a working youtube-dl</oldsource>
-        <translation>youtube-dl 不可用</translation>
+        <translation>Keine funktionierende %1 Anwendung gefunden</translation>
     </message>
     <message id="ytdl-error">
         <location filename="../qml/pages/YTDLPage.qml" line="59"/>
         <source>There was an error downloading %1</source>
         <oldsource>There was an error downloading youtube-dl</oldsource>
-        <translation>下载youtube-dl出错</translation>
+        <translation>Beim Herunterladen von %1 ist ein Fehler aufgetreten</translation>
     </message>
     <message id="ytdl-downloading">
         <location filename="../qml/pages/YTDLPage.qml" line="62"/>
         <source>%1 is being downloaded</source>
         <oldsource>youtube-dl is being downloaded</oldsource>
-        <translation>正在下载youtube-dl</translation>
+        <translation>%1 wird heruntergeladen</translation>
     </message>
     <message id="ytdl-unvailable-hint-offline">
         <location filename="../qml/pages/YTDLPage.qml" line="90"/>
         <source>Go online, then click the button below to start the download</source>
-        <translation>连接网络，然后点击下方按钮以开始下载</translation>
+        <translation>Gehe online und dann drücke den Knopf um den Download zu starten</translation>
     </message>
     <message id="ytdl-downloading-hint">
         <location filename="../qml/pages/YTDLPage.qml" line="96"/>
         <source>Please be patient</source>
-        <translation>当心</translation>
+        <translation>Bitte warten</translation>
     </message>
     <message id="ytdl-download-button">
         <location filename="../qml/pages/YTDLPage.qml" line="119"/>
         <source>Download</source>
         <oldsource>Download %1</oldsource>
-        <translation>下载 youtube-dl </translation>
+        <translation>Herunterladen</translation>
     </message>
     <message id="ytdl-error-busy">
         <location filename="../qml/pages/YTDLPage.qml" line="139"/>
         <source>Try again later</source>
-        <translation>稍后再试</translation>
+        <translation>Versuche es später noch einmal</translation>
     </message>
     <message id="ytdl-error-download-failed">
         <location filename="../qml/pages/YTDLPage.qml" line="142"/>
         <source>Download failed</source>
-        <translation>下载失败</translation>
+        <translation>Herunterladen fehlgeschlagen</translation>
     </message>
     <message id="ytdl-error-file-dir-creation">
         <location filename="../qml/pages/YTDLPage.qml" line="145"/>
         <source>Failed to create file/directory</source>
-        <translation>创建文件或目录失败</translation>
+        <translation>Datei/Verzeichnis konnte nicht erstellt werden</translation>
     </message>
     <message id="ytdl-error-config-malformed">
         <location filename="../qml/pages/YTDLPage.qml" line="148"/>
         <source>Malformed configuration file. Try to download again.</source>
-        <translation>格式错误的配置文件，请再次下载</translation>
+        <translation>Fehlerhafte Konfigurationsdatei. Versuche den Download erneut zu starten.</translation>
     </message>
     <message id="ytdl-error-no-space">
         <location filename="../qml/pages/YTDLPage.qml" line="151"/>
         <source>No space left on device</source>
-        <translation>设备剩余储存空间不足</translation>
+        <translation>Unzureichender Speicherplatz</translation>
     </message>
     <message id="ytdl-error-python">
         <location filename="../qml/pages/YTDLPage.qml" line="154"/>
         <source>Python executable not found</source>
-        <translation>未找到可执行的Python</translation>
+        <translation>Python nicht gefunden</translation>
     </message>
     <message id="ytdl-error-unknown">
         <location filename="../qml/pages/YTDLPage.qml" line="157"/>
         <source>An unknown error has occurred</source>
         <oldsource>Something bad has happened</oldsource>
-        <translation>发生未知错误</translation>
+        <translation>Unbekannter Fehler</translation>
     </message>
     <message id="ytdl-error-unsupported-config-file-format">
         <location filename="../qml/pages/YTDLPage.qml" line="160"/>
         <source>Unsupported configuration file format. Try to update the application.</source>
-        <translation>不受支持的文件格式，请更新本软件</translation>
+        <translation>Das Format der Konfigurationsdatei wird nicht unterstützt. Versuche die Anwendung zu aktualisieren.</translation>
     </message>
     <message id="ytdl-error-none">
         <location filename="../qml/pages/YTDLPage.qml" line="163"/>
         <source>All is well</source>
-        <translation>一切皆好</translation>
+        <translation>Alles ist gut</translation>
     </message>
     <message id="ytdl-error-offline">
         <location filename="../qml/pages/YTDLPage.qml" line="166"/>
         <source>Your device is offline</source>
         <oldsource>The device is offline</oldsource>
-        <translation>你的设备已断开网络</translation>
+        <translation>Dein Gerät ist offline</translation>
     </message>
     <message id="ytdl-unvailable-hint">
         <location filename="../qml/pages/YTDLPage.qml" line="86"/>
         <source>Click the button below to start the download</source>
-        <translation>点击下方按钮以开始下载</translation>
+        <translation>Drücke auf den Knopf um den Download zu starten</translation>
     </message>
     <message id="ytdl-error-hint">
         <location filename="../qml/pages/YTDLPage.qml" line="93"/>
         <source>Click the button below to try again</source>
-        <translation>点击下方按钮再试一次</translation>
+        <translation>Drücke auf den Knopf um es erneut zu versuchen</translation>
     </message>
     <message id="nofification-download-ytdl-update-available-summary">
-        <location filename="../qml/harbour-vodman.qml" line="135"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="144"/>
         <source>Update available</source>
         <oldsource>%1 update available</oldsource>
-        <translation type="unfinished"></translation>
+        <translation>Update verfügbar</translation>
     </message>
     <message id="nofification-ytdl-update-available-body">
-        <location filename="../qml/harbour-vodman.qml" line="138"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="147"/>
         <source>%1 version %2 available</source>
         <oldsource>youtube-dl version %1 available</oldsource>
-        <translation>youtube-dl 版本 %1 可用</translation>
+        <translation>%1 Version %2 verfügbar</translation>
     </message>
     <message id="nofification-ytdl-update-available-action">
-        <location filename="../qml/harbour-vodman.qml" line="143"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="152"/>
         <source>Update</source>
         <oldsource>Update youtube-dl</oldsource>
-        <translation>更新 youtube-dl</translation>
+        <translation>Aktualisieren</translation>
     </message>
     <message id="select-video-format-dialog-title">
         <location filename="../qml/pages/DownloadPage.qml" line="70"/>
         <source>Select video format</source>
-        <translation>选择视频格式</translation>
+        <translation>Wähle ein Videoformat</translation>
     </message>
     <message id="select-audio-format-dialog-title">
         <location filename="../qml/pages/DownloadPage.qml" line="96"/>
         <source>Select audio format</source>
-        <translation>选择音频格式</translation>
+        <translation>Wähle ein Audioformat</translation>
     </message>
     <message id="select-av-format-dialog-title">
         <location filename="../qml/pages/DownloadPage.qml" line="129"/>
         <source>Select a format</source>
-        <translation>选择一个格式</translation>
+        <translation>Wähle ein Format</translation>
     </message>
     <message id="error-youtube-dl-not-working">
-        <location filename="../qml/pages/DownloadPage.qml" line="260"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="266"/>
         <source>%1 not working</source>
-        <translation>%1 不工作</translation>
+        <translation>%1 funktioniert nicht</translation>
     </message>
     <message id="error-youtube-dl-process-crashed">
-        <location filename="../qml/pages/DownloadPage.qml" line="265"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="271"/>
         <source>%1 process crashed</source>
         <oldsource>^ process crashed</oldsource>
-        <translation>%1 运行出错</translation>
+        <translation>%1 ist abgestürzt</translation>
     </message>
     <message id="error-download-timed-out">
-        <location filename="../qml/pages/DownloadPage.qml" line="270"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="276"/>
         <source>Download timed out</source>
-        <translation>下载超时</translation>
+        <translation>Zeitüberschreitung bei Download</translation>
     </message>
     <message id="error-invalid-response">
-        <location filename="../qml/pages/DownloadPage.qml" line="275"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="281"/>
         <source>Host delivered an invalid response to VOD format request</source>
-        <translation>主机对请求的视频格式作出无效回应</translation>
+        <translation>Ungültige Antwort vom Server</translation>
     </message>
     <message id="error-unsupported-url">
-        <location filename="../qml/pages/DownloadPage.qml" line="280"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="286"/>
         <source>%1 doesn&apos;t know how to handle that URL</source>
-        <translation>%1 不知道如何处理网址</translation>
+        <translation>Diese URL wird von %1 nicht unterstützt.</translation>
     </message>
     <message id="error-no-video">
-        <location filename="../qml/pages/DownloadPage.qml" line="285"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="291"/>
         <source>No video content for URL</source>
-        <translation>未在该网址找到视频内容</translation>
+        <translation>Kein Video unter dieser URL auffindbar</translation>
     </message>
     <message id="error-format-not-available">
-        <location filename="../qml/pages/DownloadPage.qml" line="290"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="296"/>
         <source>The format you selected is not available. Try again or choose another format.</source>
-        <translation>你选择的格式无效，请再次尝试或选择其它格式。</translation>
+        <translation>Das gewählte Format ist nicht verfügbar. Versuch es erneut oder wähle ein anderes Format aus.</translation>
     </message>
     <message id="error-network-down">
-        <location filename="../qml/pages/DownloadPage.qml" line="295"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="301"/>
         <source>Network down.</source>
-        <translation>网络断开</translation>
+        <translation>Keine Internetverbindung</translation>
     </message>
     <message id="error-invalid-url-preview-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="299"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="305"/>
         <source>Invalid URL</source>
-        <translation>无效网址</translation>
+        <translation>Ungültige URL</translation>
     </message>
     <message id="error-invalid-url-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="301"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="307"/>
         <source>Invalid URL &apos;%1&apos;</source>
-        <translation>无效的网址 &apos;%1&apos;</translation>
+        <translation>Ungültige URL &apos;%1&apos;</translation>
     </message>
     <message id="error-no-space">
-        <location filename="../qml/pages/DownloadPage.qml" line="306"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="312"/>
         <source>No space left on device.</source>
-        <translation>设备剩余储存空间不足</translation>
+        <translation>Kein Speicherplatz mehr auf dem Gerät verfügbar.</translation>
     </message>
     <message id="error-already-downloading">
-        <location filename="../qml/pages/DownloadPage.qml" line="310"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="316"/>
         <source>Already downloading %1</source>
-        <translation>已下载 %1</translation>
+        <translation>%1 wird bereits heruntergeladen.</translation>
     </message>
     <message id="error-content-gone-preview-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="316"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="322"/>
         <source>Video gone</source>
-        <translation>视频不存在</translation>
+        <translation>Video nicht verfügbar</translation>
     </message>
     <message id="error-content-gone-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="318"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="324"/>
         <source>Video &apos;%1&apos; is no longer available.</source>
-        <translation>视频不可用</translation>
+        <translation>Das Video &apos;%1&apos; ist nicht mehr verfügbar.</translation>
     </message>
     <message id="error-signature-extraction-failed-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="322"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="328"/>
         <source>Failed to locate video signature. Update %1 and try again.</source>
-        <translation>%1 定位视频签名失败。请更新 %1 然后重试。</translation>
+        <translation>Videosignatur nicht gefunden. Aktualisiere %1 und versuche es erneut.</translation>
     </message>
     <message id="error-temporary-name-resolution-failure-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="326"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="332"/>
         <source>Temporary name resolution failure. Try again later.</source>
-        <translation>临时名称解析失败，请稍候重试。</translation>
+        <translation>Zeitweilige Unterbrechung des Namenauflösungsdiensts (DNS). Versuche es später noch einmal.</translation>
     </message>
     <message id="error-access">
-        <location filename="../qml/pages/DownloadPage.qml" line="330"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="336"/>
         <source>Access denied</source>
-        <translation type="unfinished"></translation>
+        <translation>Zugriff verweigert</translation>
     </message>
     <message id="error-too-many-requests">
-        <location filename="../qml/pages/DownloadPage.qml" line="334"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="340"/>
         <source>Too many requests. Try again later or update %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zu viele Anfragen. Versuche es später noch einmal oder aktualisiere %1.</translation>
     </message>
     <message id="error-ssl-cert-verify">
-        <location filename="../qml/pages/DownloadPage.qml" line="338"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="344"/>
         <source>SSL certificate verfication failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>SSLZertifikat Überprüfung fehlgeschlagen</translation>
     </message>
     <message id="error-different-streams-codecs">
-        <location filename="../qml/pages/DownloadPage.qml" line="342"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="348"/>
         <source>Different streams/codecs detected. Files may be incomplete and/or not play.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unterschiedliche Streams/Codecs erkannt. Datei unvollständig und/oder nicht abspielbar.</translation>
     </message>
     <message id="error-unknown">
-        <location filename="../qml/pages/DownloadPage.qml" line="347"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="353"/>
         <source>Yikes! An unknown error has occured :/</source>
-        <translation>呀! 出现未知错误 :/</translation>
+        <translation>O_o! Ein ungekannter Fehler ist aufgetreten :/</translation>
     </message>
     <message id="retry">
-        <location filename="../qml/pages/DownloadPage.qml" line="354"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="360"/>
         <source>Retry</source>
-        <translation>重试</translation>
+        <translation>Erneut versuchen</translation>
     </message>
     <message id="play">
-        <location filename="../qml/pages/DownloadPage.qml" line="373"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="880"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="379"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="886"/>
         <source>Play</source>
-        <translation>播放</translation>
+        <translation>Abspielen</translation>
     </message>
     <message id="nofification-download-started-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="431"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="437"/>
         <source>Started download of &apos;%1&apos;</source>
-        <translation>下载开始</translation>
+        <translation>Starte Download von &apos;%1&apos;</translation>
     </message>
     <message id="notification-busy">
-        <location filename="../qml/pages/DownloadPage.qml" line="441"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="452"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="447"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="458"/>
         <source>%1 is busy. Try again later.</source>
-        <translation>%1 忙碌，请稍后再试</translation>
+        <translation>%1 ist beschäftigt. Versuche es später noch einmal.</translation>
     </message>
     <message id="nofification-download-failed-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="466"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="472"/>
         <source>Download failed</source>
-        <translation>下载失败</translation>
+        <translation>Download fehlgeschlagen</translation>
     </message>
     <message id="nofification-download-finished-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="485"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="491"/>
         <source>Download finished</source>
-        <translation>下载完毕</translation>
+        <translation>Download fertig</translation>
     </message>
     <message id="nofification-download-started-preview-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="495"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="501"/>
         <source>Download started</source>
-        <translation>下载开始</translation>
+        <translation>Download gestartet</translation>
     </message>
     <message id="menu-item-about-vodman">
-        <location filename="../qml/pages/DownloadPage.qml" line="507"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="513"/>
         <source>About %1</source>
-        <translation>关于 %1</translation>
+        <translation>Über %1</translation>
     </message>
     <message id="menu-item-settings">
-        <location filename="../qml/pages/DownloadPage.qml" line="513"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="519"/>
         <source>Settings</source>
-        <translation>设置</translation>
+        <translation>Einstellungen</translation>
     </message>
     <message id="menu-item-clear-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="625"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="631"/>
         <source>Clear clipboard</source>
-        <translation>清空剪切板</translation>
+        <translation>Zwischenablage löschen</translation>
     </message>
     <message id="menu-item-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="634"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="640"/>
         <source>Cancel all downloads</source>
-        <translation>取消所有的下载</translation>
+        <translation>Alle Downloads abbrechen</translation>
     </message>
     <message id="remorse-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="639"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="645"/>
         <source>Stopping all downloads</source>
-        <translation>停止所有的下载</translation>
+        <translation>Beende alle Downloads</translation>
     </message>
     <message id="menu-item-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="646"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="652"/>
         <source>Cancel all downloads and delete files</source>
-        <translation>取消所有的下载并删除文件</translation>
+        <translation>Alle Downloads abbrechen und Dateien löschen</translation>
     </message>
     <message id="remorse-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="651"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="657"/>
         <source>Purging all downloads</source>
-        <translation>清除所有的下载</translation>
+        <translation>Beende alle Downloads</translation>
     </message>
     <message id="menu-item-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="658"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="664"/>
         <source>Download from clipboard</source>
-        <translation>下载剪切板的网址</translation>
+        <translation>URL in Zwischenablage herunterladen</translation>
     </message>
     <message id="download-page-header">
-        <location filename="../qml/pages/DownloadPage.qml" line="676"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="682"/>
         <source>Downloads</source>
-        <translation>下载</translation>
+        <translation>Downloads</translation>
     </message>
     <message id="download-item-remorse-cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="696"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="702"/>
         <source>Stopping %1</source>
-        <translation>停止 %1</translation>
+        <translation>Beende %1</translation>
     </message>
     <message id="unit-gb">
-        <location filename="../qml/pages/DownloadPage.qml" line="803"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="808"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="809"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="814"/>
         <source>%1 GB</source>
         <translation>%1 GB</translation>
     </message>
     <message id="unit-mb">
-        <location filename="../qml/pages/DownloadPage.qml" line="812"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="818"/>
         <source>%1 MB</source>
         <translation>%1 MB</translation>
     </message>
     <message id="download-item-vod-file">
-        <location filename="../qml/pages/DownloadPage.qml" line="828"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="834"/>
         <source>file %1</source>
-        <translation>%1 文件</translation>
+        <translation>Datei %1</translation>
     </message>
     <message id="download-item-cancel-and-delete" numerus="yes">
-        <location filename="../qml/pages/DownloadPage.qml" line="868"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="874"/>
         <source>Cancel and delete file</source>
         <translation>
-            <numerusform>取消并删除文件</numerusform>
+            <numerusform>Abbrechen und Datei löschen</numerusform>
+            <numerusform>Abbrechen und Dateien löschen</numerusform>
         </translation>
     </message>
     <message id="cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="874"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="880"/>
         <source>Cancel</source>
-        <translation>取消</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message id="download-item-open-webpage">
-        <location filename="../qml/pages/DownloadPage.qml" line="887"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="893"/>
         <source>Open webpage</source>
-        <translation>打开网页</translation>
+        <translation>Webseite öffnen</translation>
     </message>
     <message id="download-item-copy-file-path-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="897"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="903"/>
         <source>Copy file path to clipboard</source>
-        <translation>复制文件路径到剪切板</translation>
+        <translation>Dateipfad in die Zwischenablage kopieren</translation>
     </message>
     <message id="download-placeholder-text-metadata-download">
-        <location filename="../qml/pages/DownloadPage.qml" line="909"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="915"/>
         <source>Downloading VOD metadata</source>
-        <translation>正在下载 VOD 元数据</translation>
+        <translation>Lade VOD Metadaten herunter</translation>
     </message>
     <message id="download-placeholder-text-waiting-for-download-to-start">
-        <location filename="../qml/pages/DownloadPage.qml" line="914"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="920"/>
         <source>Download will start momentarily</source>
-        <translation>下载将会立即开始</translation>
+        <translation>Der Download started in einigen Sekunden</translation>
     </message>
     <message id="download-placeholder-text-no-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="918"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="924"/>
         <source>No downloads at present</source>
-        <translation>暂无下载</translation>
+        <translation>Keine Downloads aktiv</translation>
     </message>
     <message id="download-placeholder-hint-pull-down-to-start-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="928"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="934"/>
         <source>Pull down to start download using the URL in the clipboard</source>
-        <translation>下拉以开始下载剪切板中的网址</translation>
+        <translation>Zieh nach unten, um die URL in der Zwischenablage herunterzuladen.</translation>
     </message>
     <message id="download-placeholder-hint-copy-url-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="932"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="938"/>
         <source>Copy a URL to the clipboard then pull down to start the download</source>
-        <translation>复制一个网址到剪切板然后下拉以开始下载</translation>
+        <translation>Kopiere eine Video URL in die Zwischenablage und zieh dann nach unten um den Download zu starten.</translation>
     </message>
     <message id="settings-network-header">
         <location filename="../qml/pages/SettingsPage.qml" line="131"/>
         <source>Network</source>
-        <translation>网络</translation>
+        <translation>Netzwerkverbindung</translation>
     </message>
     <message id="settings-network-connection-type">
         <location filename="../qml/pages/SettingsPage.qml" line="138"/>
         <source>Network connection type</source>
-        <translation>网络连接类型</translation>
+        <translation>Verbindungstyp</translation>
     </message>
     <message id="settings-network-connection-autodetect">
         <location filename="../qml/pages/SettingsPage.qml" line="142"/>
         <source>Autodetect</source>
-        <translation>自动检测</translation>
+        <translation>Automatisch erkennen</translation>
     </message>
     <message id="settings-network-connection-broadband">
         <location filename="../qml/pages/SettingsPage.qml" line="146"/>
         <source>Broadband</source>
-        <translation>宽带</translation>
+        <translation>Breitband</translation>
     </message>
     <message id="settings-network-connection-mobile">
         <location filename="../qml/pages/SettingsPage.qml" line="150"/>
         <source>Mobile</source>
-        <translation>移动</translation>
+        <translation>Mobilfunk</translation>
     </message>
     <message id="settings-network-broadband-label">
         <location filename="../qml/pages/SettingsPage.qml" line="169"/>
         <source>Broadband</source>
-        <translation>宽度</translation>
+        <translation>Breitband</translation>
     </message>
     <message id="settings-network-mobile-label">
         <location filename="../qml/pages/SettingsPage.qml" line="180"/>
         <source>Mobile</source>
-        <translation>移动</translation>
+        <translation>Mobilfunk</translation>
+    </message>
+    <message id="settings-prefer-hw-codecs-text">
+        <location filename="../qml/pages/SettingsPage.qml" line="191"/>
+        <source>Prefer hardware-decodable codecs</source>
+        <translation>Hardware-dekodierbare Codecs bevorzugen</translation>
+    </message>
+    <message id="settings-prefer-hw-codecs-desc">
+        <location filename="../qml/pages/SettingsPage.qml" line="193"/>
+        <source>Picks VP9 or H.264 instead of AV1, so Flimmer can decode the video in hardware.</source>
+        <translation>Wählt VP9 oder H.264 statt AV1, damit Flimmer das Video in Hardware dekodieren kann.</translation>
     </message>
     <message id="settings-save-location-header">
-        <location filename="../qml/pages/SettingsPage.qml" line="191"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="200"/>
         <source>Location</source>
-        <translation>位置</translation>
+        <translation>Speicherort</translation>
     </message>
     <message id="settings-save-location-directory-label">
-        <location filename="../qml/pages/SettingsPage.qml" line="202"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="211"/>
         <source>Directory</source>
-        <translation>目录</translation>
+        <translation>Verzeichnis</translation>
     </message>
     <message id="settings-save-location-directory-downloads">
-        <location filename="../qml/pages/SettingsPage.qml" line="206"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="215"/>
         <source>Downloads</source>
-        <translation>下载</translation>
+        <translation>Downloads</translation>
     </message>
     <message id="settings-save-location-directory-videos">
-        <location filename="../qml/pages/SettingsPage.qml" line="210"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="219"/>
         <source>Videos</source>
-        <translation>视频</translation>
+        <translation>Videos</translation>
     </message>
     <message id="settings-save-location-directory-custom">
-        <location filename="../qml/pages/SettingsPage.qml" line="214"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="223"/>
         <source>Custom</source>
-        <translation>自定义</translation>
+        <translation>Eigene Angabe</translation>
     </message>
     <message id="settings-save-location-directory-field-label">
-        <location filename="../qml/pages/SettingsPage.qml" line="224"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="233"/>
         <source>VODs are saved here</source>
-        <translation>视频保存在此</translation>
+        <translation>Videos werden hier abgelegt</translation>
     </message>
     <message id="settings-save-location-directory-field-placeholder">
-        <location filename="../qml/pages/SettingsPage.qml" line="226"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="235"/>
         <source>Default directory to save VODs</source>
-        <translation>默认储存视频的目录</translation>
+        <translation>Verzeichnis zum Speichern von VODs</translation>
     </message>
     <message id="settings-save-location-pick-directory">
-        <location filename="../qml/pages/SettingsPage.qml" line="239"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="248"/>
         <source>Pick a directory</source>
-        <translation>选择一个目录</translation>
+        <translation>Wähle ein Verzeichnis aus</translation>
     </message>
     <message id="settings-save-location-file-name-combobox-label">
-        <location filename="../qml/pages/SettingsPage.qml" line="268"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="277"/>
         <source>File name</source>
-        <translation>文件名</translation>
+        <translation>Dateiname</translation>
     </message>
     <message id="settings-save-location-file-name-combobox-item-title">
-        <location filename="../qml/pages/SettingsPage.qml" line="272"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="281"/>
         <source>Title</source>
-        <translation>标题</translation>
+        <translation>Titel</translation>
     </message>
     <message id="settings-save-location-file-name-combobox-item-video-id">
-        <location filename="../qml/pages/SettingsPage.qml" line="276"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="285"/>
         <source>Video ID</source>
         <oldsource>Video id</oldsource>
-        <translation>视频 ID</translation>
+        <translation>Video ID</translation>
     </message>
     <message id="settings-save-location-file-name-combobox-item-custom">
-        <location filename="../qml/pages/SettingsPage.qml" line="280"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="289"/>
         <source>Custom</source>
-        <translation>自定义</translation>
+        <translation>Eigene Angabe</translation>
     </message>
     <message id="settings-save-location-file-name-textfield-label">
-        <location filename="../qml/pages/SettingsPage.qml" line="306"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="315"/>
         <source>File name template for VODs</source>
-        <translation>视频文件名模板</translation>
+        <translation>Schema für Video Dateinamen</translation>
     </message>
     <message id="settings-save-location-file-name-textfield-placeholder">
-        <location filename="../qml/pages/SettingsPage.qml" line="308"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="317"/>
         <source>File name template for VODs</source>
-        <translation>视频文件名称模板</translation>
+        <translation>Dateiname</translation>
     </message>
     <message id="settings-save-location-file-name-description">
-        <location filename="../qml/pages/SettingsPage.qml" line="318"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="327"/>
         <source>Tags {title} {id} {formatid} will be substituded from the VOD&apos;s meta data.</source>
-        <translation>标签 {title} {id} {formatid} 会被从视频或媒体数据替换</translation>
+        <translation>Die Platzhalter {title} {id} {formatid} werden durch Werte aus den Video Metadaten ersetzt.</translation>
     </message>
     <message id="settings-ytdl-downloading">
-        <location filename="../qml/pages/SettingsPage.qml" line="347"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="356"/>
         <source>Update is being downloaded</source>
         <oldsource>%1 is being downloaded</oldsource>
-        <translation type="unfinished"></translation>
+        <translation>Update wird heruntergeladen</translation>
     </message>
     <message id="settings-ytdl-unavailable">
-        <location filename="../qml/pages/SettingsPage.qml" line="351"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="360"/>
         <source>Update is not available</source>
         <oldsource>%1 is not available</oldsource>
-        <translation type="unfinished"></translation>
+        <translation>Kein Update vorhanden</translation>
     </message>
     <message id="settings-ytdl-version">
-        <location filename="../qml/pages/SettingsPage.qml" line="354"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="363"/>
         <source>%1 version %2</source>
-        <translation>%1 版本 %2</translation>
+        <translation>%1 Version %2</translation>
     </message>
     <message id="settings-ytdl-update-available">
-        <location filename="../qml/pages/SettingsPage.qml" line="366"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="375"/>
         <source>%1 version %2 is available for update</source>
         <oldsource>%1 version %1 is available for update</oldsource>
-        <translation>版本 %1 %2 可供更新</translation>
+        <translation>%1 Version %2 verfügbar</translation>
     </message>
     <message id="settings-ytdl-update">
-        <location filename="../qml/pages/SettingsPage.qml" line="377"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
         <source>Update</source>
-        <translation>更新 youtube-dl</translation>
+        <translation>Aktualisieren</translation>
     </message>
     <message id="settings-ytdl-use-part-files-text">
-        <location filename="../qml/pages/SettingsPage.qml" line="389"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="398"/>
         <source>Use .part files</source>
-        <translation type="unfinished"></translation>
+        <translation>Download mit .part-Dateien</translation>
     </message>
     <message id="settings-ytdl-use-part-files-desc">
-        <location filename="../qml/pages/SettingsPage.qml" line="391"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="400"/>
         <source>Partial download files are used by default to keep track of download progress. With the setting off, video data is written directly to the target file. Some downloads will only succeed with this setting turned off.</source>
         <oldsource>Partial download files are used by default to keep track of download progress. With the setting off, output is written directly to the target file. Some downloads will only succeed with this setting turned off.</oldsource>
-        <translation type="unfinished"></translation>
+        <translation>Die .part-Dateien werden genutzt, um den Fortschritt eines Downloads festzuhalten. Wenn diese Einstellung deaktiviert ist, werden die VOD-Daten direkt in die Zieldatei geschrieben. Mache Downloads gelingen nur, wenn diese Einstellung deaktiviert ist.</translation>
     </message>
     <message id="settings-page-header">
-        <location filename="../qml/pages/SettingsPage.qml" line="427"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="436"/>
         <source>Settings</source>
-        <translation>设置</translation>
+        <translation>Einstellungen</translation>
     </message>
 </context>
 </TS>

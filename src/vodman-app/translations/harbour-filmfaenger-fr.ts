@@ -37,96 +37,93 @@
         <translation>%1 %2</translation>
     </message>
     <message id="about-description-header">
-        <location filename="../qml/pages/AboutPage.qml" line="110"/>
+        <location filename="../qml/pages/AboutPage.qml" line="117"/>
         <source>Description</source>
         <translation>Description</translation>
     </message>
-    <message id="about-description-text">
-        <location filename="../qml/pages/AboutPage.qml" line="117"/>
-        <source>%1 is a versatile tool for downloading videos on demand (VODs) to your device from popular sites such as &lt;a href=&apos;https://www.youtube.com/&apos;&gt;Youtube&lt;/a&gt; or &lt;a href=&apos;https://www.twitch.tv/&apos;&gt;Twitch&lt;/a&gt;.</source>
-        <oldsource>%1 is a versatile tool...</oldsource>
-        <translation>%1 ‎est un outil polyvalent pour télécharger des vidéos à la demande (VOD) sur votre appareil à partir de sites populaires tels que‎ &lt;a href=&quot;https://www.youtube.com/&quot;&gt;Youtube&lt;/a&gt; ou &lt;a href=&quot;https://www.twitch.tv/&quot;&gt;Twitch&lt;/a&gt;.</translation>
-    </message>
     <message id="about-licensing-header">
-        <location filename="../qml/pages/AboutPage.qml" line="126"/>
+        <location filename="../qml/pages/AboutPage.qml" line="133"/>
         <source>Licensing</source>
         <translation>Licence</translation>
     </message>
-    <message id="about-licensing-text">
-        <location filename="../qml/pages/AboutPage.qml" line="133"/>
-        <source>Copyright © 2018-2024 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 is available under the &lt;a href=&apos;https://opensource.org/licenses/MIT&apos;&gt;MIT&lt;/a&gt; license.&lt;br/&gt;%1 uses %2 which is in the &lt;a href=&apos;http://unlicense.org/&apos;&gt;public domain&lt;/a&gt;.</source>
-        <oldsource>Copyright © 2018-2022 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 is available under the &lt;a href=&apos;https://opensource.org/licenses/MIT&apos;&gt;MIT&lt;/a&gt; license.&lt;br/&gt;%1 uses %2 which is in the &lt;a href=&apos;http://unlicense.org/&apos;&gt;public domain&lt;/a&gt;.</oldsource>
-        <translation>Copyright © 2018-2024 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 est disponible sous licence &lt;a href=&apos;https://opensource.org/licenses/MIT&apos;&gt;MIT&lt;/a&gt;.&lt;br/&gt;%1 utilise %2 qui, lui, est dans le &lt;a href=&apos;http://unlicense.org/&apos;&gt;domaine public&lt;/a&gt;.</translation>
-    </message>
     <message id="about-sources-header">
-        <location filename="../qml/pages/AboutPage.qml" line="142"/>
+        <location filename="../qml/pages/AboutPage.qml" line="149"/>
         <source>Sources</source>
         <translation>Sources</translation>
     </message>
-    <message id="about-sources-text">
-        <location filename="../qml/pages/AboutPage.qml" line="149"/>
-        <source>The sources are available on &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;GitHub&lt;/a&gt;.</source>
-        <oldsource>Sources are on Github</oldsource>
-        <translation>‎Les sources sont disponibles sur‎ &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;GitHub&lt;/a&gt;.</translation>
-    </message>
     <message id="about-translations-header">
-        <location filename="../qml/pages/AboutPage.qml" line="158"/>
+        <location filename="../qml/pages/AboutPage.qml" line="165"/>
         <source>Translations</source>
         <translation>Traductions</translation>
     </message>
     <message id="about-translations-english-label">
-        <location filename="../qml/pages/AboutPage.qml" line="168"/>
+        <location filename="../qml/pages/AboutPage.qml" line="175"/>
         <source>English</source>
         <oldsource>names of translators</oldsource>
         <translation>Anglais</translation>
     </message>
     <message id="about-translations-english-value">
-        <location filename="../qml/pages/AboutPage.qml" line="170"/>
+        <location filename="../qml/pages/AboutPage.qml" line="177"/>
         <source>English translator names</source>
         <oldsource>names of translators</oldsource>
         <translation>Jean Gressmann</translation>
     </message>
     <message id="about-translations-french-label">
-        <location filename="../qml/pages/AboutPage.qml" line="196"/>
+        <location filename="../qml/pages/AboutPage.qml" line="203"/>
         <source>French</source>
         <translation>Français</translation>
     </message>
     <message id="about-translations-french-value">
-        <location filename="../qml/pages/AboutPage.qml" line="198"/>
+        <location filename="../qml/pages/AboutPage.qml" line="205"/>
         <source>French translator names</source>
         <translation>Bérenger Arnaud</translation>
     </message>
     <message id="about-translations-german-label">
-        <location filename="../qml/pages/AboutPage.qml" line="175"/>
+        <location filename="../qml/pages/AboutPage.qml" line="182"/>
         <source>German</source>
         <oldsource>names of translators</oldsource>
         <translation>Allemand</translation>
     </message>
+    <message id="ff-about-description-text">
+        <location filename="../qml/pages/AboutPage.qml" line="124"/>
+        <source>%1 downloads videos from the many sites %2 supports and plays them with Flimmer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="ff-about-licensing-text">
+        <location filename="../qml/pages/AboutPage.qml" line="140"/>
+        <source>%1 is a fork of &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;Vodman&lt;/a&gt;, Copyright © 2018-2024 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 is available under the &lt;a href=&apos;https://opensource.org/licenses/MIT&apos;&gt;MIT&lt;/a&gt; license.&lt;br/&gt;%1 uses %2 which is in the &lt;a href=&apos;http://unlicense.org/&apos;&gt;public domain&lt;/a&gt;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="ff-about-sources-text">
+        <location filename="../qml/pages/AboutPage.qml" line="156"/>
+        <source>The sources of Vodman are available on &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;GitHub&lt;/a&gt;.</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="about-translations-german-value">
-        <location filename="../qml/pages/AboutPage.qml" line="177"/>
+        <location filename="../qml/pages/AboutPage.qml" line="184"/>
         <source>German translator names</source>
         <oldsource>names of translators</oldsource>
         <translation>Jean Gressmann</translation>
     </message>
     <message id="about-translations-swedish-label">
-        <location filename="../qml/pages/AboutPage.qml" line="182"/>
+        <location filename="../qml/pages/AboutPage.qml" line="189"/>
         <source>Swedish</source>
         <oldsource>names of translators</oldsource>
         <translation>Suédois</translation>
     </message>
     <message id="about-translations-swedish-value">
-        <location filename="../qml/pages/AboutPage.qml" line="184"/>
+        <location filename="../qml/pages/AboutPage.qml" line="191"/>
         <source>Swedish translator names</source>
         <oldsource>names of translators</oldsource>
         <translation>Åke Engelbrektson</translation>
     </message>
     <message id="about-translations-zh-cn-label">
-        <location filename="../qml/pages/AboutPage.qml" line="189"/>
+        <location filename="../qml/pages/AboutPage.qml" line="196"/>
         <source>Chinese (People&apos;s Republic of China)</source>
         <translation>Mandarin</translation>
     </message>
     <message id="about-translations-zh-cn-value">
-        <location filename="../qml/pages/AboutPage.qml" line="191"/>
+        <location filename="../qml/pages/AboutPage.qml" line="198"/>
         <source>Chinese translator names</source>
         <oldsource>names of translators</oldsource>
         <translation>dashinfantry, Zichen Wang</translation>
@@ -233,19 +230,19 @@
         <translation>‎Cliquez sur le bouton ci-dessous pour réessayer‎</translation>
     </message>
     <message id="nofification-download-ytdl-update-available-summary">
-        <location filename="../qml/harbour-vodman.qml" line="135"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="144"/>
         <source>Update available</source>
         <oldsource>%1 update available</oldsource>
         <translation>‎Mise à jour disponible‎</translation>
     </message>
     <message id="nofification-ytdl-update-available-body">
-        <location filename="../qml/harbour-vodman.qml" line="138"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="147"/>
         <source>%1 version %2 available</source>
         <oldsource>youtube-dl version %1 available</oldsource>
         <translation>‎%1 version %2 disponible‎</translation>
     </message>
     <message id="nofification-ytdl-update-available-action">
-        <location filename="../qml/harbour-vodman.qml" line="143"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="152"/>
         <source>Update</source>
         <oldsource>Update youtube-dl</oldsource>
         <translation>‎Mettre à jour‎</translation>
@@ -266,216 +263,216 @@
         <translation>‎Sélectionnez un format‎</translation>
     </message>
     <message id="error-youtube-dl-not-working">
-        <location filename="../qml/pages/DownloadPage.qml" line="260"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="266"/>
         <source>%1 not working</source>
         <translation>‎%1 ne fonctionne pas‎</translation>
     </message>
     <message id="error-youtube-dl-process-crashed">
-        <location filename="../qml/pages/DownloadPage.qml" line="265"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="271"/>
         <source>%1 process crashed</source>
         <oldsource>^ process crashed</oldsource>
         <translation>‎%1 a planté</translation>
     </message>
     <message id="error-download-timed-out">
-        <location filename="../qml/pages/DownloadPage.qml" line="270"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="276"/>
         <source>Download timed out</source>
         <translation>‎Délai de téléchargement expiré‎</translation>
     </message>
     <message id="error-invalid-response">
-        <location filename="../qml/pages/DownloadPage.qml" line="275"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="281"/>
         <source>Host delivered an invalid response to VOD format request</source>
         <translation>‎L’hôte a fourni une réponse non valide à la demande de format VOD‎</translation>
     </message>
     <message id="error-unsupported-url">
-        <location filename="../qml/pages/DownloadPage.qml" line="280"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="286"/>
         <source>%1 doesn&apos;t know how to handle that URL</source>
         <translation>‎%1 ne sait pas comment gérer ce lien</translation>
     </message>
     <message id="error-no-video">
-        <location filename="../qml/pages/DownloadPage.qml" line="285"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="291"/>
         <source>No video content for URL</source>
         <translation>‎Pas de contenu vidéo pour le lien</translation>
     </message>
     <message id="error-format-not-available">
-        <location filename="../qml/pages/DownloadPage.qml" line="290"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="296"/>
         <source>The format you selected is not available. Try again or choose another format.</source>
         <translation>‎Le format que vous avez sélectionné n’est pas disponible. Réessayez ou choisissez un autre format.‎</translation>
     </message>
     <message id="error-network-down">
-        <location filename="../qml/pages/DownloadPage.qml" line="295"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="301"/>
         <source>Network down.</source>
         <translation>‎Réseau en panne.‎</translation>
     </message>
     <message id="error-invalid-url-preview-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="299"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="305"/>
         <source>Invalid URL</source>
         <translation>‎Lien non valide‎</translation>
     </message>
     <message id="error-invalid-url-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="301"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="307"/>
         <source>Invalid URL &apos;%1&apos;</source>
         <translation>‎Lien non valide &apos;%1&apos;‎</translation>
     </message>
     <message id="error-no-space">
-        <location filename="../qml/pages/DownloadPage.qml" line="306"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="312"/>
         <source>No space left on device.</source>
         <translation>Plus d’espace disponible sur l’appareil‎</translation>
     </message>
     <message id="error-already-downloading">
-        <location filename="../qml/pages/DownloadPage.qml" line="310"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="316"/>
         <source>Already downloading %1</source>
         <translation>‎Téléchargement démarré de %1‎</translation>
     </message>
     <message id="error-content-gone-preview-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="316"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="322"/>
         <source>Video gone</source>
         <translation>‎Vidéo disparue‎</translation>
     </message>
     <message id="error-content-gone-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="318"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="324"/>
         <source>Video &apos;%1&apos; is no longer available.</source>
         <translation>‎La vidéo &apos;%1&apos; n’est plus disponible.‎</translation>
     </message>
     <message id="error-signature-extraction-failed-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="322"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="328"/>
         <source>Failed to locate video signature. Update %1 and try again.</source>
         <translation>‎Impossible de localiser la signature vidéo. Mettez à jour %1 et réessayez.‎</translation>
     </message>
     <message id="error-temporary-name-resolution-failure-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="326"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="332"/>
         <source>Temporary name resolution failure. Try again later.</source>
         <translation>‎Échec ponctuel de la résolution de noms. Réessayez plus tard.‎</translation>
     </message>
     <message id="error-access">
-        <location filename="../qml/pages/DownloadPage.qml" line="330"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="336"/>
         <source>Access denied</source>
         <translation>‎Accès refusé‎</translation>
     </message>
     <message id="error-too-many-requests">
-        <location filename="../qml/pages/DownloadPage.qml" line="334"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="340"/>
         <source>Too many requests. Try again later or update %1.</source>
         <translation>‎Trop de demandes. Réessayez ultérieurement ou mettez à jour %1.‎</translation>
     </message>
     <message id="error-ssl-cert-verify">
-        <location filename="../qml/pages/DownloadPage.qml" line="338"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="344"/>
         <source>SSL certificate verfication failed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="error-different-streams-codecs">
-        <location filename="../qml/pages/DownloadPage.qml" line="342"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="348"/>
         <source>Different streams/codecs detected. Files may be incomplete and/or not play.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="error-unknown">
-        <location filename="../qml/pages/DownloadPage.qml" line="347"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="353"/>
         <source>Yikes! An unknown error has occured :/</source>
         <translation>‎Aïe ! Une erreur inconnue s’est produite :/‎</translation>
     </message>
     <message id="retry">
-        <location filename="../qml/pages/DownloadPage.qml" line="354"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="360"/>
         <source>Retry</source>
         <translation>‎Réessayer‎</translation>
     </message>
     <message id="play">
-        <location filename="../qml/pages/DownloadPage.qml" line="373"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="880"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="379"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="886"/>
         <source>Play</source>
         <translation>‎Lire</translation>
     </message>
     <message id="nofification-download-started-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="431"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="437"/>
         <source>Started download of &apos;%1&apos;</source>
         <translation>‎Début du téléchargement de &apos;%1&apos;‎</translation>
     </message>
     <message id="notification-busy">
-        <location filename="../qml/pages/DownloadPage.qml" line="441"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="452"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="447"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="458"/>
         <source>%1 is busy. Try again later.</source>
         <translation>‎%1 est occupé. Réessayez plus tard.‎</translation>
     </message>
     <message id="nofification-download-failed-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="466"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="472"/>
         <source>Download failed</source>
         <translation>‎Échec du téléchargement‎</translation>
     </message>
     <message id="nofification-download-finished-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="485"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="491"/>
         <source>Download finished</source>
         <translation>‎Téléchargement terminé‎</translation>
     </message>
     <message id="nofification-download-started-preview-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="495"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="501"/>
         <source>Download started</source>
         <translation>‎Téléchargement démaré</translation>
     </message>
     <message id="menu-item-about-vodman">
-        <location filename="../qml/pages/DownloadPage.qml" line="507"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="513"/>
         <source>About %1</source>
         <translation>‎À propos de %1‎</translation>
     </message>
     <message id="menu-item-settings">
-        <location filename="../qml/pages/DownloadPage.qml" line="513"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="519"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
     <message id="menu-item-clear-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="625"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="631"/>
         <source>Clear clipboard</source>
         <translation>‎Effacer le presse-papiers‎</translation>
     </message>
     <message id="menu-item-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="634"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="640"/>
         <source>Cancel all downloads</source>
         <translation>‎Annuler les téléchargements‎</translation>
     </message>
     <message id="remorse-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="639"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="645"/>
         <source>Stopping all downloads</source>
         <translation>‎Arrêt des téléchargements‎</translation>
     </message>
     <message id="menu-item-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="646"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="652"/>
         <source>Cancel all downloads and delete files</source>
         <translation>‎Annuler les téléchargements et supprimer les fichiers‎</translation>
     </message>
     <message id="remorse-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="651"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="657"/>
         <source>Purging all downloads</source>
         <translation>‎Purge les téléchargements‎</translation>
     </message>
     <message id="menu-item-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="658"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="664"/>
         <source>Download from clipboard</source>
         <translation>‎Télécharger depuis presse-papiers</translation>
     </message>
     <message id="download-page-header">
-        <location filename="../qml/pages/DownloadPage.qml" line="676"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="682"/>
         <source>Downloads</source>
         <translation>‎Téléchargements‎</translation>
     </message>
     <message id="download-item-remorse-cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="696"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="702"/>
         <source>Stopping %1</source>
         <translation>‎Arrêt de %1‎</translation>
     </message>
     <message id="unit-gb">
-        <location filename="../qml/pages/DownloadPage.qml" line="803"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="808"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="809"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="814"/>
         <source>%1 GB</source>
         <translation>%1 Go</translation>
     </message>
     <message id="unit-mb">
-        <location filename="../qml/pages/DownloadPage.qml" line="812"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="818"/>
         <source>%1 MB</source>
         <translation>%1 Mo</translation>
     </message>
     <message id="download-item-vod-file">
-        <location filename="../qml/pages/DownloadPage.qml" line="828"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="834"/>
         <source>file %1</source>
         <translation>fichier %1</translation>
     </message>
     <message id="download-item-cancel-and-delete" numerus="yes">
-        <location filename="../qml/pages/DownloadPage.qml" line="868"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="874"/>
         <source>Cancel and delete file</source>
         <translation>
             <numerusform>‎Annuler et supprimer le fichier</numerusform>
@@ -483,42 +480,42 @@
         </translation>
     </message>
     <message id="cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="874"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="880"/>
         <source>Cancel</source>
         <translation>‎Annuler‎</translation>
     </message>
     <message id="download-item-open-webpage">
-        <location filename="../qml/pages/DownloadPage.qml" line="887"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="893"/>
         <source>Open webpage</source>
         <translation>‎Ouvrir la page Web‎</translation>
     </message>
     <message id="download-item-copy-file-path-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="897"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="903"/>
         <source>Copy file path to clipboard</source>
         <translation>‎Copier le chemin du fichier (presse-papiers)</translation>
     </message>
     <message id="download-placeholder-text-metadata-download">
-        <location filename="../qml/pages/DownloadPage.qml" line="909"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="915"/>
         <source>Downloading VOD metadata</source>
         <translation>‎Téléchargement des métadonnées VOD‎</translation>
     </message>
     <message id="download-placeholder-text-waiting-for-download-to-start">
-        <location filename="../qml/pages/DownloadPage.qml" line="914"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="920"/>
         <source>Download will start momentarily</source>
         <translation>‎Le téléchargement commencera sous peu</translation>
     </message>
     <message id="download-placeholder-text-no-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="918"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="924"/>
         <source>No downloads at present</source>
         <translation>‎Aucun téléchargement en cours</translation>
     </message>
     <message id="download-placeholder-hint-pull-down-to-start-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="928"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="934"/>
         <source>Pull down to start download using the URL in the clipboard</source>
         <translation>‎Tirez vers le bas pour commencer à téléchargement grâce au lien dans le presse-papiers‎</translation>
     </message>
     <message id="download-placeholder-hint-copy-url-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="932"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="938"/>
         <source>Copy a URL to the clipboard then pull down to start the download</source>
         <translation>‎Copiez un lien dans le presse-papiers, puis tirez vers le bas pour démarrer le téléchargement‎</translation>
     </message>
@@ -557,123 +554,133 @@
         <source>Mobile</source>
         <translation>Mobile</translation>
     </message>
-    <message id="settings-save-location-header">
+    <message id="settings-prefer-hw-codecs-text">
         <location filename="../qml/pages/SettingsPage.qml" line="191"/>
+        <source>Prefer hardware-decodable codecs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-prefer-hw-codecs-desc">
+        <location filename="../qml/pages/SettingsPage.qml" line="193"/>
+        <source>Picks VP9 or H.264 instead of AV1, so Flimmer can decode the video in hardware.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-save-location-header">
+        <location filename="../qml/pages/SettingsPage.qml" line="200"/>
         <source>Location</source>
         <translation>‎Emplacement‎</translation>
     </message>
     <message id="settings-save-location-directory-label">
-        <location filename="../qml/pages/SettingsPage.qml" line="202"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="211"/>
         <source>Directory</source>
         <translation>Dossier</translation>
     </message>
     <message id="settings-save-location-directory-downloads">
-        <location filename="../qml/pages/SettingsPage.qml" line="206"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="215"/>
         <source>Downloads</source>
         <translation>Téléchargements‎</translation>
     </message>
     <message id="settings-save-location-directory-videos">
-        <location filename="../qml/pages/SettingsPage.qml" line="210"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="219"/>
         <source>Videos</source>
         <translation>Vidéos</translation>
     </message>
     <message id="settings-save-location-directory-custom">
-        <location filename="../qml/pages/SettingsPage.qml" line="214"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="223"/>
         <source>Custom</source>
         <translation>‎Personnalisé</translation>
     </message>
     <message id="settings-save-location-directory-field-label">
-        <location filename="../qml/pages/SettingsPage.qml" line="224"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="233"/>
         <source>VODs are saved here</source>
         <translation>‎Les VOD sont enregistrées ici‎</translation>
     </message>
     <message id="settings-save-location-directory-field-placeholder">
-        <location filename="../qml/pages/SettingsPage.qml" line="226"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="235"/>
         <source>Default directory to save VODs</source>
         <translation>‎Dossier par défaut pour enregistrer les VOD‎</translation>
     </message>
     <message id="settings-save-location-pick-directory">
-        <location filename="../qml/pages/SettingsPage.qml" line="239"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="248"/>
         <source>Pick a directory</source>
         <translation>‎Choisir un dossier</translation>
     </message>
     <message id="settings-save-location-file-name-combobox-label">
-        <location filename="../qml/pages/SettingsPage.qml" line="268"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="277"/>
         <source>File name</source>
         <translation>‎Nom du fichier‎</translation>
     </message>
     <message id="settings-save-location-file-name-combobox-item-title">
-        <location filename="../qml/pages/SettingsPage.qml" line="272"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="281"/>
         <source>Title</source>
         <translation>Titre</translation>
     </message>
     <message id="settings-save-location-file-name-combobox-item-video-id">
-        <location filename="../qml/pages/SettingsPage.qml" line="276"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="285"/>
         <source>Video ID</source>
         <oldsource>Video id</oldsource>
         <translation>Identifiant de la vidéo</translation>
     </message>
     <message id="settings-save-location-file-name-combobox-item-custom">
-        <location filename="../qml/pages/SettingsPage.qml" line="280"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="289"/>
         <source>Custom</source>
         <translation>Personnalisé</translation>
     </message>
     <message id="settings-save-location-file-name-textfield-label">
-        <location filename="../qml/pages/SettingsPage.qml" line="306"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="315"/>
         <source>File name template for VODs</source>
         <translation>‎Modèle de nom de fichier pour les VOD‎</translation>
     </message>
     <message id="settings-save-location-file-name-textfield-placeholder">
-        <location filename="../qml/pages/SettingsPage.qml" line="308"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="317"/>
         <source>File name template for VODs</source>
         <translation>‎Modèle de nom de fichier pour les VOD‎</translation>
     </message>
     <message id="settings-save-location-file-name-description">
-        <location filename="../qml/pages/SettingsPage.qml" line="318"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="327"/>
         <source>Tags {title} {id} {formatid} will be substituded from the VOD&apos;s meta data.</source>
         <translation>Les labels {title}, {id} et {formatid} seront remplacés par les métadonnées VOD</translation>
     </message>
     <message id="settings-ytdl-downloading">
-        <location filename="../qml/pages/SettingsPage.qml" line="347"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="356"/>
         <source>Update is being downloaded</source>
         <oldsource>%1 is being downloaded</oldsource>
         <translation>‎La mise à jour est en cours de téléchargement‎</translation>
     </message>
     <message id="settings-ytdl-unavailable">
-        <location filename="../qml/pages/SettingsPage.qml" line="351"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="360"/>
         <source>Update is not available</source>
         <oldsource>%1 is not available</oldsource>
         <translation>‎La mise à jour n’est pas disponible‎</translation>
     </message>
     <message id="settings-ytdl-version">
-        <location filename="../qml/pages/SettingsPage.qml" line="354"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="363"/>
         <source>%1 version %2</source>
         <translation>%1 version %2</translation>
     </message>
     <message id="settings-ytdl-update-available">
-        <location filename="../qml/pages/SettingsPage.qml" line="366"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="375"/>
         <source>%1 version %2 is available for update</source>
         <oldsource>%1 version %1 is available for update</oldsource>
         <translation>%1 version %2 ‎est disponible pour mise à jour‎</translation>
     </message>
     <message id="settings-ytdl-update">
-        <location filename="../qml/pages/SettingsPage.qml" line="377"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
         <source>Update</source>
         <translation>‎Mettre à jour‎</translation>
     </message>
     <message id="settings-ytdl-use-part-files-text">
-        <location filename="../qml/pages/SettingsPage.qml" line="389"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="398"/>
         <source>Use .part files</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="settings-ytdl-use-part-files-desc">
-        <location filename="../qml/pages/SettingsPage.qml" line="391"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="400"/>
         <source>Partial download files are used by default to keep track of download progress. With the setting off, video data is written directly to the target file. Some downloads will only succeed with this setting turned off.</source>
         <oldsource>Partial download files are used by default to keep track of download progress. With the setting off, output is written directly to the target file. Some downloads will only succeed with this setting turned off.</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message id="settings-page-header">
-        <location filename="../qml/pages/SettingsPage.qml" line="427"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="436"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>

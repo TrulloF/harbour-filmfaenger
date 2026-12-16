@@ -47,7 +47,7 @@ ApplicationWindow {
 
     ConfigValue {
         id: settingBroadbandDefaultFormat
-        defaultValue: VM.VM_Largest
+        defaultValue: VM.VM_1080p
         key: "/default/format/broadband"
     }
 
@@ -87,6 +87,12 @@ ApplicationWindow {
     }
 
     ConfigValue {
+        id: settingPreferHwCodecs
+        key: "/format/prefer-hw-codecs"
+        defaultValue: true
+    }
+
+    ConfigValue {
         id: settingYtdlUsePartFiles
         key: "/ytdl/use-part-files"
         defaultValue: true
@@ -114,6 +120,9 @@ ApplicationWindow {
         onYtdlPathChanged: _setYtdlPath()
 
         onDownloadStatusChanged: {
+            // the path does not change after the first download of yt-dlp,
+            // only the status does
+            _setYtdlPath()
             _switchMainPage()
             _checkForYtdlUpate()
         }
@@ -129,7 +138,7 @@ ApplicationWindow {
     Notification {
         id: updateNotification
         appName: App.displayName
-        appIcon: "/usr/share/icons/hicolor/86x86/apps/harbour-vodman.png"
+        appIcon: "/usr/share/icons/hicolor/86x86/apps/harbour-filmfaenger.png"
         icon: appIcon
         //% "Update available"
         summary: qsTrId("nofification-download-ytdl-update-available-summary")
@@ -141,9 +150,9 @@ ApplicationWindow {
              "name": "default",
              //% "Update"
              "displayName": qsTrId("nofification-ytdl-update-available-action"),
-             "service": "org.duckdns.jgressmann.vodman.app",
+             "service": "org.tplabs.filmfaenger",
              "path": "/instance",
-             "iface": "org.duckdns.jgressmann.vodman.app",
+             "iface": "org.tplabs.filmfaenger",
              "method": "updateYtdl",
          } ]
     }

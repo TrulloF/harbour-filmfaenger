@@ -55,7 +55,6 @@ const QString s_MetaData = QLatin1String("metadata");
 const QString s_Download = QLatin1String("download");
 const QString s_Indices = QLatin1String("indices");
 const QString s_Duration = QLatin1String("duration");
-const QString s_NoCallHome = QLatin1String("--no-call-home");
 const QString s_NoColor = QLatin1String("--no-color");
 
 
@@ -243,8 +242,6 @@ VMYTDL::startFetchMetaData(qint64 token, const QString& _url, const QVariant& us
     }
 
     arguments << QStringLiteral("--dump-json")
-              << QStringLiteral("--youtube-skip-dash-manifest")
-              << s_NoCallHome
               << s_NoColor
               << m_CustomOptions
               << url;
@@ -323,9 +320,10 @@ VMYTDL::startFetchPlaylist(qint64 token, const VMPlaylistDownloadRequest& req, V
     arguments //<< QStringLiteral("-c")
               << QStringLiteral("--newline")
               << QStringLiteral("--fixup") << QStringLiteral("never")
-              << s_NoCallHome
               << s_NoColor
               << QStringLiteral("--hls-prefer-native") // ffmpeg seems to be on device (SFOS 4.2.0) but was built w/o TLS
+              // merges separate video and audio streams (local files only, so no TLS needed)
+              << QStringLiteral("--ffmpeg-location") << QStringLiteral("/usr/bin/ffmpeg")
               << QStringLiteral("-S") << req.format
               << QStringLiteral("-o") << req.filePath
               << m_CustomOptions;

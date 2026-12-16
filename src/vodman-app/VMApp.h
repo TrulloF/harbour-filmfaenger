@@ -36,4 +36,8 @@ class VMApp : public QObject
 public:
     QString version() const;
     QString displayName() const;
+
+    // Opens a downloaded file in Flimmer, or in the default player
+    // if Flimmer is not installed.
+    Q_INVOKABLE void playVideo(const QString& filePath) const;
 };

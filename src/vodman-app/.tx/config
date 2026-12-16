@@ -1,15 +1,15 @@
 [main]
 host = https://www.transifex.com
 
-[o:jgressmann:p:harbour-vodman:r:translations]
+[o:jgressmann:p:harbour-filmfaenger:r:translations]
 file_filter            = .ts
-source_file            = translations/harbour-vodman.ts
+source_file            = translations/harbour-filmfaenger.ts
 source_lang            = en
 type                   = QT
-trans.de               = translations/harbour-vodman-de.ts
-trans.sv               = translations/harbour-vodman-sv.ts
-trans.zh_CN            = translations/harbour-vodman-zh_cn.ts
-trans.fr               = translations/harbour-vodman-fr.ts
+trans.de               = translations/harbour-filmfaenger-de.ts
+trans.sv               = translations/harbour-filmfaenger-sv.ts
+trans.zh_CN            = translations/harbour-filmfaenger-zh_cn.ts
+trans.fr               = translations/harbour-filmfaenger-fr.ts
 replace_edited_strings = false
 keep_translations      = false
 

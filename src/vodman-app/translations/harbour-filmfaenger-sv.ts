@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1" language="en">
+<TS version="2.1" language="sv">
 <context>
     <name></name>
     <message id="format-label">
@@ -13,23 +13,23 @@
     <message id="format-best">
         <location filename="../qml/FormatComboBox.qml" line="41"/>
         <source>best quality (largest)</source>
-        <translation>best quality (largest)</translation>
+        <translation>bästa kvalitet (störst)</translation>
     </message>
     <message id="format-worst">
         <location filename="../qml/FormatComboBox.qml" line="45"/>
         <source>worst quality (smallest)</source>
-        <translation>worst quality (smallest)</translation>
+        <translation>sämsta kvalitet (minst)</translation>
     </message>
     <message id="format-combobox-ask">
         <location filename="../qml/FormatComboBox.qml" line="54"/>
         <source>ask every time</source>
-        <translation>Ask every time</translation>
+        <translation>fråga varje gång</translation>
     </message>
     <message id="about-page-header">
         <location filename="../qml/pages/AboutPage.qml" line="43"/>
         <source>About %1</source>
         <oldsource>About Vodman</oldsource>
-        <translation>About %1</translation>
+        <translation>Om %1</translation>
     </message>
     <message id="about-version-text">
         <location filename="../qml/pages/AboutPage.qml" line="86"/>
@@ -37,96 +37,93 @@
         <translation>%1 %2</translation>
     </message>
     <message id="about-description-header">
-        <location filename="../qml/pages/AboutPage.qml" line="110"/>
-        <source>Description</source>
-        <translation>Description</translation>
-    </message>
-    <message id="about-description-text">
         <location filename="../qml/pages/AboutPage.qml" line="117"/>
-        <source>%1 is a versatile tool for downloading videos on demand (VODs) to your device from popular sites such as &lt;a href=&apos;https://www.youtube.com/&apos;&gt;Youtube&lt;/a&gt; or &lt;a href=&apos;https://www.twitch.tv/&apos;&gt;Twitch&lt;/a&gt;.</source>
-        <oldsource>%1 is a versatile tool...</oldsource>
-        <translation>%1 is a versatile tool for downloading videos on demand (VODs) to your device from popular sites such as &lt;a href=&quot;https://www.youtube.com/&quot;&gt;Youtube&lt;/a&gt; or &lt;a href=&quot;https://www.twitch.tv/&quot;&gt;Twitch&lt;/a&gt;.</translation>
+        <source>Description</source>
+        <translation>Beskrivning</translation>
     </message>
     <message id="about-licensing-header">
-        <location filename="../qml/pages/AboutPage.qml" line="126"/>
-        <source>Licensing</source>
-        <translation>Licensing</translation>
-    </message>
-    <message id="about-licensing-text">
         <location filename="../qml/pages/AboutPage.qml" line="133"/>
-        <source>Copyright © 2018-2024 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 is available under the &lt;a href=&apos;https://opensource.org/licenses/MIT&apos;&gt;MIT&lt;/a&gt; license.&lt;br/&gt;%1 uses %2 which is in the &lt;a href=&apos;http://unlicense.org/&apos;&gt;public domain&lt;/a&gt;.</source>
-        <oldsource>Copyright © 2018-2022 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 is available under the &lt;a href=&apos;https://opensource.org/licenses/MIT&apos;&gt;MIT&lt;/a&gt; license.&lt;br/&gt;%1 uses %2 which is in the &lt;a href=&apos;http://unlicense.org/&apos;&gt;public domain&lt;/a&gt;.</oldsource>
-        <translation>Copyright © 2018-2022 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 is available under the &lt;a href=&apos;https://opensource.org/licenses/MIT&apos;&gt;MIT&lt;/a&gt; license.&lt;br/&gt;%1 uses %2 which is in the &lt;a href=&apos;http://unlicense.org/&apos;&gt;public domain&lt;/a&gt;.</translation>
+        <source>Licensing</source>
+        <translation>Licensiering</translation>
     </message>
     <message id="about-sources-header">
-        <location filename="../qml/pages/AboutPage.qml" line="142"/>
-        <source>Sources</source>
-        <translation>Sources</translation>
-    </message>
-    <message id="about-sources-text">
         <location filename="../qml/pages/AboutPage.qml" line="149"/>
-        <source>The sources are available on &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;GitHub&lt;/a&gt;.</source>
-        <oldsource>Sources are on Github</oldsource>
-        <translation>The sources are available on &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;GitHub&lt;/a&gt;.</translation>
+        <source>Sources</source>
+        <translation>Källkod</translation>
     </message>
     <message id="about-translations-header">
-        <location filename="../qml/pages/AboutPage.qml" line="158"/>
+        <location filename="../qml/pages/AboutPage.qml" line="165"/>
         <source>Translations</source>
-        <translation>Translations</translation>
+        <translation>Översättningar</translation>
     </message>
     <message id="about-translations-english-label">
-        <location filename="../qml/pages/AboutPage.qml" line="168"/>
+        <location filename="../qml/pages/AboutPage.qml" line="175"/>
         <source>English</source>
         <oldsource>names of translators</oldsource>
-        <translation>English</translation>
+        <translation>Engelska</translation>
     </message>
     <message id="about-translations-english-value">
-        <location filename="../qml/pages/AboutPage.qml" line="170"/>
+        <location filename="../qml/pages/AboutPage.qml" line="177"/>
         <source>English translator names</source>
         <oldsource>names of translators</oldsource>
         <translation>Jean Gressmann</translation>
     </message>
     <message id="about-translations-french-label">
-        <location filename="../qml/pages/AboutPage.qml" line="196"/>
+        <location filename="../qml/pages/AboutPage.qml" line="203"/>
         <source>French</source>
-        <translation>French</translation>
+        <translation>Franska</translation>
     </message>
     <message id="about-translations-french-value">
-        <location filename="../qml/pages/AboutPage.qml" line="198"/>
+        <location filename="../qml/pages/AboutPage.qml" line="205"/>
         <source>French translator names</source>
         <translation>Bérenger Arnaud</translation>
     </message>
     <message id="about-translations-german-label">
-        <location filename="../qml/pages/AboutPage.qml" line="175"/>
+        <location filename="../qml/pages/AboutPage.qml" line="182"/>
         <source>German</source>
         <oldsource>names of translators</oldsource>
-        <translation>German</translation>
+        <translation>Tyska</translation>
+    </message>
+    <message id="ff-about-description-text">
+        <location filename="../qml/pages/AboutPage.qml" line="124"/>
+        <source>%1 downloads videos from the many sites %2 supports and plays them with Flimmer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="ff-about-licensing-text">
+        <location filename="../qml/pages/AboutPage.qml" line="140"/>
+        <source>%1 is a fork of &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;Vodman&lt;/a&gt;, Copyright © 2018-2024 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 is available under the &lt;a href=&apos;https://opensource.org/licenses/MIT&apos;&gt;MIT&lt;/a&gt; license.&lt;br/&gt;%1 uses %2 which is in the &lt;a href=&apos;http://unlicense.org/&apos;&gt;public domain&lt;/a&gt;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="ff-about-sources-text">
+        <location filename="../qml/pages/AboutPage.qml" line="156"/>
+        <source>The sources of Vodman are available on &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;GitHub&lt;/a&gt;.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message id="about-translations-german-value">
-        <location filename="../qml/pages/AboutPage.qml" line="177"/>
+        <location filename="../qml/pages/AboutPage.qml" line="184"/>
         <source>German translator names</source>
         <oldsource>names of translators</oldsource>
         <translation>Jean Gressmann</translation>
     </message>
     <message id="about-translations-swedish-label">
-        <location filename="../qml/pages/AboutPage.qml" line="182"/>
+        <location filename="../qml/pages/AboutPage.qml" line="189"/>
         <source>Swedish</source>
         <oldsource>names of translators</oldsource>
-        <translation>Swedish</translation>
+        <translation>Svenska</translation>
     </message>
     <message id="about-translations-swedish-value">
-        <location filename="../qml/pages/AboutPage.qml" line="184"/>
+        <location filename="../qml/pages/AboutPage.qml" line="191"/>
         <source>Swedish translator names</source>
         <oldsource>names of translators</oldsource>
         <translation>Åke Engelbrektson</translation>
     </message>
     <message id="about-translations-zh-cn-label">
-        <location filename="../qml/pages/AboutPage.qml" line="189"/>
+        <location filename="../qml/pages/AboutPage.qml" line="196"/>
         <source>Chinese (People&apos;s Republic of China)</source>
-        <translation>Chinese (People&apos;s Republic of China)</translation>
+        <translation>Kinesiska (Folkrepubliken Kina)</translation>
     </message>
     <message id="about-translations-zh-cn-value">
-        <location filename="../qml/pages/AboutPage.qml" line="191"/>
+        <location filename="../qml/pages/AboutPage.qml" line="198"/>
         <source>Chinese translator names</source>
         <oldsource>names of translators</oldsource>
         <translation>dashinfantry, Zichen Wang</translation>
@@ -134,548 +131,558 @@
     <message id="cover-no-downloads">
         <location filename="../qml/cover/CoverPage.qml" line="56"/>
         <source>No downloads at present</source>
-        <translation>No downloads at present</translation>
+        <translation>Inga nerladdningar just nu</translation>
     </message>
     <message id="ytdl-unvailable">
         <location filename="../qml/pages/YTDLPage.qml" line="56"/>
         <source>You seem to be missing a working %1</source>
         <oldsource>You seem to be missing a working youtube-dl</oldsource>
-        <translation>You seem to be missing a working %1</translation>
+        <translation>Du verkar sakna en fungerande %1</translation>
     </message>
     <message id="ytdl-error">
         <location filename="../qml/pages/YTDLPage.qml" line="59"/>
         <source>There was an error downloading %1</source>
         <oldsource>There was an error downloading youtube-dl</oldsource>
-        <translation>There was an error downloading %1</translation>
+        <translation>Ett fel inträffade vid nerladdning av %1</translation>
     </message>
     <message id="ytdl-downloading">
         <location filename="../qml/pages/YTDLPage.qml" line="62"/>
         <source>%1 is being downloaded</source>
         <oldsource>youtube-dl is being downloaded</oldsource>
-        <translation>%1 is being downloaded</translation>
+        <translation>%1 laddas ner</translation>
     </message>
     <message id="ytdl-unvailable-hint-offline">
         <location filename="../qml/pages/YTDLPage.qml" line="90"/>
         <source>Go online, then click the button below to start the download</source>
-        <translation>Go online, then click the button below to start the download</translation>
+        <translation>Anslut till nätet och tryck sedan på nedanstående knapp för att starta nerladdningen</translation>
     </message>
     <message id="ytdl-downloading-hint">
         <location filename="../qml/pages/YTDLPage.qml" line="96"/>
         <source>Please be patient</source>
-        <translation>Please be patient</translation>
+        <translation>Ha tålamod</translation>
     </message>
     <message id="ytdl-download-button">
         <location filename="../qml/pages/YTDLPage.qml" line="119"/>
         <source>Download</source>
         <oldsource>Download %1</oldsource>
-        <translation>Download</translation>
+        <translation>Ladda ner</translation>
     </message>
     <message id="ytdl-error-busy">
         <location filename="../qml/pages/YTDLPage.qml" line="139"/>
         <source>Try again later</source>
-        <translation>Try again later</translation>
+        <translation>Försök igen senare</translation>
     </message>
     <message id="ytdl-error-download-failed">
         <location filename="../qml/pages/YTDLPage.qml" line="142"/>
         <source>Download failed</source>
-        <translation>Download failed</translation>
+        <translation>Nerladdning mysslyckades</translation>
     </message>
     <message id="ytdl-error-file-dir-creation">
         <location filename="../qml/pages/YTDLPage.qml" line="145"/>
         <source>Failed to create file/directory</source>
-        <translation>Failed to create file/directory</translation>
+        <translation>Kunde inte skapa fil/mapp</translation>
     </message>
     <message id="ytdl-error-config-malformed">
         <location filename="../qml/pages/YTDLPage.qml" line="148"/>
         <source>Malformed configuration file. Try to download again.</source>
-        <translation>Malformed configuration file. Try to download again.</translation>
+        <translation>Felformaterad konfigurationsfil. Försök ladda ner igen.</translation>
     </message>
     <message id="ytdl-error-no-space">
         <location filename="../qml/pages/YTDLPage.qml" line="151"/>
         <source>No space left on device</source>
-        <translation>No space left on device</translation>
+        <translation>Det finns inget utrymme kvar på enheten</translation>
     </message>
     <message id="ytdl-error-python">
         <location filename="../qml/pages/YTDLPage.qml" line="154"/>
         <source>Python executable not found</source>
-        <translation>Python executable not found</translation>
+        <translation>Körbar Python kan inte hittas</translation>
     </message>
     <message id="ytdl-error-unknown">
         <location filename="../qml/pages/YTDLPage.qml" line="157"/>
         <source>An unknown error has occurred</source>
         <oldsource>Something bad has happened</oldsource>
-        <translation>An unknown error has occurred</translation>
+        <translation>Ett okänt fel har inträffat</translation>
     </message>
     <message id="ytdl-error-unsupported-config-file-format">
         <location filename="../qml/pages/YTDLPage.qml" line="160"/>
         <source>Unsupported configuration file format. Try to update the application.</source>
-        <translation>Unsupported configuration file format. Try to update the application.</translation>
+        <translation>Konfigurationsfilens format stöds inte. Försök uppdatera appen.</translation>
     </message>
     <message id="ytdl-error-none">
         <location filename="../qml/pages/YTDLPage.qml" line="163"/>
         <source>All is well</source>
-        <translation>All is well</translation>
+        <translation>Allt är bra</translation>
     </message>
     <message id="ytdl-error-offline">
         <location filename="../qml/pages/YTDLPage.qml" line="166"/>
         <source>Your device is offline</source>
         <oldsource>The device is offline</oldsource>
-        <translation>Your device is offline</translation>
+        <translation>Din enhet är offline</translation>
     </message>
     <message id="ytdl-unvailable-hint">
         <location filename="../qml/pages/YTDLPage.qml" line="86"/>
         <source>Click the button below to start the download</source>
-        <translation>Click the button below to start the download</translation>
+        <translation>Tryck på knappen nedan för att starta nerladdningen</translation>
     </message>
     <message id="ytdl-error-hint">
         <location filename="../qml/pages/YTDLPage.qml" line="93"/>
         <source>Click the button below to try again</source>
-        <translation>Click the button below to try again</translation>
+        <translation>Tryck på knappen nedan för att försöka igen</translation>
     </message>
     <message id="nofification-download-ytdl-update-available-summary">
-        <location filename="../qml/harbour-vodman.qml" line="135"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="144"/>
         <source>Update available</source>
         <oldsource>%1 update available</oldsource>
-        <translation>Update available</translation>
+        <translation>Uppdatering tillgänglig</translation>
     </message>
     <message id="nofification-ytdl-update-available-body">
-        <location filename="../qml/harbour-vodman.qml" line="138"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="147"/>
         <source>%1 version %2 available</source>
         <oldsource>youtube-dl version %1 available</oldsource>
-        <translation>%1 version %2 available</translation>
+        <translation>%1-version %2 tillgänglig</translation>
     </message>
     <message id="nofification-ytdl-update-available-action">
-        <location filename="../qml/harbour-vodman.qml" line="143"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="152"/>
         <source>Update</source>
         <oldsource>Update youtube-dl</oldsource>
-        <translation>Update</translation>
+        <translation>Uppdatera</translation>
     </message>
     <message id="select-video-format-dialog-title">
         <location filename="../qml/pages/DownloadPage.qml" line="70"/>
         <source>Select video format</source>
-        <translation>Select video format</translation>
+        <translation>Välj videoformat</translation>
     </message>
     <message id="select-audio-format-dialog-title">
         <location filename="../qml/pages/DownloadPage.qml" line="96"/>
         <source>Select audio format</source>
-        <translation>Select audio format</translation>
+        <translation>Välj ljudformat</translation>
     </message>
     <message id="select-av-format-dialog-title">
         <location filename="../qml/pages/DownloadPage.qml" line="129"/>
         <source>Select a format</source>
-        <translation>Select a format</translation>
+        <translation>Välj ett format</translation>
     </message>
     <message id="error-youtube-dl-not-working">
-        <location filename="../qml/pages/DownloadPage.qml" line="260"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="266"/>
         <source>%1 not working</source>
-        <translation>%1 not working</translation>
+        <translation>%1 fungerar inte</translation>
     </message>
     <message id="error-youtube-dl-process-crashed">
-        <location filename="../qml/pages/DownloadPage.qml" line="265"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="271"/>
         <source>%1 process crashed</source>
         <oldsource>^ process crashed</oldsource>
-        <translation>%1 process crashed</translation>
+        <translation>%1-processen kraschade</translation>
     </message>
     <message id="error-download-timed-out">
-        <location filename="../qml/pages/DownloadPage.qml" line="270"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="276"/>
         <source>Download timed out</source>
-        <translation>Download timed out</translation>
+        <translation>Tidsgränsen för nerladdning överskreds</translation>
     </message>
     <message id="error-invalid-response">
-        <location filename="../qml/pages/DownloadPage.qml" line="275"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="281"/>
         <source>Host delivered an invalid response to VOD format request</source>
-        <translation>Host delivered an invalid response to VOD format request</translation>
+        <translation>Värddatorn returnerade ett ogiltigt svar på VOD-formatbegäran</translation>
     </message>
     <message id="error-unsupported-url">
-        <location filename="../qml/pages/DownloadPage.qml" line="280"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="286"/>
         <source>%1 doesn&apos;t know how to handle that URL</source>
-        <translation>%1 doesn&apos;t know how to handle that URL</translation>
+        <translation>%1 kan inte hantera denna URL</translation>
     </message>
     <message id="error-no-video">
-        <location filename="../qml/pages/DownloadPage.qml" line="285"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="291"/>
         <source>No video content for URL</source>
-        <translation>No video content for URL</translation>
+        <translation>Inget videoinnehåll på denna URL</translation>
     </message>
     <message id="error-format-not-available">
-        <location filename="../qml/pages/DownloadPage.qml" line="290"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="296"/>
         <source>The format you selected is not available. Try again or choose another format.</source>
-        <translation>The format you selected is not available. Try again or choose another format.</translation>
+        <translation>Det valda formatet finns inte tillgängligt. Försök igen eller välj ett annat format.</translation>
     </message>
     <message id="error-network-down">
-        <location filename="../qml/pages/DownloadPage.qml" line="295"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="301"/>
         <source>Network down.</source>
-        <translation>Network down.</translation>
+        <translation>Nätverk nere.</translation>
     </message>
     <message id="error-invalid-url-preview-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="299"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="305"/>
         <source>Invalid URL</source>
-        <translation>Invalid URL</translation>
+        <translation>Nätverk nere.</translation>
     </message>
     <message id="error-invalid-url-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="301"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="307"/>
         <source>Invalid URL &apos;%1&apos;</source>
-        <translation>Invalid URL &apos;%1&apos;</translation>
+        <translation>Ogiltig URL &apos;%1&apos;</translation>
     </message>
     <message id="error-no-space">
-        <location filename="../qml/pages/DownloadPage.qml" line="306"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="312"/>
         <source>No space left on device.</source>
-        <translation>No space left on device.</translation>
+        <translation>Inget ledigt utrymme på enheten.</translation>
     </message>
     <message id="error-already-downloading">
-        <location filename="../qml/pages/DownloadPage.qml" line="310"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="316"/>
         <source>Already downloading %1</source>
-        <translation>Already downloading %1</translation>
+        <translation>%1 laddas redan ner</translation>
     </message>
     <message id="error-content-gone-preview-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="316"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="322"/>
         <source>Video gone</source>
-        <translation>Video gone</translation>
+        <translation>Video borta</translation>
     </message>
     <message id="error-content-gone-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="318"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="324"/>
         <source>Video &apos;%1&apos; is no longer available.</source>
-        <translation>Video &apos;%1&apos; is no longer available.</translation>
+        <translation>Video &apos;%1&apos; är inte längre tillgänglig.</translation>
     </message>
     <message id="error-signature-extraction-failed-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="322"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="328"/>
         <source>Failed to locate video signature. Update %1 and try again.</source>
-        <translation>Failed to locate video signature. Update %1 and try again.</translation>
+        <translation>%1 kunde inte hitta videosignaturen. Uppdatera %1 och försök igen.</translation>
     </message>
     <message id="error-temporary-name-resolution-failure-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="326"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="332"/>
         <source>Temporary name resolution failure. Try again later.</source>
-        <translation>Temporary name resolution failure. Try again later.</translation>
+        <translation>Tillfälligt fel i namnmatchningen. Försök igen senare.</translation>
     </message>
     <message id="error-access">
-        <location filename="../qml/pages/DownloadPage.qml" line="330"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="336"/>
         <source>Access denied</source>
-        <translation>Access denied</translation>
+        <translation>Åtkomst nekad</translation>
     </message>
     <message id="error-too-many-requests">
-        <location filename="../qml/pages/DownloadPage.qml" line="334"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="340"/>
         <source>Too many requests. Try again later or update %1.</source>
-        <translation>Too many requests. Try again later or update %1.</translation>
+        <translation>För många förfrågningar. Försök senare eller uppdatera %1.</translation>
     </message>
     <message id="error-ssl-cert-verify">
-        <location filename="../qml/pages/DownloadPage.qml" line="338"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="344"/>
         <source>SSL certificate verfication failed.</source>
-        <translation>SSL certificate verfication failed.</translation>
+        <translation>Verifiering av SSL-certifikatet misslyckades.</translation>
     </message>
     <message id="error-different-streams-codecs">
-        <location filename="../qml/pages/DownloadPage.qml" line="342"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="348"/>
         <source>Different streams/codecs detected. Files may be incomplete and/or not play.</source>
-        <translation type="unfinished"></translation>
+        <translation>Olika strömmar/kodekar identifierade. Filer kan vara ofullständiga eller inte gå att spela upp.</translation>
     </message>
     <message id="error-unknown">
-        <location filename="../qml/pages/DownloadPage.qml" line="347"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="353"/>
         <source>Yikes! An unknown error has occured :/</source>
-        <translation>Yikes! An unknown error has occured :/</translation>
+        <translation>Ett okänt fel har inträffat :/</translation>
     </message>
     <message id="retry">
-        <location filename="../qml/pages/DownloadPage.qml" line="354"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="360"/>
         <source>Retry</source>
-        <translation>Retry</translation>
+        <translation>Försök igen</translation>
     </message>
     <message id="play">
-        <location filename="../qml/pages/DownloadPage.qml" line="373"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="880"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="379"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="886"/>
         <source>Play</source>
-        <translation>Play</translation>
+        <translation>Spela</translation>
     </message>
     <message id="nofification-download-started-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="431"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="437"/>
         <source>Started download of &apos;%1&apos;</source>
-        <translation>Started download of &apos;%1&apos;</translation>
+        <translation>Nerladdning av &apos;%1&apos; påbörjad</translation>
     </message>
     <message id="notification-busy">
-        <location filename="../qml/pages/DownloadPage.qml" line="441"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="452"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="447"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="458"/>
         <source>%1 is busy. Try again later.</source>
-        <translation>%1 is busy. Try again later.</translation>
+        <translation>%1 iär upptagen. Försök igen, senare.</translation>
     </message>
     <message id="nofification-download-failed-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="466"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="472"/>
         <source>Download failed</source>
-        <translation>Download failed</translation>
+        <translation>Nerladdning mysslyckades</translation>
     </message>
     <message id="nofification-download-finished-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="485"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="491"/>
         <source>Download finished</source>
-        <translation>Download finished</translation>
+        <translation>Nerladdning slutförd</translation>
     </message>
     <message id="nofification-download-started-preview-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="495"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="501"/>
         <source>Download started</source>
-        <translation>Download started</translation>
+        <translation>Nerladdning påbörjad</translation>
     </message>
     <message id="menu-item-about-vodman">
-        <location filename="../qml/pages/DownloadPage.qml" line="507"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="513"/>
         <source>About %1</source>
-        <translation>About %1</translation>
+        <translation>Om %1</translation>
     </message>
     <message id="menu-item-settings">
-        <location filename="../qml/pages/DownloadPage.qml" line="513"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="519"/>
         <source>Settings</source>
-        <translation>Settings</translation>
+        <translation>Inställningar</translation>
     </message>
     <message id="menu-item-clear-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="625"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="631"/>
         <source>Clear clipboard</source>
-        <translation>Clear clipboard</translation>
+        <translation>Rensa urklipp</translation>
     </message>
     <message id="menu-item-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="634"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="640"/>
         <source>Cancel all downloads</source>
-        <translation>Cancel all downloads</translation>
+        <translation>Avbryt alla nerladdningar</translation>
     </message>
     <message id="remorse-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="639"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="645"/>
         <source>Stopping all downloads</source>
-        <translation>Stopping all downloads</translation>
+        <translation>Stoppar alla nerladdningar</translation>
     </message>
     <message id="menu-item-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="646"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="652"/>
         <source>Cancel all downloads and delete files</source>
-        <translation>Cancel all downloads and delete files</translation>
+        <translation>Avbryt alla nerladdningar och ta bort filerna</translation>
     </message>
     <message id="remorse-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="651"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="657"/>
         <source>Purging all downloads</source>
-        <translation>Purging all downloads</translation>
+        <translation>Tar bort alla nerladdningar</translation>
     </message>
     <message id="menu-item-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="658"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="664"/>
         <source>Download from clipboard</source>
-        <translation>Download from clipboard</translation>
+        <translation>Ladda ner från urklipp</translation>
     </message>
     <message id="download-page-header">
-        <location filename="../qml/pages/DownloadPage.qml" line="676"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="682"/>
         <source>Downloads</source>
-        <translation>Downloads</translation>
+        <translation>Nerladdningar</translation>
     </message>
     <message id="download-item-remorse-cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="696"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="702"/>
         <source>Stopping %1</source>
-        <translation>Stopping %1</translation>
+        <translation>Stoppar %1</translation>
     </message>
     <message id="unit-gb">
-        <location filename="../qml/pages/DownloadPage.qml" line="803"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="808"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="809"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="814"/>
         <source>%1 GB</source>
         <translation>%1 GB</translation>
     </message>
     <message id="unit-mb">
-        <location filename="../qml/pages/DownloadPage.qml" line="812"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="818"/>
         <source>%1 MB</source>
         <translation>%1 MB</translation>
     </message>
     <message id="download-item-vod-file">
-        <location filename="../qml/pages/DownloadPage.qml" line="828"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="834"/>
         <source>file %1</source>
-        <translation>file %1</translation>
+        <translation>fil %1</translation>
     </message>
     <message id="download-item-cancel-and-delete" numerus="yes">
-        <location filename="../qml/pages/DownloadPage.qml" line="868"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="874"/>
         <source>Cancel and delete file</source>
         <translation>
-            <numerusform>Cancel and delete file</numerusform>
-            <numerusform>Cancel and delete files</numerusform>
+            <numerusform>Avbryt och ta bort filen</numerusform>
+            <numerusform>Avbryt och ta bort filerna</numerusform>
         </translation>
     </message>
     <message id="cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="874"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="880"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Avbryt</translation>
     </message>
     <message id="download-item-open-webpage">
-        <location filename="../qml/pages/DownloadPage.qml" line="887"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="893"/>
         <source>Open webpage</source>
-        <translation>Open webpage</translation>
+        <translation>Öppna webbsidan</translation>
     </message>
     <message id="download-item-copy-file-path-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="897"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="903"/>
         <source>Copy file path to clipboard</source>
-        <translation>Copy file path to clipboard</translation>
+        <translation>&gt;Kopiera filsökväg till urklipp</translation>
     </message>
     <message id="download-placeholder-text-metadata-download">
-        <location filename="../qml/pages/DownloadPage.qml" line="909"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="915"/>
         <source>Downloading VOD metadata</source>
-        <translation>Downloading VOD metadata</translation>
+        <translation>Laddar ner VOD metadata</translation>
     </message>
     <message id="download-placeholder-text-waiting-for-download-to-start">
-        <location filename="../qml/pages/DownloadPage.qml" line="914"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="920"/>
         <source>Download will start momentarily</source>
-        <translation>Download will start momentarily</translation>
+        <translation>Nerladdningen börjar omedelbart</translation>
     </message>
     <message id="download-placeholder-text-no-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="918"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="924"/>
         <source>No downloads at present</source>
-        <translation>No downloads at present</translation>
+        <translation>Inga nerladdningar just nu</translation>
     </message>
     <message id="download-placeholder-hint-pull-down-to-start-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="928"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="934"/>
         <source>Pull down to start download using the URL in the clipboard</source>
-        <translation>Pull down to start download using the URL in the clipboard</translation>
+        <translation>Dra neråt för att starta nerladdning från URL i urklipp</translation>
     </message>
     <message id="download-placeholder-hint-copy-url-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="932"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="938"/>
         <source>Copy a URL to the clipboard then pull down to start the download</source>
-        <translation>Copy a URL to the clipboard then pull down to start the download</translation>
+        <translation>Kopiera URL till urklipp och dra sedan neråt för att starta nerladdningen</translation>
     </message>
     <message id="settings-network-header">
         <location filename="../qml/pages/SettingsPage.qml" line="131"/>
         <source>Network</source>
-        <translation>Network</translation>
+        <translation>Nätverk</translation>
     </message>
     <message id="settings-network-connection-type">
         <location filename="../qml/pages/SettingsPage.qml" line="138"/>
         <source>Network connection type</source>
-        <translation>Network connection type</translation>
+        <translation>Nätverkets anslutningstyp</translation>
     </message>
     <message id="settings-network-connection-autodetect">
         <location filename="../qml/pages/SettingsPage.qml" line="142"/>
         <source>Autodetect</source>
-        <translation>Autodetect</translation>
+        <translation>Identifiera automatiskt</translation>
     </message>
     <message id="settings-network-connection-broadband">
         <location filename="../qml/pages/SettingsPage.qml" line="146"/>
         <source>Broadband</source>
-        <translation>Broadband</translation>
+        <translation>Bredband</translation>
     </message>
     <message id="settings-network-connection-mobile">
         <location filename="../qml/pages/SettingsPage.qml" line="150"/>
         <source>Mobile</source>
-        <translation>Mobile</translation>
+        <translation>Mobil</translation>
     </message>
     <message id="settings-network-broadband-label">
         <location filename="../qml/pages/SettingsPage.qml" line="169"/>
         <source>Broadband</source>
-        <translation>Broadband</translation>
+        <translation>Bredband</translation>
     </message>
     <message id="settings-network-mobile-label">
         <location filename="../qml/pages/SettingsPage.qml" line="180"/>
         <source>Mobile</source>
-        <translation>Mobile</translation>
+        <translation>Mobil</translation>
+    </message>
+    <message id="settings-prefer-hw-codecs-text">
+        <location filename="../qml/pages/SettingsPage.qml" line="191"/>
+        <source>Prefer hardware-decodable codecs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-prefer-hw-codecs-desc">
+        <location filename="../qml/pages/SettingsPage.qml" line="193"/>
+        <source>Picks VP9 or H.264 instead of AV1, so Flimmer can decode the video in hardware.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message id="settings-save-location-header">
-        <location filename="../qml/pages/SettingsPage.qml" line="191"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="200"/>
         <source>Location</source>
-        <translation>Location</translation>
+        <translation>Plats</translation>
     </message>
     <message id="settings-save-location-directory-label">
-        <location filename="../qml/pages/SettingsPage.qml" line="202"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="211"/>
         <source>Directory</source>
-        <translation>Directory</translation>
+        <translation>Mapp</translation>
     </message>
     <message id="settings-save-location-directory-downloads">
-        <location filename="../qml/pages/SettingsPage.qml" line="206"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="215"/>
         <source>Downloads</source>
-        <translation>Downloads</translation>
+        <translation>Nerladdningar</translation>
     </message>
     <message id="settings-save-location-directory-videos">
-        <location filename="../qml/pages/SettingsPage.qml" line="210"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="219"/>
         <source>Videos</source>
-        <translation>Videos</translation>
+        <translation>Videor</translation>
     </message>
     <message id="settings-save-location-directory-custom">
-        <location filename="../qml/pages/SettingsPage.qml" line="214"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="223"/>
         <source>Custom</source>
-        <translation>Custom</translation>
+        <translation>Anpassat</translation>
     </message>
     <message id="settings-save-location-directory-field-label">
-        <location filename="../qml/pages/SettingsPage.qml" line="224"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="233"/>
         <source>VODs are saved here</source>
-        <translation>VODs are saved here</translation>
+        <translation>VOD:ar sparas här</translation>
     </message>
     <message id="settings-save-location-directory-field-placeholder">
-        <location filename="../qml/pages/SettingsPage.qml" line="226"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="235"/>
         <source>Default directory to save VODs</source>
-        <translation>Default directory to save VODs</translation>
+        <translation>Standardmapp för att spara VOD:ar</translation>
     </message>
     <message id="settings-save-location-pick-directory">
-        <location filename="../qml/pages/SettingsPage.qml" line="239"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="248"/>
         <source>Pick a directory</source>
-        <translation>Pick a directory</translation>
+        <translation>Välj en mapp</translation>
     </message>
     <message id="settings-save-location-file-name-combobox-label">
-        <location filename="../qml/pages/SettingsPage.qml" line="268"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="277"/>
         <source>File name</source>
-        <translation>File name</translation>
+        <translation>Filnamn</translation>
     </message>
     <message id="settings-save-location-file-name-combobox-item-title">
-        <location filename="../qml/pages/SettingsPage.qml" line="272"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="281"/>
         <source>Title</source>
-        <translation>Title</translation>
+        <translation>Titel</translation>
     </message>
     <message id="settings-save-location-file-name-combobox-item-video-id">
-        <location filename="../qml/pages/SettingsPage.qml" line="276"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="285"/>
         <source>Video ID</source>
         <oldsource>Video id</oldsource>
         <translation>Video ID</translation>
     </message>
     <message id="settings-save-location-file-name-combobox-item-custom">
-        <location filename="../qml/pages/SettingsPage.qml" line="280"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="289"/>
         <source>Custom</source>
-        <translation>Custom</translation>
+        <translation>Anpassat</translation>
     </message>
     <message id="settings-save-location-file-name-textfield-label">
-        <location filename="../qml/pages/SettingsPage.qml" line="306"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="315"/>
         <source>File name template for VODs</source>
-        <translation>File name template for VODs</translation>
+        <translation>Filnamnsmall för VOD:ar</translation>
     </message>
     <message id="settings-save-location-file-name-textfield-placeholder">
-        <location filename="../qml/pages/SettingsPage.qml" line="308"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="317"/>
         <source>File name template for VODs</source>
-        <translation>File name template for VODs</translation>
+        <translation>Filnamnsmall för VOD:ar</translation>
     </message>
     <message id="settings-save-location-file-name-description">
-        <location filename="../qml/pages/SettingsPage.qml" line="318"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="327"/>
         <source>Tags {title} {id} {formatid} will be substituded from the VOD&apos;s meta data.</source>
-        <translation>Tags {title} {id} {formatid} will be substituded from the VOD&apos;s meta data.</translation>
+        <translation>Taggar {title} {id} {formatid}, kommer att hämtas från VOD:ens metadata.</translation>
     </message>
     <message id="settings-ytdl-downloading">
-        <location filename="../qml/pages/SettingsPage.qml" line="347"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="356"/>
         <source>Update is being downloaded</source>
         <oldsource>%1 is being downloaded</oldsource>
-        <translation>Update is being downloaded</translation>
+        <translation>Uppdatering laddas ner</translation>
     </message>
     <message id="settings-ytdl-unavailable">
-        <location filename="../qml/pages/SettingsPage.qml" line="351"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="360"/>
         <source>Update is not available</source>
         <oldsource>%1 is not available</oldsource>
-        <translation>Update is not available</translation>
+        <translation>Ingen tillgänglig uppdatering</translation>
     </message>
     <message id="settings-ytdl-version">
-        <location filename="../qml/pages/SettingsPage.qml" line="354"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="363"/>
         <source>%1 version %2</source>
         <translation>%1 version %2</translation>
     </message>
     <message id="settings-ytdl-update-available">
-        <location filename="../qml/pages/SettingsPage.qml" line="366"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="375"/>
         <source>%1 version %2 is available for update</source>
         <oldsource>%1 version %1 is available for update</oldsource>
-        <translation>%1 version %2 is available for update</translation>
+        <translation>%1 version %2 finns tillgänglig för uppdatering</translation>
     </message>
     <message id="settings-ytdl-update">
-        <location filename="../qml/pages/SettingsPage.qml" line="377"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="386"/>
         <source>Update</source>
-        <translation>Update</translation>
+        <translation>Uppdatera</translation>
     </message>
     <message id="settings-ytdl-use-part-files-text">
-        <location filename="../qml/pages/SettingsPage.qml" line="389"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="398"/>
         <source>Use .part files</source>
-        <translation></translation>
+        <translation>Använd .part-filer</translation>
     </message>
     <message id="settings-ytdl-use-part-files-desc">
-        <location filename="../qml/pages/SettingsPage.qml" line="391"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="400"/>
         <source>Partial download files are used by default to keep track of download progress. With the setting off, video data is written directly to the target file. Some downloads will only succeed with this setting turned off.</source>
         <oldsource>Partial download files are used by default to keep track of download progress. With the setting off, output is written directly to the target file. Some downloads will only succeed with this setting turned off.</oldsource>
-        <translation>Partial download files are used by default to keep track of download progress. With the setting off, video data is written directly to the target file. Some downloads will only succeed with this setting turned off.</translation>
+        <translation>Partiellt nerladdade filer används som standard för att hålla reda på nerladdningsförloppet. När inställningen är avstängd skrivs videodata direkt till målfilen. Vissa nerladdningar lyckas bara när den här inställningen är avstängd.</translation>
     </message>
     <message id="settings-page-header">
-        <location filename="../qml/pages/SettingsPage.qml" line="427"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="436"/>
         <source>Settings</source>
-        <translation>Settings</translation>
+        <translation>Inställningar</translation>
     </message>
 </context>
 </TS>

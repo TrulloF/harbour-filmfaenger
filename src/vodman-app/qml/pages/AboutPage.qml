@@ -48,7 +48,7 @@ Page {
                 width: parent.width
 
                 Image {
-                    source: "/usr/share/icons/hicolor/128x128/apps/harbour-vodman.png"
+                    source: "/usr/share/icons/hicolor/128x128/apps/harbour-filmfaenger.png"
                     anchors.horizontalCenter: parent.horizontalCenter
                     fillMode: Image.PreserveAspectFit
                     width: Theme.iconSizeLarge
@@ -90,6 +90,13 @@ Page {
                 }
 
                 Label {
+                    text: "SailYT-DL"
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    font.pixelSize: Theme.fontSizeMedium
+                    color: Theme.secondaryHighlightColor
+                }
+
+                Label {
                     visible: YTDLDownloader.downloadStatus === YTDLDownloader.StatusReady
                     text: YTDLDownloader.ytdlName + " " + YTDLDownloader.ytdlVersion
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -113,8 +120,8 @@ Page {
             LinkedLabel {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2*x
-                //% "%1 is a versatile tool for downloading videos on demand (VODs) to your device from popular sites such as <a href='https://www.youtube.com/'>Youtube</a> or <a href='https://www.twitch.tv/'>Twitch</a>."
-                text: qsTrId("about-description-text").arg(App.displayName)
+                //% "%1 downloads videos from the many sites %2 supports and plays them with Flimmer."
+                text: qsTrId("ff-about-description-text").arg(App.displayName).arg(YTDLDownloader.ytdlNameOrDefault)
                 wrapMode: Text.WordWrap
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.secondaryHighlightColor
@@ -129,8 +136,8 @@ Page {
             LinkedLabel {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2*x
-                //% "Copyright © 2018-2024 Jean Gressmann.<br/><br/>%1 is available under the <a href='https://opensource.org/licenses/MIT'>MIT</a> license.<br/>%1 uses %2 which is in the <a href='http://unlicense.org/'>public domain</a>."
-                text: qsTrId("about-licensing-text").arg(App.displayName).arg(YTDLDownloader.ytdlName)
+                //% "%1 is a fork of <a href='https://github.com/jgressmann/harbour-vodman'>Vodman</a>, Copyright © 2018-2024 Jean Gressmann.<br/><br/>%1 is available under the <a href='https://opensource.org/licenses/MIT'>MIT</a> license.<br/>%1 uses %2 which is in the <a href='http://unlicense.org/'>public domain</a>."
+                text: qsTrId("ff-about-licensing-text").arg(App.displayName).arg(YTDLDownloader.ytdlNameOrDefault)
                 wrapMode: Text.WordWrap
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.secondaryHighlightColor
@@ -145,8 +152,8 @@ Page {
             LinkedLabel {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2*x
-                //% "The sources are available on <a href='https://github.com/jgressmann/harbour-vodman'>GitHub</a>."
-                text: qsTrId("about-sources-text")
+                //% "The sources of Vodman are available on <a href='https://github.com/jgressmann/harbour-vodman'>GitHub</a>."
+                text: qsTrId("ff-about-sources-text")
                 wrapMode: Text.WordWrap
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.secondaryHighlightColor

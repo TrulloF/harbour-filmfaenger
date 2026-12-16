@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-filmfaenger
+Exec=harbour-filmfaenger
+Name=Filmfänger
+Name[de]=Filmfänger
+Comment=Video downloader
+Comment[de]=Video-Downloader
+
+#https://github.com/sailfishos/sailjail-permissions
+[X-Sailjail]
+OrganizationName=org.tplabs
+ApplicationName=harbour-filmfaenger
+Permissions=Internet;UserDirs;PublicDir;RemovableMedia;Compatibility
+Sandboxing=Disabled

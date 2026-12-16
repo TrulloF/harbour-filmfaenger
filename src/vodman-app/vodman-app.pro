@@ -1,7 +1,7 @@
 # known to qmake
-VER_MAJ = 1
-VER_MIN = 2
-VER_PAT = 10
+VER_MAJ = 0
+VER_MIN = 1
+VER_PAT = 1
 
 VERSION = $${VER_MAJ}.$${VER_MIN}.$${VER_PAT}
 
@@ -14,18 +14,18 @@ DEFINES += VODMAN_NAMESPACE=\"\\\"\"$$VODMAN_NAMESPACE\"\\\"\"
 
 include(../vodman-lib/vodman.pri)
 
-TARGET = harbour-vodman
+TARGET = harbour-filmfaenger
 
 
 !CONFIG(debug, debug|release):DEFINES += QT_NO_DEBUG_OUTPUT
 
-DEFINES += VODMAN_APP_NAME=\"\\\"\"harbour-vodman\"\\\"\"
+DEFINES += VODMAN_APP_NAME=\"\\\"\"harbour-filmfaenger\"\\\"\"
 
 CONFIG += sailfishapp
 
-DISTFILES += harbour-vodman.desktop
+DISTFILES += harbour-filmfaenger.desktop
 DISTFILES += icons/cover.svg icons/icon.svg icons/tape.png
-DISTFILES += qml/harbour-vodman.qml \
+DISTFILES += qml/harbour-filmfaenger.qml \
     qml/cover/CoverPage.qml \
     qml/pages/DownloadPage.qml \
     qml/pages/SelectFormatDialog.qml \
@@ -36,11 +36,11 @@ DISTFILES += qml/harbour-vodman.qml \
     qml/Global.qml \
     qml/qmldir \
     .tx/config \
-    translations/harbour-vodman.ts \
-    translations/harbour-vodman-de.ts \
-    translations/harbour-vodman-sv.ts \
-    translations/harbour-vodman-zh_cn.ts \
-    translations/harbour-vodman-fr.ts
+    translations/harbour-filmfaenger.ts \
+    translations/harbour-filmfaenger-de.ts \
+    translations/harbour-filmfaenger-sv.ts \
+    translations/harbour-filmfaenger-zh_cn.ts \
+    translations/harbour-filmfaenger-fr.ts
 
 
 
@@ -56,16 +56,16 @@ CONFIG += sailfishapp_i18n_unfinished
 # planning to localize your app, remember to comment out the
 # following TRANSLATIONS line. And also do not forget to
 # modify the localized app name in the the .desktop file.
-TRANSLATIONS += translations/harbour-vodman.ts
-TRANSLATIONS += translations/harbour-vodman-de.ts
-TRANSLATIONS += translations/harbour-vodman-sv.ts
-TRANSLATIONS += translations/harbour-vodman-zh_cn.ts
-TRANSLATIONS += translations/harbour-vodman-fr.ts
+TRANSLATIONS += translations/harbour-filmfaenger.ts
+TRANSLATIONS += translations/harbour-filmfaenger-de.ts
+TRANSLATIONS += translations/harbour-filmfaenger-sv.ts
+TRANSLATIONS += translations/harbour-filmfaenger-zh_cn.ts
+TRANSLATIONS += translations/harbour-filmfaenger-fr.ts
 
 
 
 
-SOURCES += harbour-vodman.cpp \
+SOURCES += harbour-filmfaenger.cpp \
     VMQuickVodPlaylistDownload.cpp \
     VMQuickVodPlaylistDownloadModel.cpp \
     VMApp.cpp \

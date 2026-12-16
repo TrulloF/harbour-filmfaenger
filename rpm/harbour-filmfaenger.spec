@@ -3,13 +3,13 @@
 %{!?qtc_make:%define qtc_make make}
 %{?qtc_builddir:%define _builddir %qtc_builddir}
 
-Name:       harbour-vodman
-Summary:    Video On Demand (VOD) download tool for SailfishOS
-Version:    1.2.10
+Name:       harbour-filmfaenger
+Summary:    Video downloader (yt-dlp) for Sailfish OS
+Version:    0.1.1
 Release:    1
 Group:      Applications/Multimedia
 License:    MIT
-URL:        https://openrepos.net/content/jgressmann/vodman
+URL:        https://github.com/TrulloF/harbour-filmfaenger
 Source0:    %{name}-%{version}.tar.bz2
 
 BuildRequires:  pkgconfig(Qt5Core)
@@ -25,12 +25,15 @@ Requires:   pyotherside-qml-plugin-python3-qt5
 # QML Nemo plugins used
 Requires:   nemo-qml-plugin-notifications-qt5
 Requires:   nemo-qml-plugin-dbus-qt5
+# merges separate video and audio streams
+Requires:   ffmpeg-tools
 
 
 %description
 %{summary}
 
-Vodman uses youtube-dl or compatible programs for meta data extraction and video download.
+Filmfaenger (SailYT-DL) downloads videos with yt-dlp and plays them with Flimmer.
+It is a fork of Vodman by Jean Gressmann.
 
 %files
 %defattr(-,root,root,-)
