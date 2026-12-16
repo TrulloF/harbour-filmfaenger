@@ -51,17 +51,31 @@ Page {
             var labels = []
             var values = []
             var formats = {}
+            var entries = []
 
+            // one entry per resolution, highest first
             for (var i = 0; i < vod.videoFormats; ++i) {
                 var f = vod.videoFormat(i)
-                var res = f.width + "x" + f.height;
-                formats[res] = i;
+                if (!(f.width > 0 && f.height > 0)) {
+                    continue
+                }
+                var res = f.width + "x" + f.height
+                if (!(res in formats)) {
+                    formats[res] = entries.length
+                    entries.push({ "index": i, "width": f.width, "height": f.height })
+                }
             }
 
-            for (res in formats) {
-                var format_index = formats[res];
-                labels.push(res);
-                values.push(format_index);
+            entries.sort(function(a, b) { return b.height - a.height || b.width - a.width })
+            for (var j = 0; j < entries.length; ++j) {
+                var e = entries[j]
+                labels.push(Math.min(e.width, e.height) + "p (" + e.width + "x" + e.height + ")")
+                values.push(e.index)
+            }
+
+            if (entries.length < 2) {
+                more(entries.length ? entries[0].index : 0)
+                return
             }
 
             var dialog = pageStack.push(
@@ -237,6 +251,7 @@ Page {
         var fileName = settingDefaultFileName.value
         fileName = fileName.replace("{title}", "%(title)s")
         fileName = fileName.replace("{id}", "%(id)s")
+        fileName = fileName.replace("{resolution}", "%(height)sp")
 //        fileName = fileName.replace("{formatid}", format.id)
 //        if (playlist.vods > 1) { // youtube-dl meta var
 //            fileName += "_%(playlist_index)s"
@@ -244,6 +259,12 @@ Page {
         path = path + "/" + fileName + ".%(ext)s"
 
         if (settingPreferHwCodecs.value) {
+            // The J2's hardware decoders (H.264, HEVC, VP9) stop at 2560x1440,
+            // so "best" means at most 1440p; a resolution picked from the list
+            // is kept as it is.
+            if (search === "res") {
+                search = "res:1440"
+            }
             // The J2 decodes VP9 profile 0 and H.264 in hardware, but not AV1
             // or 10-bit VP9: rank those below VP9.
             search += ",vcodec:vp9"

@@ -72,7 +72,9 @@ ApplicationWindow {
     ConfigValue {
         id: settingDefaultFileName
         key: "/default/fileName"
-        defaultValue: "{title}"
+        // the resolution keeps downloads of one video in different
+        // resolutions apart (yt-dlp skips a file name that already exists)
+        defaultValue: "{title} ({resolution})"
     }
 
     ConfigValue {

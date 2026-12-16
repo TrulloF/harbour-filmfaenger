@@ -42,12 +42,14 @@ Page {
 
     function _propageFileName() {
 //        console.debug("_propageFileName")
-        if ("{title}" === settingDefaultFileName.value) {
+        if ("{title} ({resolution})" === settingDefaultFileName.value) {
             fileNameComboBox.currentIndex = 0
-        } else if ("{id}" === settingDefaultFileName.value) {
+        } else if ("{title}" === settingDefaultFileName.value) {
             fileNameComboBox.currentIndex = 1
-        } else {
+        } else if ("{id}" === settingDefaultFileName.value) {
             fileNameComboBox.currentIndex = 2
+        } else {
+            fileNameComboBox.currentIndex = 3
         }
     }
 
@@ -189,8 +191,8 @@ Page {
         TextSwitch {
             //% "Prefer hardware-decodable codecs"
             text: qsTrId("settings-prefer-hw-codecs-text")
-            //% "Picks VP9 or H.264 instead of AV1, so Flimmer can decode the video in hardware."
-            description: qsTrId("settings-prefer-hw-codecs-desc")
+            //% "Picks VP9 or H.264 instead of AV1, and with 'best' at most 1440p, so Flimmer can decode the video in hardware. The phone plays 4K only in software, which uses much more battery. A resolution chosen from the list is downloaded as chosen."
+            description: qsTrId("settings-prefer-hw-codecs-desc2")
             checked: settingPreferHwCodecs.value
             onClicked: settingPreferHwCodecs.value = checked
         }
@@ -277,6 +279,10 @@ Page {
                 label: qsTrId("settings-save-location-file-name-combobox-label")
                 menu: ContextMenu {
                     MenuItem {
+                        //% "Title (resolution)"
+                        text: qsTrId("settings-save-location-file-name-combobox-item-title-resolution")
+                    }
+                    MenuItem {
                         //% "Title"
                         text: qsTrId("settings-save-location-file-name-combobox-item-title")
                     }
@@ -294,9 +300,12 @@ Page {
 //                    console.debug("onCurrentIndexChanged " + currentIndex)
                     switch (currentIndex) {
                     case 0:
-                        settingDefaultFileName.value = "{title}"
+                        settingDefaultFileName.value = "{title} ({resolution})"
                         break
                     case 1:
+                        settingDefaultFileName.value = "{title}"
+                        break
+                    case 2:
                         settingDefaultFileName.value = "{id}"
                         break
                     }
@@ -323,8 +332,8 @@ Page {
                 x: Theme.horizontalPageMargin
                 width: parent.width-2*x
 //                width: parent.width
-                //% "Tags {title} {id} {formatid} will be substituded from the VOD's meta data."
-                text: qsTrId("settings-save-location-file-name-description")
+                //% "The placeholders {title}, {id} and {resolution} (for example 1080p) are filled in from the video. A file that already exists is not downloaded again."
+                text: qsTrId("ff-settings-file-name-description")
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeTiny
                 color: Theme.highlightColor

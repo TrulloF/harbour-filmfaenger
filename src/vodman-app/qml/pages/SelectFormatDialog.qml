@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2018, 2019 Jean Gressmann <jean@0x42.de>
+ * Copyright (c) 2019 Jean Gressmann <jean@0x42.de>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,70 +24,45 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 
-
+// Filmfaenger: a plain list instead of Vodman's ComboBox with a generated
+// menu. The old layout (Flickable with height: parent.height inside a Column)
+// never settled on Sailfish OS 5 and hung the app.
 Dialog {
     id: root
 
-    property alias formatIndex: comboBox.currentIndex
-    property alias title: header.title
-    canAccept: formatIndex !== -1
+    property string title
     property var values: []
     property var labels: []
+    property int formatIndex: -1
+    canAccept: formatIndex !== -1
 
-    onLabelsChanged: _updateMenu()
-    onValuesChanged: _updateMenu()
+    SilicaListView {
+        anchors.fill: parent
+        model: root.labels
 
-    function _updateMenu() {
-//        console.debug("currentIndex=" + comboBox.currentIndex)
-        comboBox.currentIndex = -1
-        if (values && labels && values.length === labels.length) {
-//            console.debug("make menu")
-//            console.debug("labels=" + labels)
-//            console.debug("values=" + values)
-            comboBox.menu = _makeMenu()
-        } else {
-            comboBox.menu = null
-        }
-    }
-
-    function _makeMenu() {
-        var str = "
-import QtQuick 2.0
-import Sailfish.Silica 1.0
-
-ContextMenu {
-"
-        for (var i = 0; i < labels.length; ++i) {
-            var label = labels[i]
-            str += "MenuItem {
-text: \"" + label + "\"
-}
-"
+        header: DialogHeader {
+            title: root.title
         }
 
-        str += "}\n"
+        delegate: ListItem {
+            contentHeight: Theme.itemSizeSmall
+            highlighted: down || index === root.formatIndex
 
-        return Qt.createQmlObject(str, comboBox)
-    }
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2*x
+                anchors.verticalCenter: parent.verticalCenter
+                truncationMode: TruncationMode.Fade
+                color: highlighted ? Theme.highlightColor : Theme.primaryColor
+                text: modelData
+            }
 
-    Column {
-        width: parent.width
-
-        DialogHeader {
-            id: header
-        }
-
-        Flickable {
-            // ComboBox requires a flickable ancestor
-            width: parent.width
-            height: parent.height
-            interactive: false
-
-            ComboBox {
-                id: comboBox
-                //% "Format"
-                label: qsTrId("format-label")
+            onClicked: {
+                root.formatIndex = index
+                root.accept()
             }
         }
+
+        VerticalScrollDecorator { }
     }
 }
