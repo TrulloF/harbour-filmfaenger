@@ -5,7 +5,7 @@
 
 Name:       harbour-filmfaenger
 Summary:    Video downloader (yt-dlp) for Sailfish OS
-Version:    0.2.4
+Version:    0.2.5
 Release:    1
 Group:      Applications/Multimedia
 License:    MIT
@@ -39,6 +39,7 @@ It is a fork of Vodman by Jean Gressmann.
 %defattr(-,root,root,-)
 %attr(0755,root,root) %{_bindir}/%{name}
 %{_datadir}/applications/%{name}.desktop
+%{_datadir}/dbus-1/services/io.github.trullof.harbour-filmfaenger.service
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 %{_datadir}/%{name}/qml/*
 %{_datadir}/%{name}/icons/*

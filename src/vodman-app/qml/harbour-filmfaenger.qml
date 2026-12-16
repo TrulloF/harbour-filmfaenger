@@ -171,14 +171,20 @@ ApplicationWindow {
              "name": "default",
              //% "Update"
              "displayName": qsTrId("nofification-ytdl-update-available-action"),
-             "service": "org.tplabs.filmfaenger",
+             "service": "io.github.trullof.filmfaenger",
              "path": "/instance",
-             "iface": "org.tplabs.filmfaenger",
+             "iface": "io.github.trullof.filmfaenger",
              "method": "updateYtdl",
          } ]
     }
 
 
+
+    // a link shared from the browser brings the app to the front
+    Connections {
+        target: shareReceiver
+        onPendingChanged: if (shareReceiver.hasPending) activate()
+    }
 
     function _updateYtdlOptions() {
         var options = []

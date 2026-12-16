@@ -1,7 +1,7 @@
 # known to qmake
 VER_MAJ = 0
 VER_MIN = 2
-VER_PAT = 4
+VER_PAT = 5
 
 VERSION = $${VER_MAJ}.$${VER_MIN}.$${VER_PAT}
 
@@ -22,6 +22,7 @@ TARGET = harbour-filmfaenger
 DEFINES += VODMAN_APP_NAME=\"\\\"\"harbour-filmfaenger\"\\\"\"
 
 CONFIG += sailfishapp
+QT += dbus
 
 DISTFILES += harbour-filmfaenger.desktop
 DISTFILES += icons/cover.svg icons/icon.svg icons/tape.png
@@ -70,7 +71,8 @@ SOURCES += harbour-filmfaenger.cpp \
     VMQuickVodPlaylistDownloadModel.cpp \
     VMApp.cpp \
     VMQuickConfigValue.cpp \
-    FFDenoInstaller.cpp
+    FFDenoInstaller.cpp \
+    FFShareReceiver.cpp
 
 
 
@@ -79,7 +81,8 @@ HEADERS += \
     VMQuickVodPlaylistDownloadModel.h \
     VMApp.h \
     VMQuickConfigValue.h \
-    FFDenoInstaller.h
+    FFDenoInstaller.h \
+    FFShareReceiver.h
 
 
 
@@ -87,4 +90,10 @@ HEADERS += \
 icons.path = /usr/share/$${TARGET}/icons
 icons.files = icons/cover.svg icons/icon.svg icons/tape.png
 INSTALLS += icons
+
+# D-Bus activation for the share target: sailjail generates this file only
+# for sandboxed apps
+dbus_service.path = /usr/share/dbus-1/services
+dbus_service.files = io.github.trullof.harbour-filmfaenger.service
+INSTALLS += dbus_service
 

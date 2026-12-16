@@ -24,6 +24,7 @@
 #include <QDebug>
 #include <QQuickView>
 #include <QGuiApplication>
+#include <QQmlContext>
 #include <QQmlEngine>
 #include <QSettings>
 
@@ -35,6 +36,7 @@
 #include "VMYTDL.h"
 #include "VMQuickConfigValue.h"
 #include "FFDenoInstaller.h"
+#include "FFShareReceiver.h"
 
 static QObject *vmAppProvider(QQmlEngine *, QJSEngine *)
 {
@@ -78,8 +80,13 @@ int main(int argc, char *argv[])
 
 
     QScopedPointer<QQuickView> view(SailfishApp::createView());
+    // owned by the application, so it outlives the view and its QML
+    FFShareReceiver* shareReceiver = new FFShareReceiver(app.data());
+    view->rootContext()->setContextProperty(QStringLiteral("shareReceiver"), shareReceiver);
     view->setSource(SailfishApp::pathToMainQml());
     view->requestActivate();
     view->show();
+    // after the QML is loaded, so a share that started the app is not lost
+    shareReceiver->registerOnSessionBus();
     return app->exec();
 }

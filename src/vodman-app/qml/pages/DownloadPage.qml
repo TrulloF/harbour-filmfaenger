@@ -46,6 +46,21 @@ Page {
         vodDownloadModel.startDownloadMetaData(vodDownloadModel.newToken(), url)
     }
 
+    // links shared from the browser (FFShareReceiver); they wait until
+    // yt-dlp is ready
+    function _startSharedDownloads() {
+        while (canStartDownload && shareReceiver.hasPending) {
+            _download(shareReceiver.takePending())
+        }
+    }
+
+    onCanStartDownloadChanged: _startSharedDownloads()
+
+    Connections {
+        target: shareReceiver
+        onPendingChanged: page._startSharedDownloads()
+    }
+
     function _selectVideoFormat(vod, more) {
         if (vod.videoFormats > 1) {
             var labels = []
@@ -380,9 +395,9 @@ Page {
                                                //% "Retry"
                                                "displayName": qsTrId("retry"),
                                                "icon": "icon-cover-refresh",
-                                               "service": "org.tplabs.filmfaenger",
+                                               "service": "io.github.trullof.filmfaenger",
                                                "path": "/instance",
-                                               "iface": "org.tplabs.filmfaenger",
+                                               "iface": "io.github.trullof.filmfaenger",
                                                "method": "download",
                                                "arguments": [ url ]
                                            } ]
@@ -399,9 +414,9 @@ Page {
                                                  //% "Play"
                                                  "displayName": qsTrId("play"),
                                                  "icon": "icon-cover-play",
-                                                 "service": "org.tplabs.filmfaenger",
+                                                 "service": "io.github.trullof.filmfaenger",
                                                  "path": "/instance",
-                                                 "iface": "org.tplabs.filmfaenger",
+                                                 "iface": "io.github.trullof.filmfaenger",
                                                  "method": "play",
                                                  "arguments": [ download.file(0).filePath ]
                                              } ]
@@ -409,6 +424,7 @@ Page {
     }
 
     Component.onCompleted: {
+        _startSharedDownloads()
         vodDownloadModel.metaDataDownloadSucceeded.connect(metaDataDownloadSucceeded)
         vodDownloadModel.downloadFailed.connect(downloadFailed)
         vodDownloadModel.downloadSucceeded.connect(downloadSucceeded)
@@ -423,11 +439,11 @@ Page {
     DBusAdaptor {
         id: dbus
         bus: DBus.SessionBus
-        service: 'org.tplabs.filmfaenger'
-        iface: 'org.tplabs.filmfaenger'
+        service: 'io.github.trullof.filmfaenger'
+        iface: 'io.github.trullof.filmfaenger'
         path: '/instance'
         xml:
-"<interface name=\"org.tplabs.filmfaenger\">\n" +
+"<interface name=\"io.github.trullof.filmfaenger\">\n" +
 "   <property name=\"canStartDownload\" type=\"boolean\" access=\"readonly\"/>\n" +
 "   <method name=\"download\">\n" +
 "       <arg name=\"url\" type=\"s\" direction=\"in\"/>\n" +

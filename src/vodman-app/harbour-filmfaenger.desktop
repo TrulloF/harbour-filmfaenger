@@ -7,10 +7,19 @@ Name=Filmfänger
 Name[de]=Filmfänger
 Comment=Video downloader
 Comment[de]=Video-Downloader
+# share target for web pages (browser "Share" → Filmfänger): the share sheet
+# calls io.github.trullof.harbour-filmfaenger at /share/url
+X-Share-Methods=url;
 
 #https://github.com/sailfishos/sailjail-permissions
 [X-Sailjail]
-OrganizationName=org.tplabs
+OrganizationName=io.github.trullof
 ApplicationName=harbour-filmfaenger
 Permissions=Internet;UserDirs;PublicDir;RemovableMedia;Compatibility
 Sandboxing=Disabled
+
+[X-Share Method url]
+Description=Download video
+Description[de]=Video herunterladen
+Capabilities=text/x-url;text/plain;
+SupportsMultipleFiles=false
