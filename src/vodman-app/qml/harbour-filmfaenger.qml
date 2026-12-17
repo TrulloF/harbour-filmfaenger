@@ -186,13 +186,15 @@ ApplicationWindow {
         onPendingChanged: if (shareReceiver.hasPending) activate()
     }
 
-    function _updateYtdlOptions() {
+    // yt-dlp options from the settings; withCookies false leaves out the
+    // browser/cookie file login (see DownloadPage: retry after HTTP 403)
+    function ytdlOptions(withCookies) {
         var options = []
         if (Deno.status === Deno.StatusReady) {
             // YouTube needs a JavaScript runtime for its player code
             options.push("--js-runtimes", "deno:" + Deno.path)
         }
-        switch (settingCookieSource.value) {
+        switch (withCookies ? settingCookieSource.value : 0) {
         case 1:
             // The Sailfish Browser is Gecko based: yt-dlp reads its
             // cookies.sqlite like a Firefox profile.
@@ -204,6 +206,11 @@ ApplicationWindow {
             }
             break
         }
+        return options
+    }
+
+    function _updateYtdlOptions() {
+        var options = ytdlOptions(true)
         console.debug("yt-dlp options: " + options.join(" "))
         YTDL.customYtdlOptions = options
         YTDL.clearCache()

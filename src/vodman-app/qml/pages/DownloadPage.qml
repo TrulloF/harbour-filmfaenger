@@ -43,7 +43,52 @@ Page {
     readonly property bool canStartDownloadOfClipboardUrl: canStartDownload && clipBoardHasUrl
 
     function _download(url) {
-        vodDownloadModel.startDownloadMetaData(vodDownloadModel.newToken(), url)
+        _withOptionsFor(url, function() {
+            vodDownloadModel.startDownloadMetaData(vodDownloadModel.newToken(), url)
+        })
+    }
+
+    // Links that failed with HTTP 403 while cookies were on. YouTube refuses
+    // the video data of a signed-in session without a PO token, so these are
+    // retried once, and from then on fetched without cookies.
+    property var _noCookieUrls: ({})
+    property var _retryUrls: []
+    // what each video download was started with, so a retry needs neither
+    // the metadata nor the format choice again
+    property var _startedDownloads: ({})
+
+    // yt-dlp reads customYtdlOptions when the process starts, which happens
+    // synchronously inside fn(); the options are switched back right after
+    function _withOptionsFor(url, fn) {
+        if (!_noCookieUrls[url]) {
+            fn()
+            return
+        }
+        console.debug("without cookies: " + url)
+        YTDL.customYtdlOptions = ytdlOptions(false)
+        try {
+            fn()
+        } finally {
+            YTDL.customYtdlOptions = ytdlOptions(true)
+        }
+    }
+
+    // started from a timer, not from inside the model's failure signal
+    Timer {
+        id: retryTimer
+        interval: 0
+        onTriggered: {
+            while (page._retryUrls.length > 0) {
+                var url = page._retryUrls.shift()
+                var started = page._startedDownloads[url]
+                if (started) {
+                    page._startPlaylistDownload(vodDownloadModel.newToken(), started.playlist,
+                                                started.search, started.path, started.displayFormat)
+                } else {
+                    page._download(url)
+                }
+            }
+        }
     }
 
     // links shared from the browser (FFShareReceiver); they wait until
@@ -287,11 +332,30 @@ Page {
 
         console.debug("search=" + search)
         console.debug("path=" + path)
-        vodDownloadModel.startDownloadPlaylist(token, playlist, search, path, displayFormat)
+        _startPlaylistDownload(token, playlist, search, path, displayFormat)
+    }
+
+    function _startPlaylistDownload(token, playlist, search, path, displayFormat) {
+        var started = _startedDownloads
+        started[playlist.webPageUrl] = { "playlist": playlist, "search": search,
+                                         "path": path, "displayFormat": displayFormat }
+        _startedDownloads = started
+        _withOptionsFor(playlist.webPageUrl, function() {
+            vodDownloadModel.startDownloadPlaylist(token, playlist, search, path, displayFormat)
+        })
     }
 
     function downloadFailed(url, error, filePath) {
         console.debug("url=" + url + ", error=" + error, ", path=" + filePath)
+        if (error === VM.VM_ErrorAccess && settingCookieSource.value !== 0 && !_noCookieUrls[url]) {
+            console.debug("HTTP 403 with cookies, retrying without: " + url)
+            var urls = _noCookieUrls
+            urls[url] = true
+            _noCookieUrls = urls
+            _retryUrls.push(url)
+            retryTimer.restart()
+            return
+        }
         switch (error) {
         case VM.VM_ErrorNone:
         case VM.VM_ErrorCanceled:
