@@ -36,6 +36,7 @@
 #include <QUrlQuery>
 #include <QFile>
 #include <QFileInfo>
+#include <QDir>
 
 using IndexList = QVector<int>;
 Q_DECLARE_METATYPE(IndexList)
@@ -72,7 +73,7 @@ void ParseYtdlOutput(QString& str, VMPlaylistDownloadData& downloadData, const Q
 //            qDebug() << str;
             auto normalized = qMax(0.0f, qMin(value*1e-2f, 1.0f));
             downloadData.files[downloadData.currentFileIndex].data().progress = normalized;
-            if (downloadDuration > 0) {
+            if (downloadDuration > 0 && downloadData.currentFileIndex < downloadData.playlist.vods()) {
                 // compute total progress
                 float totalProgress = 0;
                 for (int i = 0; i < downloadData.currentFileIndex; ++i) {
@@ -90,7 +91,9 @@ void ParseYtdlOutput(QString& str, VMPlaylistDownloadData& downloadData, const Q
         bool ok = false;
         auto value = capture.toInt(&ok);
         if (ok && value >= 1) {
-            auto fileIndex = value - 1;
+            // never beyond what was asked for, whatever yt-dlp prints
+            const int count = qMin(downloadData.playlist.vods(), indices.size());
+            const int fileIndex = qMax(0, qMin(value, count) - 1);
             if (fileIndex != downloadData.currentFileIndex) {
                 auto& vodFileData = downloadData.files[downloadData.currentFileIndex].data();
                 downloadData.fileSize -= vodFileData.fileSize;
@@ -102,10 +105,12 @@ void ParseYtdlOutput(QString& str, VMPlaylistDownloadData& downloadData, const Q
                 }
                 downloadData.fileSize += vodFileData.fileSize;
 
-                downloadData.currentFileIndex = qMin(fileIndex, downloadData.playlist.vods() - 1);
-                VMFileDownload fileDownload;
-                fileDownload.data().playlistIndex = indices[downloadData.currentFileIndex];
-                downloadData.files.append(fileDownload);
+                downloadData.currentFileIndex = fileIndex;
+                while (downloadData.files.size() <= fileIndex) {
+                    VMFileDownload fileDownload;
+                    fileDownload.data().playlistIndex = indices[downloadData.files.size()];
+                    downloadData.files.append(fileDownload);
+                }
             }
         }
     } else if (s_YTDLDestinationRegexp.indexIn(str) != -1) {
@@ -244,6 +249,7 @@ VMYTDL::startFetchMetaData(qint64 token, const QString& _url, const QVariant& us
     arguments << QStringLiteral("--dump-json")
               << s_NoColor
               << m_CustomOptions
+              << QStringLiteral("--")
               << url;
 
     qDebug() << VM_GEN_YOUTUBE_DL_NAME " subprocess:" << m_YoutubeDl_Path << arguments;
@@ -363,7 +369,7 @@ VMYTDL::startFetchPlaylist(qint64 token, const VMPlaylistDownloadRequest& req, V
         arguments << QStringLiteral("--playlist-items") << items;
     }
 
-    arguments << data.playlist.webPageUrl();
+    arguments << QStringLiteral("--") << data.playlist.webPageUrl();
 
     qDebug() << VM_GEN_YOUTUBE_DL_NAME " subprocess:" << m_YoutubeDl_Path << arguments;
 
@@ -400,12 +406,33 @@ VMYTDL::cancelFetchPlaylist(qint64 token, bool deleteFile) {
             for (auto i = 0; i < data.files.size(); ++i) {
                 auto const& fileDownloadData = data.files[i].data();
                 for (auto const& filePath : fileDownloadData.fileArtifacts) {
-                    if (!filePath.isEmpty()) {
-                        qDebug() << "removing" << filePath;
-                        QFile::remove(filePath);
-                    }
+                    removeArtifacts(filePath);
                 }
             }
+        }
+    }
+}
+
+// The file and what yt-dlp keeps beside it while it works on it: name.part,
+// name.part-Frag12(.part), name.ytdl, and name.temp.ext while merging.
+void
+VMYTDL::removeArtifacts(const QString& filePath)
+{
+    if (filePath.isEmpty()) {
+        return;
+    }
+
+    const QFileInfo fi(filePath);
+    const QString name = fi.fileName();
+    const QString temp = fi.completeBaseName() + QStringLiteral(".temp.") + fi.suffix();
+    QDir dir = fi.absoluteDir();
+    const auto entries = dir.entryList(QDir::Files | QDir::Hidden);
+    for (const auto& entry : entries) {
+        if (entry == name || entry == temp || entry == name + QStringLiteral(".ytdl")
+                || entry == name + QStringLiteral(".part")
+                || entry.startsWith(name + QStringLiteral(".part-Frag"))) {
+            qDebug() << "removing" << dir.filePath(entry);
+            dir.remove(entry);
         }
     }
 }
@@ -486,7 +513,9 @@ VMYTDL::onMetaDataProcessFinished(int code, QProcess::ExitStatus status)
 
     if (!parseJson(output, &starts, &ends)) {
         downLoadData.error = VMVodEnums::VM_ErrorInvalidResponse;
-        downLoadData.errorMessage = QStringLiteral("Failed to determine location of JSON objects in output");
+        downLoadData.errorMessage = code != 0
+                ? QStringLiteral("exit code %1: %2").arg(code).arg(processError.trimmed().section(QChar('\n'), -1))
+                : QStringLiteral("Failed to determine location of JSON objects in output");
         qDebug("%s\n", qPrintable(output));
         emit metaDataDownloadCompleted(id, download);
         return;
@@ -734,9 +763,15 @@ VMYTDL::onPlaylistProcessFinished(int code, QProcess::ExitStatus status)
     auto result = m_ProcessMap.value(process);
     m_ProcessMap.remove(process);
     const auto id = qvariant_cast<qint64>(result[s_Token]);
+    m_VodDownloads.remove(id);  // the process is deleted: nobody may cancel it any more
+    const auto lastLine = m_LineBuffers.take(process);
 
     auto download = qvariant_cast<VMPlaylistDownload>(result[s_Download]);
     auto& downLoadData = download.data();
+    if (!lastLine.isEmpty()) {
+        QString str = QString::fromUtf8(lastLine);
+        ParseYtdlOutput(str, downLoadData, qvariant_cast<IndexList>(result[s_Indices]), result[s_Duration].toInt());
+    }
 
     auto processError = QString::fromUtf8(process->readAllStandardError());
     auto errorLines = processError.splitRef(QChar('\n'), QString::SkipEmptyParts);
@@ -777,6 +812,17 @@ VMYTDL::onPlaylistProcessFinished(int code, QProcess::ExitStatus status)
         }
     }
 
+    // yt-dlp can fail without an "ERROR:" line (e.g. a Python traceback);
+    // 101: stopped by --max-downloads, which is no failure
+    if (status != QProcess::NormalExit || (code != 0 && code != 101)) {
+        downLoadData.error = VMVodEnums::VM_ErrorUnknown;
+        downLoadData.errorMessage = QStringLiteral("exit code %1: %2")
+                .arg(code).arg(processError.trimmed().section(QChar('\n'), -1));
+        qWarning() << downLoadData.errorMessage;
+        emit playlistDownloadCompleted(id, download);
+        return;
+    }
+
     downLoadData.progress = 1;
 
     qDebug() << id << download;
@@ -798,7 +844,7 @@ VMYTDL::onProcessError(QProcess::ProcessError error)
     m_ProcessMap.remove(process);
     qint64 id = qvariant_cast<qint64>(result[s_Token]);
     m_VodDownloads.remove(id);
-
+    m_LineBuffers.remove(process);
 
     if (result[s_Type] == s_MetaData) {
         auto download = qvariant_cast<VMMetaDataDownload>(result[s_Download]);
@@ -861,7 +907,8 @@ VMYTDL::onYoutubeDlVodFileDownloadProcessReadReady()
     auto duration = result[s_Duration].toInt();
 
 
-    QByteArray data = process->readAll();
+    // a line can arrive in pieces: keep the rest for the next time
+    QByteArray data = m_LineBuffers.take(process) + process->readAllStandardOutput();
     int start = 0, end = 0;
     while (end < data.size()) {
         if (data[end] == '\r' || data[end] == '\n') {
@@ -877,8 +924,7 @@ VMYTDL::onYoutubeDlVodFileDownloadProcessReadReady()
     }
 
     if (start < end) {
-        QString str = QString::fromUtf8(data.data() + start, end - start);
-        ParseYtdlOutput(str, downloadData, indices, duration);
+        m_LineBuffers.insert(process, data.mid(start));
     }
 
     qDebug() << "process pid" << process->pid()
@@ -1008,102 +1054,32 @@ VMYTDL::createProcess()
 bool
 VMYTDL::parseJson(const QByteArray& bytes, QVector<int>* starts, QVector<int>* ends)
 {
-    QList<char> scopeStack;
     Q_ASSERT(starts);
     Q_ASSERT(ends);
 
+    // --dump-json writes one object per line. Other lines (e.g. with
+    // --verbose) are skipped. Brackets are not counted: titles and
+    // descriptions contain any number of them.
     const int end = bytes.size();
-
-    // When given the --verbose flag youtube-dl will
-    // prepend some debug information to each JSON meta data
     int start = 0;
-    while (true) {
-    //    while (start < end) {
-    //        if (0 == strncmp("[debug] ", &bytes[start], 8)) {
-    //            start += 8;
-    //            // skip to end of line
-    //            while (start < end && !(bytes[start] == '\n' || bytes[start] == '\r')) {
-    //                ++start;
-    //            }
-
-    //            // skip newline
-    //            while (start < end && (bytes[start] == '\n' || bytes[start] == '\r')) {
-    //                ++start;
-    //            }
-    //        }
-    //    }
-
-
-
-        while (start < end && bytes[start] != '{') {
-            // skip to end of line
-            while (start < end && !(bytes[start] == '\n' || bytes[start] == '\r')) {
-                ++start;
-            }
-
-            // skip newline
-            while (start < end && (bytes[start] == '\n' || bytes[start] == '\r')) {
-                ++start;
-            }
+    while (start < end) {
+        int newline = bytes.indexOf('\n', start);
+        if (newline < 0) {
+            newline = end;
         }
-
-        if (start == end) {
-            break;
+        int stop = newline;
+        while (stop > start && (bytes[stop - 1] == '\r' || bytes[stop - 1] == ' ')) {
+            --stop;
         }
-
-        for (int it = start; it < end; ++it) {
-            auto c = bytes[it];
-            if (scopeStack.isEmpty()) {
-                switch (c) {
-                case '{':
-                    starts->push_back(it);
-                    scopeStack.push_back(c);
-                    break;
-                default:
-                    qDebug("expected { at start of JSON at index %d\n", it);
-                    return false;
-                }
-            } else {
-                switch (c) {
-                case '{':
-                case '[':
-                    scopeStack.push_back(c);
-                    break;
-                case '}':
-                case ']':
-                    if (scopeStack.isEmpty()) {
-                        qDebug("unbalanced %c in JSON document at index %d\n", c, it);
-                        return false;
-                    }
-
-                    if ((scopeStack.back() == '{' && c != '}') ||
-                            (scopeStack.back() == '[' && c != ']')) {
-                        qDebug("closing scope type mismatch %c in JSON document at index %d\n", c, it);
-                        return false;
-                    }
-
-                    scopeStack.pop_back();
-                    if (scopeStack.isEmpty()) {
-                        ends->push_back(it+1);
-                        start = it + 1;
-                        it = end;
-                    }
-                    break;
-                default:
-                    // ignore non-scope chars
-                    break;
-                }
-            }
+        if (stop - start >= 2 && bytes[start] == '{' && bytes[stop - 1] == '}') {
+            starts->push_back(start);
+            ends->push_back(stop);
         }
+        start = newline + 1;
     }
 
     if (ends->empty()) {
-        qDebug("failed to find opening '{' of toplevel JSON object\n");
-        return false;
-    }
-
-    if (starts->size() != ends->size()) {
-        qDebug("no closing '}' of toplevel JSON object found\n");
+        qDebug("no line with a JSON object\n");
         return false;
     }
 

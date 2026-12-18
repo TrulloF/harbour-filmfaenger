@@ -277,8 +277,11 @@ VMQuickVodPlaylistDownloadModel::roleNames() const {
 
 bool
 VMQuickVodPlaylistDownloadModel::isUrl(QString str) const {
-    QUrl url(str);
-    return url.isValid();
+    // web addresses only: any text is a "valid" URL, and one that starts with
+    // "-" would reach yt-dlp as an option
+    const QUrl url(str.trimmed());
+    return url.isValid() && !url.host().isEmpty()
+            && (url.scheme() == QLatin1String("https") || url.scheme() == QLatin1String("http"));
 }
 
 bool

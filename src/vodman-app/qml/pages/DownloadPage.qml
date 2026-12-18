@@ -43,6 +43,11 @@ Page {
     readonly property bool canStartDownloadOfClipboardUrl: canStartDownload && clipBoardHasUrl
 
     function _download(url) {
+        url = String(url).trim()
+        if (!vodDownloadModel.isUrl(url)) {
+            console.warn("not a web address: " + url)
+            return
+        }
         _withOptionsFor(url, function() {
             vodDownloadModel.startDownloadMetaData(vodDownloadModel.newToken(), url)
         })

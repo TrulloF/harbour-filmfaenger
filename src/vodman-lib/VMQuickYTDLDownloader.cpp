@@ -27,6 +27,8 @@
 #include <QStandardPaths>
 #include <QDir>
 #include <QFile>
+#include <QSaveFile>
+#include <QCryptographicHash>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
@@ -53,12 +55,16 @@ QByteArray githubReleaseToConfig(const QByteArray& bytes)
 
     auto root = doc.object();
     auto version = root.value(QStringLiteral("tag_name")).toString();
-    QString url;
+    QString url, sha256;
     const auto assets = root.value(QStringLiteral("assets")).toArray();
     for (const auto& value : assets) {
         auto asset = value.toObject();
         if (asset.value(QStringLiteral("name")).toString() == QStringLiteral("yt-dlp")) {
             url = asset.value(QStringLiteral("browser_download_url")).toString();
+            const auto digest = asset.value(QStringLiteral("digest")).toString();
+            if (digest.startsWith(QStringLiteral("sha256:"))) {
+                sha256 = digest.mid(7).toLower();
+            }
             break;
         }
     }
@@ -72,6 +78,7 @@ QByteArray githubReleaseToConfig(const QByteArray& bytes)
     mode.insert(QStringLiteral("url"), url);
     mode.insert(QStringLiteral("version"), version);
     mode.insert(QStringLiteral("name"), QStringLiteral("yt-dlp"));
+    mode.insert(QStringLiteral("sha256"), sha256);
     QJsonObject ytdl;
     ytdl.insert(QStringLiteral("release"), mode);
     ytdl.insert(QStringLiteral("test"), mode);
@@ -411,6 +418,7 @@ VMQuickYTDLDownloader::download()
     }
 
     m_stage = ConfigFile;
+    m_redirects = 0;
     m_networkAccessManager.get(makeRequest(s_ConfigFileUrl));
     setError(ErrorNone);
     setDownloadStatus(StatusDownloading);
@@ -439,9 +447,72 @@ VMQuickYTDLDownloader::checkForUpdate()
     emit isUpdateAvailableChanged();
 
     m_stage = ConfigFile;
+    m_redirects = 0;
     m_networkAccessManager.get(makeRequest(s_ConfigFileUrl));
     setError(ErrorNone);
     setUpdateStatus(StatusDownloading);
+}
+
+// The download went wrong: an installed version is still in place.
+void
+VMQuickYTDLDownloader::failDownload(Error value)
+{
+    m_newConfig.clear();
+    m_newSha256.clear();
+    findBinary();
+    setError(value);
+}
+
+void
+VMQuickYTDLDownloader::storeBinary(QByteArray bytes)
+{
+    if (QCryptographicHash::hash(bytes, QCryptographicHash::Sha256).toHex() != m_newSha256) {
+        qCritical("The checksum of the downloaded %s does not match\n", qPrintable(m_UpdateName));
+        failDownload(ErrorDownloadFailed);
+        return;
+    }
+
+    // First line should be either
+    // #!/usr/bin/env python
+    // or
+    // #!/usr/bin/env python3
+    const auto END_OF_PYTHON = 0x15;
+    const char byte = bytes.size() > END_OF_PYTHON ? bytes.at(END_OF_PYTHON) : 0;
+    if (3 == m_pythonVersion && (byte == ' ' || byte == '\r' || byte == '\n')) {
+        bytes.insert(END_OF_PYTHON, '3'); // update binary to start python3
+    }
+
+    if (!QDir().mkpath(modeDir(m_mode))) {
+        qCritical("Failed to create directory %s\n", qPrintable(modeDir(m_mode)));
+        failDownload(ErrorFileOrDirCreationFailed);
+        return;
+    }
+
+    // Both files are written beside the old ones and replace them only when
+    // complete; the configuration file (with the version) comes last.
+    QSaveFile binary(m_ytdlPath);
+    if (!binary.open(QIODevice::WriteOnly)
+            || !binary.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner | QFile::ReadGroup | QFile::ExeGroup | QFile::ReadOther | QFile::ExeOther)) {
+        qCritical("Failed to create %s: %s\n", qPrintable(m_ytdlPath), qPrintable(binary.errorString()));
+        failDownload(ErrorFileOrDirCreationFailed);
+        return;
+    }
+    if (binary.write(bytes) != bytes.size() || !binary.commit()) {
+        qCritical("Failed to save %s: %s\n", qPrintable(m_ytdlPath), qPrintable(binary.errorString()));
+        failDownload(ErrorNoSpaceLeftOnDevice);
+        return;
+    }
+    QSaveFile config(m_configFilePath);
+    if (!config.open(QIODevice::WriteOnly) || config.write(m_newConfig) != m_newConfig.size() || !config.commit()) {
+        qCritical("Failed to save %s: %s\n", qPrintable(m_configFilePath), qPrintable(config.errorString()));
+        failDownload(ErrorNoSpaceLeftOnDevice);
+        return;
+    }
+    qInfo("Stored %s at %s\n", qPrintable(m_UpdateName), qPrintable(m_ytdlPath));
+    m_newConfig.clear();
+    m_newSha256.clear();
+    findBinary();       // reads both again and sets the status
+    emit isUpdateAvailableChanged();
 }
 
 void
@@ -452,7 +523,7 @@ VMQuickYTDLDownloader::requestFinished(QNetworkReply *reply)
     switch (reply->error()) {
     case QNetworkReply::OperationCanceledError:
         if (StatusDownloading == m_DownloadStatus) {
-            setDownloadStatus(StatusUnavailable);
+            failDownload(ErrorNone);
         } else {
             setUpdateStatus(StatusUnavailable);
         }
@@ -467,44 +538,30 @@ VMQuickYTDLDownloader::requestFinished(QNetworkReply *reply)
             case ConfigFile: {
                 bytes = githubReleaseToConfig(bytes);
                 if (StatusDownloading == m_DownloadStatus) {
-                    QFile f(m_configFilePath);
-                    if (f.open(QIODevice::Truncate | QIODevice::WriteOnly)) {
-                        auto w = f.write(bytes);
-                        if (w == bytes.size() && f.flush()) {
-                            qInfo("Stored configuration file at %s\n", qPrintable(m_configFilePath));
-                            int configFileVersion = 0;
-                            QString url;
-                            auto mode = modeName(m_mode);
-                            if (parseConfigFile(m_configFilePath, mode, &configFileVersion, &url, &m_ytdlVersion, &m_ytdlName)) {
-                                qInfo("%s version %s, mode %s\n", qPrintable(m_ytdlName), qPrintable(m_ytdlVersion), qPrintable(mode));
-                                emit ytdlVersionChanged();
-                                emit ytdlNameChanged();
-                                emit ytdlNameOrDefaultChanged();
-                                m_UpdateVersion = m_ytdlVersion;
-                                emit updateVersionChanged();
-                                emit isUpdateAvailableChanged();
-                                setUpdateStatus(StatusReady);
-                                m_stage = Binary;
-                                m_networkAccessManager.get(makeRequest(url));
-                            } else if (-1 == configFileVersion) {
-                                setDownloadStatus(StatusUnavailable);
-                                setError(ErrorUnsupportedConfigurationFileFormat);
-                            } else {
-                                QFile::remove(m_configFilePath);
-                                setDownloadStatus(StatusUnavailable);
-                                setError(ErrorMalformedConfigurationFile);
-                            }
-                        } else {
-                            setDownloadStatus(StatusUnavailable);
-                            setError(ErrorNoSpaceLeftOnDevice);
-                            qCritical("Failed to save configuration file %s: %s (%d)\n",
-                                      qPrintable(m_configFilePath), qPrintable(f.errorString()), f.error());
+                    int configFileVersion = 0;
+                    QString url;
+                    auto mode = modeName(m_mode);
+                    if (parseConfigFile(bytes, mode, &configFileVersion, &url, &m_UpdateVersion, &m_UpdateName)) {
+                        m_newConfig = bytes;
+                        m_newSha256 = QJsonDocument::fromJson(bytes).object()
+                                .value(QStringLiteral("youtube-dl")).toObject()
+                                .value(mode).toObject()
+                                .value(QStringLiteral("sha256")).toString().toLatin1();
+                        if (m_newSha256.size() != 64 || QUrl(url).scheme() != QStringLiteral("https")) {
+                            qCritical("No checksum or no https address for yt-dlp\n");
+                            failDownload(ErrorMalformedConfigurationFile);
+                            break;
                         }
+                        emit updateVersionChanged();
+                        emit updateNameChanged();
+                        emit isUpdateAvailableChanged();
+                        setUpdateStatus(StatusReady);
+                        m_stage = Binary;
+                        m_networkAccessManager.get(makeRequest(url));
+                    } else if (-1 == configFileVersion) {
+                        failDownload(ErrorUnsupportedConfigurationFileFormat);
                     } else {
-                        setDownloadStatus(StatusUnavailable);
-                        setError(ErrorFileOrDirCreationFailed);
-                        qCritical("Failed to create/truncate configuration file %s: %s (%d)\n",
-                                  qPrintable(m_configFilePath), qPrintable(f.errorString()), f.error());
+                        failDownload(ErrorMalformedConfigurationFile);
                     }
                 } else {
                     auto mode = modeName(m_mode);
@@ -516,58 +573,14 @@ VMQuickYTDLDownloader::requestFinished(QNetworkReply *reply)
                         emit updateNameChanged();
                         emit isUpdateAvailableChanged();
                         setUpdateStatus(StatusReady);
-                    } else if (-1 == configFileVersion) {
+                    } else {
                         setUpdateStatus(StatusUnavailable);
                         setError(ErrorUnsupportedConfigurationFileFormat);
                     }
                 }
             } break;
             case Binary: {
-                // First line should be either
-                // #!/usr/bin/env python
-                // or
-                // #!/usr/bin/env python3
-                const auto END_OF_PYTHON = 0x15;
-                quint8 byte = bytes[END_OF_PYTHON];
-                auto is_python = byte == ' ' || byte == '\r' || byte == '\n';
-                qDebug("byte at binary off %u %02x (%c)\n", END_OF_PYTHON, byte, byte);
-
-                if (3 == m_pythonVersion && is_python) { // update binary to start python3
-                    bytes.insert(END_OF_PYTHON, '3');
-                }
-
-                if (QDir().mkpath(modeDir(m_mode))) {
-                    QFile f(m_ytdlPath);
-                    if (f.open(QIODevice::Truncate | QIODevice::WriteOnly)) {
-                        auto w = f.write(bytes);
-                        if (w == bytes.size() && f.flush()) {
-                            qInfo("Stored %s at %s\n", qPrintable(m_UpdateName), qPrintable(m_ytdlPath));
-                            if (f.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner | QFile::ReadGroup | QFile::ExeGroup | QFile::ReadOther | QFile::ExeOther)) {
-                                qInfo("Changed permissions of %s to 0755\n", qPrintable(m_ytdlPath));
-                                setDownloadStatus(StatusReady);
-                                setError(ErrorNone);
-                            } else {
-                                qCritical("Failed to change permissions of %s to 0755: %s (%d)\n", qPrintable(m_ytdlPath), qPrintable(f.errorString()), static_cast<int>(f.error()));
-                                setDownloadStatus(StatusUnavailable);
-                                setError(ErrorFileOrDirCreationFailed);
-                            }
-                        } else {
-                            setDownloadStatus(StatusUnavailable);
-                            setError(ErrorNoSpaceLeftOnDevice);
-                            qCritical("Failed to save %s to %s: %s (%d)\n",
-                                      qPrintable(m_UpdateName), qPrintable(m_ytdlPath), qPrintable(f.errorString()), f.error());
-                        }
-                    } else {
-                        setDownloadStatus(StatusUnavailable);
-                        setError(ErrorFileOrDirCreationFailed);
-                        qCritical("Failed to create/truncate %s file %s: %s (%d)\n",
-                                  qPrintable(m_UpdateName), qPrintable(m_ytdlPath), qPrintable(f.errorString()), f.error());
-                    }
-                } else {
-                    setDownloadStatus(StatusUnavailable);
-                    setError(ErrorFileOrDirCreationFailed);
-                    qCritical("Failed to create directory %s\n", qPrintable(modeDir(m_mode)));
-                }
+                storeBinary(bytes);
             } break;
             default:
                 setDownloadStatus(StatusUnavailable);
@@ -582,25 +595,35 @@ VMQuickYTDLDownloader::requestFinished(QNetworkReply *reply)
             // we have to use the previous one to resolve it
             newUrl = reply->url().resolved(newUrl);
 
+            if (newUrl.scheme() != QStringLiteral("https") || ++m_redirects > 10) {
+                qCritical("Not following the redirection to %s\n", qPrintable(newUrl.toString()));
+                if (StatusDownloading == m_DownloadStatus) {
+                    failDownload(ErrorDownloadFailed);
+                } else {
+                    setUpdateStatus(StatusUnavailable);
+                    setError(ErrorDownloadFailed);
+                }
+                break;
+            }
             m_networkAccessManager.get(makeRequest(newUrl));
         } else  {
             qDebug() << "Http status code:" << v;
             if (StatusDownloading == m_DownloadStatus) {
-                setDownloadStatus(StatusUnavailable);
+                failDownload(ErrorDownloadFailed);
             } else {
                 setUpdateStatus(StatusUnavailable);
+                setError(ErrorDownloadFailed);
             }
-            setError(ErrorDownloadFailed);
         }
     } break;
     default: {
         qDebug() << "Network request failed: " << reply->error() << reply->errorString() << reply->url();
         if (StatusDownloading == m_DownloadStatus) {
-            setDownloadStatus(StatusUnavailable);
+            failDownload(ErrorDownloadFailed);
         } else {
             setUpdateStatus(StatusUnavailable);
+            setError(ErrorDownloadFailed);
         }
-        setError(ErrorDownloadFailed);
     } break;
     }
 }

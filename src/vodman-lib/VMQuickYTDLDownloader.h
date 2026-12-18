@@ -134,6 +134,8 @@ private:
 private:
     static bool findExecutable(const QString& name, const QString& path);
     void findBinary();
+    void failDownload(Error value);
+    void storeBinary(QByteArray bytes);
     Q_DISABLE_COPY(VMQuickYTDLDownloader)
     QString baseDir() const;
     QString modeDir(Mode value) const;
@@ -149,6 +151,9 @@ private:
     QString m_ytdlPath;
     QString m_ytdlName;
     QString m_configFilePath;
+    QByteArray m_newConfig;     // stored once the binary it describes is in place
+    QByteArray m_newSha256;
+    int m_redirects = 0;
     QString m_UpdateVersion;
     QString m_UpdateName;
     Status m_DownloadStatus;

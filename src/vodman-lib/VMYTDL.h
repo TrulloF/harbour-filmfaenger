@@ -100,6 +100,7 @@ private slots:
 private:
     Q_DISABLE_COPY(VMYTDL)
     void cleanupProcess(QProcess* process);
+    static void removeArtifacts(const QString& filePath);
     void fillFormatId(VMVideoFormatData& format) const;
     void fillWidth(VMVideoFormatData& format) const;
     void appendVideoFormat(VMVodData& data, const QJsonObject& json) const;
@@ -121,6 +122,7 @@ private:
     QCache<QString, CacheEntry> m_MetaDataCache;
     QHash<QProcess*, QVariantMap> m_ProcessMap;
     QHash<qint64, QProcess*> m_VodDownloads;
+    QHash<QProcess*, QByteArray> m_LineBuffers; // output that does not end with a newline yet
     Normalizer m_Normalizer;
     QStringList m_CustomOptions;
     QString m_YoutubeDl_Path;

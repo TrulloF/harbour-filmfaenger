@@ -64,6 +64,7 @@ private slots:
 private:
     QString dir() const;
     QString zipPath() const;
+    QString newDir() const;
     QString versionFilePath() const;
     void readInstalled();
     void setStatus(Status value);
@@ -79,6 +80,7 @@ private:
     QString m_version;
     QString m_latestVersion;
     QString m_installingVersion;
+    QByteArray m_sha256;
     QString m_error;
     qreal m_progress;
     bool m_installAfterRelease;

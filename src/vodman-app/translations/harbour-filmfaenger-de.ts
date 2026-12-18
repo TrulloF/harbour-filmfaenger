@@ -247,231 +247,231 @@
         <translation>Aktualisieren</translation>
     </message>
     <message id="select-video-format-dialog-title">
-        <location filename="../qml/pages/DownloadPage.qml" line="144"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="149"/>
         <source>Select video format</source>
         <translation>Wähle ein Videoformat</translation>
     </message>
     <message id="select-audio-format-dialog-title">
-        <location filename="../qml/pages/DownloadPage.qml" line="170"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="175"/>
         <source>Select audio format</source>
         <translation>Wähle ein Audioformat</translation>
     </message>
     <message id="select-av-format-dialog-title">
-        <location filename="../qml/pages/DownloadPage.qml" line="203"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="208"/>
         <source>Select a format</source>
         <translation>Wähle ein Format</translation>
     </message>
     <message id="error-youtube-dl-not-working">
-        <location filename="../qml/pages/DownloadPage.qml" line="366"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="371"/>
         <source>%1 not working</source>
         <translation>%1 funktioniert nicht</translation>
     </message>
     <message id="error-youtube-dl-process-crashed">
-        <location filename="../qml/pages/DownloadPage.qml" line="371"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="376"/>
         <source>%1 process crashed</source>
         <oldsource>^ process crashed</oldsource>
         <translation>%1 ist abgestürzt</translation>
     </message>
     <message id="error-download-timed-out">
-        <location filename="../qml/pages/DownloadPage.qml" line="376"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="381"/>
         <source>Download timed out</source>
         <translation>Zeitüberschreitung bei Download</translation>
     </message>
     <message id="error-invalid-response">
-        <location filename="../qml/pages/DownloadPage.qml" line="381"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="386"/>
         <source>Host delivered an invalid response to VOD format request</source>
         <translation>Ungültige Antwort vom Server</translation>
     </message>
     <message id="error-unsupported-url">
-        <location filename="../qml/pages/DownloadPage.qml" line="386"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="391"/>
         <source>%1 doesn&apos;t know how to handle that URL</source>
         <translation>Diese URL wird von %1 nicht unterstützt.</translation>
     </message>
     <message id="error-no-video">
-        <location filename="../qml/pages/DownloadPage.qml" line="391"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="396"/>
         <source>No video content for URL</source>
         <translation>Kein Video unter dieser URL auffindbar</translation>
     </message>
     <message id="error-format-not-available">
-        <location filename="../qml/pages/DownloadPage.qml" line="396"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="401"/>
         <source>The format you selected is not available. Try again or choose another format.</source>
         <translation>Das gewählte Format ist nicht verfügbar. Versuch es erneut oder wähle ein anderes Format aus.</translation>
     </message>
     <message id="error-network-down">
-        <location filename="../qml/pages/DownloadPage.qml" line="401"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="406"/>
         <source>Network down.</source>
         <translation>Keine Internetverbindung</translation>
     </message>
     <message id="error-invalid-url-preview-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="405"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="410"/>
         <source>Invalid URL</source>
         <translation>Ungültige URL</translation>
     </message>
     <message id="error-invalid-url-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="407"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="412"/>
         <source>Invalid URL &apos;%1&apos;</source>
         <translation>Ungültige URL &apos;%1&apos;</translation>
     </message>
     <message id="error-no-space">
-        <location filename="../qml/pages/DownloadPage.qml" line="412"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="417"/>
         <source>No space left on device.</source>
         <translation>Kein Speicherplatz mehr auf dem Gerät verfügbar.</translation>
     </message>
     <message id="error-already-downloading">
-        <location filename="../qml/pages/DownloadPage.qml" line="416"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="421"/>
         <source>Already downloading %1</source>
         <translation>%1 wird bereits heruntergeladen.</translation>
     </message>
     <message id="error-content-gone-preview-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="422"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="427"/>
         <source>Video gone</source>
         <translation>Video nicht verfügbar</translation>
     </message>
     <message id="error-content-gone-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="424"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="429"/>
         <source>Video &apos;%1&apos; is no longer available.</source>
         <translation>Das Video &apos;%1&apos; ist nicht mehr verfügbar.</translation>
     </message>
     <message id="error-signature-extraction-failed-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="428"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="433"/>
         <source>Failed to locate video signature. Update %1 and try again.</source>
         <translation>Videosignatur nicht gefunden. Aktualisiere %1 und versuche es erneut.</translation>
     </message>
     <message id="error-temporary-name-resolution-failure-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="432"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="437"/>
         <source>Temporary name resolution failure. Try again later.</source>
         <translation>Zeitweilige Unterbrechung des Namenauflösungsdiensts (DNS). Versuche es später noch einmal.</translation>
     </message>
     <message id="error-access">
-        <location filename="../qml/pages/DownloadPage.qml" line="436"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="441"/>
         <source>Access denied</source>
         <translation>Zugriff verweigert</translation>
     </message>
     <message id="error-too-many-requests">
-        <location filename="../qml/pages/DownloadPage.qml" line="440"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="445"/>
         <source>Too many requests. Try again later or update %1.</source>
         <translation>Zu viele Anfragen. Versuche es später noch einmal oder aktualisiere %1.</translation>
     </message>
     <message id="error-ssl-cert-verify">
-        <location filename="../qml/pages/DownloadPage.qml" line="444"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="449"/>
         <source>SSL certificate verfication failed.</source>
         <translation>SSLZertifikat Überprüfung fehlgeschlagen</translation>
     </message>
     <message id="error-different-streams-codecs">
-        <location filename="../qml/pages/DownloadPage.qml" line="448"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="453"/>
         <source>Different streams/codecs detected. Files may be incomplete and/or not play.</source>
         <translation>Unterschiedliche Streams/Codecs erkannt. Datei unvollständig und/oder nicht abspielbar.</translation>
     </message>
     <message id="error-unknown">
-        <location filename="../qml/pages/DownloadPage.qml" line="453"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="458"/>
         <source>Yikes! An unknown error has occured :/</source>
         <translation>O_o! Ein ungekannter Fehler ist aufgetreten :/</translation>
     </message>
     <message id="retry">
-        <location filename="../qml/pages/DownloadPage.qml" line="460"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="465"/>
         <source>Retry</source>
         <translation>Erneut versuchen</translation>
     </message>
     <message id="play">
-        <location filename="../qml/pages/DownloadPage.qml" line="479"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="987"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="484"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="992"/>
         <source>Play</source>
         <translation>Abspielen</translation>
     </message>
     <message id="nofification-download-started-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="538"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="543"/>
         <source>Started download of &apos;%1&apos;</source>
         <translation>Starte Download von &apos;%1&apos;</translation>
     </message>
     <message id="notification-busy">
-        <location filename="../qml/pages/DownloadPage.qml" line="548"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="559"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="553"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="564"/>
         <source>%1 is busy. Try again later.</source>
         <translation>%1 ist beschäftigt. Versuche es später noch einmal.</translation>
     </message>
     <message id="nofification-download-failed-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="573"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="578"/>
         <source>Download failed</source>
         <translation>Download fehlgeschlagen</translation>
     </message>
     <message id="nofification-download-finished-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="592"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="597"/>
         <source>Download finished</source>
         <translation>Download fertig</translation>
     </message>
     <message id="nofification-download-started-preview-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="602"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="607"/>
         <source>Download started</source>
         <translation>Download gestartet</translation>
     </message>
     <message id="menu-item-about-vodman">
-        <location filename="../qml/pages/DownloadPage.qml" line="614"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="619"/>
         <source>About %1</source>
         <translation>Über %1</translation>
     </message>
     <message id="menu-item-settings">
-        <location filename="../qml/pages/DownloadPage.qml" line="620"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="625"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message id="menu-item-clear-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="732"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="737"/>
         <source>Clear clipboard</source>
         <translation>Zwischenablage löschen</translation>
     </message>
     <message id="menu-item-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="741"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="746"/>
         <source>Cancel all downloads</source>
         <translation>Alle Downloads abbrechen</translation>
     </message>
     <message id="remorse-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="746"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="751"/>
         <source>Stopping all downloads</source>
         <translation>Beende alle Downloads</translation>
     </message>
     <message id="menu-item-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="753"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="758"/>
         <source>Cancel all downloads and delete files</source>
         <translation>Alle Downloads abbrechen und Dateien löschen</translation>
     </message>
     <message id="remorse-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="758"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="763"/>
         <source>Purging all downloads</source>
         <translation>Beende alle Downloads</translation>
     </message>
     <message id="menu-item-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="765"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="770"/>
         <source>Download from clipboard</source>
         <translation>URL in Zwischenablage herunterladen</translation>
     </message>
     <message id="download-page-header">
-        <location filename="../qml/pages/DownloadPage.qml" line="783"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="788"/>
         <source>Downloads</source>
         <translation>Downloads</translation>
     </message>
     <message id="download-item-remorse-cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="803"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="808"/>
         <source>Stopping %1</source>
         <translation>Beende %1</translation>
     </message>
     <message id="unit-gb">
-        <location filename="../qml/pages/DownloadPage.qml" line="910"/>
         <location filename="../qml/pages/DownloadPage.qml" line="915"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="920"/>
         <source>%1 GB</source>
         <translation>%1 GB</translation>
     </message>
     <message id="unit-mb">
-        <location filename="../qml/pages/DownloadPage.qml" line="919"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="924"/>
         <source>%1 MB</source>
         <translation>%1 MB</translation>
     </message>
     <message id="download-item-vod-file">
-        <location filename="../qml/pages/DownloadPage.qml" line="935"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="940"/>
         <source>file %1</source>
         <translation>Datei %1</translation>
     </message>
     <message id="download-item-cancel-and-delete" numerus="yes">
-        <location filename="../qml/pages/DownloadPage.qml" line="975"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="980"/>
         <source>Cancel and delete file</source>
         <translation>
             <numerusform>Abbrechen und Datei löschen</numerusform>
@@ -479,42 +479,42 @@
         </translation>
     </message>
     <message id="cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="981"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="986"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message id="download-item-open-webpage">
-        <location filename="../qml/pages/DownloadPage.qml" line="994"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="999"/>
         <source>Open webpage</source>
         <translation>Webseite öffnen</translation>
     </message>
     <message id="download-item-copy-file-path-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1004"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1009"/>
         <source>Copy file path to clipboard</source>
         <translation>Dateipfad in die Zwischenablage kopieren</translation>
     </message>
     <message id="download-placeholder-text-metadata-download">
-        <location filename="../qml/pages/DownloadPage.qml" line="1016"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1021"/>
         <source>Downloading VOD metadata</source>
         <translation>Lade VOD Metadaten herunter</translation>
     </message>
     <message id="download-placeholder-text-waiting-for-download-to-start">
-        <location filename="../qml/pages/DownloadPage.qml" line="1021"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1026"/>
         <source>Download will start momentarily</source>
         <translation>Der Download started in einigen Sekunden</translation>
     </message>
     <message id="download-placeholder-text-no-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="1025"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1030"/>
         <source>No downloads at present</source>
         <translation>Keine Downloads aktiv</translation>
     </message>
     <message id="download-placeholder-hint-pull-down-to-start-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1035"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1040"/>
         <source>Pull down to start download using the URL in the clipboard</source>
         <translation>Zieh nach unten, um die URL in der Zwischenablage herunterzuladen.</translation>
     </message>
     <message id="download-placeholder-hint-copy-url-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1039"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1044"/>
         <source>Copy a URL to the clipboard then pull down to start the download</source>
         <translation>Kopiere eine Video URL in die Zwischenablage und zieh dann nach unten um den Download zu starten.</translation>
     </message>

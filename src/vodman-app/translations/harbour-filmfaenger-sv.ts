@@ -247,231 +247,231 @@
         <translation>Uppdatera</translation>
     </message>
     <message id="select-video-format-dialog-title">
-        <location filename="../qml/pages/DownloadPage.qml" line="144"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="149"/>
         <source>Select video format</source>
         <translation>Välj videoformat</translation>
     </message>
     <message id="select-audio-format-dialog-title">
-        <location filename="../qml/pages/DownloadPage.qml" line="170"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="175"/>
         <source>Select audio format</source>
         <translation>Välj ljudformat</translation>
     </message>
     <message id="select-av-format-dialog-title">
-        <location filename="../qml/pages/DownloadPage.qml" line="203"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="208"/>
         <source>Select a format</source>
         <translation>Välj ett format</translation>
     </message>
     <message id="error-youtube-dl-not-working">
-        <location filename="../qml/pages/DownloadPage.qml" line="366"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="371"/>
         <source>%1 not working</source>
         <translation>%1 fungerar inte</translation>
     </message>
     <message id="error-youtube-dl-process-crashed">
-        <location filename="../qml/pages/DownloadPage.qml" line="371"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="376"/>
         <source>%1 process crashed</source>
         <oldsource>^ process crashed</oldsource>
         <translation>%1-processen kraschade</translation>
     </message>
     <message id="error-download-timed-out">
-        <location filename="../qml/pages/DownloadPage.qml" line="376"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="381"/>
         <source>Download timed out</source>
         <translation>Tidsgränsen för nerladdning överskreds</translation>
     </message>
     <message id="error-invalid-response">
-        <location filename="../qml/pages/DownloadPage.qml" line="381"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="386"/>
         <source>Host delivered an invalid response to VOD format request</source>
         <translation>Värddatorn returnerade ett ogiltigt svar på VOD-formatbegäran</translation>
     </message>
     <message id="error-unsupported-url">
-        <location filename="../qml/pages/DownloadPage.qml" line="386"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="391"/>
         <source>%1 doesn&apos;t know how to handle that URL</source>
         <translation>%1 kan inte hantera denna URL</translation>
     </message>
     <message id="error-no-video">
-        <location filename="../qml/pages/DownloadPage.qml" line="391"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="396"/>
         <source>No video content for URL</source>
         <translation>Inget videoinnehåll på denna URL</translation>
     </message>
     <message id="error-format-not-available">
-        <location filename="../qml/pages/DownloadPage.qml" line="396"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="401"/>
         <source>The format you selected is not available. Try again or choose another format.</source>
         <translation>Det valda formatet finns inte tillgängligt. Försök igen eller välj ett annat format.</translation>
     </message>
     <message id="error-network-down">
-        <location filename="../qml/pages/DownloadPage.qml" line="401"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="406"/>
         <source>Network down.</source>
         <translation>Nätverk nere.</translation>
     </message>
     <message id="error-invalid-url-preview-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="405"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="410"/>
         <source>Invalid URL</source>
         <translation>Nätverk nere.</translation>
     </message>
     <message id="error-invalid-url-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="407"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="412"/>
         <source>Invalid URL &apos;%1&apos;</source>
         <translation>Ogiltig URL &apos;%1&apos;</translation>
     </message>
     <message id="error-no-space">
-        <location filename="../qml/pages/DownloadPage.qml" line="412"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="417"/>
         <source>No space left on device.</source>
         <translation>Inget ledigt utrymme på enheten.</translation>
     </message>
     <message id="error-already-downloading">
-        <location filename="../qml/pages/DownloadPage.qml" line="416"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="421"/>
         <source>Already downloading %1</source>
         <translation>%1 laddas redan ner</translation>
     </message>
     <message id="error-content-gone-preview-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="422"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="427"/>
         <source>Video gone</source>
         <translation>Video borta</translation>
     </message>
     <message id="error-content-gone-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="424"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="429"/>
         <source>Video &apos;%1&apos; is no longer available.</source>
         <translation>Video &apos;%1&apos; är inte längre tillgänglig.</translation>
     </message>
     <message id="error-signature-extraction-failed-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="428"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="433"/>
         <source>Failed to locate video signature. Update %1 and try again.</source>
         <translation>%1 kunde inte hitta videosignaturen. Uppdatera %1 och försök igen.</translation>
     </message>
     <message id="error-temporary-name-resolution-failure-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="432"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="437"/>
         <source>Temporary name resolution failure. Try again later.</source>
         <translation>Tillfälligt fel i namnmatchningen. Försök igen senare.</translation>
     </message>
     <message id="error-access">
-        <location filename="../qml/pages/DownloadPage.qml" line="436"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="441"/>
         <source>Access denied</source>
         <translation>Åtkomst nekad</translation>
     </message>
     <message id="error-too-many-requests">
-        <location filename="../qml/pages/DownloadPage.qml" line="440"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="445"/>
         <source>Too many requests. Try again later or update %1.</source>
         <translation>För många förfrågningar. Försök senare eller uppdatera %1.</translation>
     </message>
     <message id="error-ssl-cert-verify">
-        <location filename="../qml/pages/DownloadPage.qml" line="444"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="449"/>
         <source>SSL certificate verfication failed.</source>
         <translation>Verifiering av SSL-certifikatet misslyckades.</translation>
     </message>
     <message id="error-different-streams-codecs">
-        <location filename="../qml/pages/DownloadPage.qml" line="448"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="453"/>
         <source>Different streams/codecs detected. Files may be incomplete and/or not play.</source>
         <translation>Olika strömmar/kodekar identifierade. Filer kan vara ofullständiga eller inte gå att spela upp.</translation>
     </message>
     <message id="error-unknown">
-        <location filename="../qml/pages/DownloadPage.qml" line="453"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="458"/>
         <source>Yikes! An unknown error has occured :/</source>
         <translation>Ett okänt fel har inträffat :/</translation>
     </message>
     <message id="retry">
-        <location filename="../qml/pages/DownloadPage.qml" line="460"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="465"/>
         <source>Retry</source>
         <translation>Försök igen</translation>
     </message>
     <message id="play">
-        <location filename="../qml/pages/DownloadPage.qml" line="479"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="987"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="484"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="992"/>
         <source>Play</source>
         <translation>Spela</translation>
     </message>
     <message id="nofification-download-started-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="538"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="543"/>
         <source>Started download of &apos;%1&apos;</source>
         <translation>Nerladdning av &apos;%1&apos; påbörjad</translation>
     </message>
     <message id="notification-busy">
-        <location filename="../qml/pages/DownloadPage.qml" line="548"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="559"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="553"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="564"/>
         <source>%1 is busy. Try again later.</source>
         <translation>%1 iär upptagen. Försök igen, senare.</translation>
     </message>
     <message id="nofification-download-failed-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="573"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="578"/>
         <source>Download failed</source>
         <translation>Nerladdning mysslyckades</translation>
     </message>
     <message id="nofification-download-finished-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="592"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="597"/>
         <source>Download finished</source>
         <translation>Nerladdning slutförd</translation>
     </message>
     <message id="nofification-download-started-preview-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="602"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="607"/>
         <source>Download started</source>
         <translation>Nerladdning påbörjad</translation>
     </message>
     <message id="menu-item-about-vodman">
-        <location filename="../qml/pages/DownloadPage.qml" line="614"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="619"/>
         <source>About %1</source>
         <translation>Om %1</translation>
     </message>
     <message id="menu-item-settings">
-        <location filename="../qml/pages/DownloadPage.qml" line="620"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="625"/>
         <source>Settings</source>
         <translation>Inställningar</translation>
     </message>
     <message id="menu-item-clear-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="732"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="737"/>
         <source>Clear clipboard</source>
         <translation>Rensa urklipp</translation>
     </message>
     <message id="menu-item-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="741"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="746"/>
         <source>Cancel all downloads</source>
         <translation>Avbryt alla nerladdningar</translation>
     </message>
     <message id="remorse-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="746"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="751"/>
         <source>Stopping all downloads</source>
         <translation>Stoppar alla nerladdningar</translation>
     </message>
     <message id="menu-item-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="753"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="758"/>
         <source>Cancel all downloads and delete files</source>
         <translation>Avbryt alla nerladdningar och ta bort filerna</translation>
     </message>
     <message id="remorse-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="758"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="763"/>
         <source>Purging all downloads</source>
         <translation>Tar bort alla nerladdningar</translation>
     </message>
     <message id="menu-item-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="765"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="770"/>
         <source>Download from clipboard</source>
         <translation>Ladda ner från urklipp</translation>
     </message>
     <message id="download-page-header">
-        <location filename="../qml/pages/DownloadPage.qml" line="783"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="788"/>
         <source>Downloads</source>
         <translation>Nerladdningar</translation>
     </message>
     <message id="download-item-remorse-cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="803"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="808"/>
         <source>Stopping %1</source>
         <translation>Stoppar %1</translation>
     </message>
     <message id="unit-gb">
-        <location filename="../qml/pages/DownloadPage.qml" line="910"/>
         <location filename="../qml/pages/DownloadPage.qml" line="915"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="920"/>
         <source>%1 GB</source>
         <translation>%1 GB</translation>
     </message>
     <message id="unit-mb">
-        <location filename="../qml/pages/DownloadPage.qml" line="919"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="924"/>
         <source>%1 MB</source>
         <translation>%1 MB</translation>
     </message>
     <message id="download-item-vod-file">
-        <location filename="../qml/pages/DownloadPage.qml" line="935"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="940"/>
         <source>file %1</source>
         <translation>fil %1</translation>
     </message>
     <message id="download-item-cancel-and-delete" numerus="yes">
-        <location filename="../qml/pages/DownloadPage.qml" line="975"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="980"/>
         <source>Cancel and delete file</source>
         <translation>
             <numerusform>Avbryt och ta bort filen</numerusform>
@@ -479,42 +479,42 @@
         </translation>
     </message>
     <message id="cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="981"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="986"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
     <message id="download-item-open-webpage">
-        <location filename="../qml/pages/DownloadPage.qml" line="994"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="999"/>
         <source>Open webpage</source>
         <translation>Öppna webbsidan</translation>
     </message>
     <message id="download-item-copy-file-path-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1004"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1009"/>
         <source>Copy file path to clipboard</source>
         <translation>&gt;Kopiera filsökväg till urklipp</translation>
     </message>
     <message id="download-placeholder-text-metadata-download">
-        <location filename="../qml/pages/DownloadPage.qml" line="1016"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1021"/>
         <source>Downloading VOD metadata</source>
         <translation>Laddar ner VOD metadata</translation>
     </message>
     <message id="download-placeholder-text-waiting-for-download-to-start">
-        <location filename="../qml/pages/DownloadPage.qml" line="1021"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1026"/>
         <source>Download will start momentarily</source>
         <translation>Nerladdningen börjar omedelbart</translation>
     </message>
     <message id="download-placeholder-text-no-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="1025"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1030"/>
         <source>No downloads at present</source>
         <translation>Inga nerladdningar just nu</translation>
     </message>
     <message id="download-placeholder-hint-pull-down-to-start-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1035"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1040"/>
         <source>Pull down to start download using the URL in the clipboard</source>
         <translation>Dra neråt för att starta nerladdning från URL i urklipp</translation>
     </message>
     <message id="download-placeholder-hint-copy-url-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1039"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1044"/>
         <source>Copy a URL to the clipboard then pull down to start the download</source>
         <translation>Kopiera URL till urklipp och dra sedan neråt för att starta nerladdningen</translation>
     </message>

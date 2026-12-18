@@ -1,7 +1,9 @@
 #include "FFDenoInstaller.h"
 
+#include <QCryptographicHash>
 #include <QDir>
 #include <QFileInfo>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QNetworkReply>
@@ -10,6 +12,8 @@
 #include <QStandardPaths>
 #include <QSysInfo>
 #include <QDebug>
+
+#include <cstdio>
 
 namespace {
 
@@ -53,6 +57,11 @@ QString FFDenoInstaller::path() const
 QString FFDenoInstaller::zipPath() const
 {
     return dir() + QStringLiteral("/deno.zip");
+}
+
+QString FFDenoInstaller::newDir() const
+{
+    return dir() + QStringLiteral("/new");
 }
 
 QString FFDenoInstaller::versionFilePath() const
@@ -99,6 +108,7 @@ void FFDenoInstaller::fail(const QString& message)
     qWarning() << "Deno:" << message;
     m_zip.close();
     QFile::remove(zipPath());
+    QDir(newDir()).removeRecursively();
     setError(message);
     readInstalled();
 }
@@ -174,6 +184,22 @@ void FFDenoInstaller::onReleaseFinished()
         return;
     }
 
+    // GitHub gives the checksum of every file of a release
+    m_sha256.clear();
+    const QJsonArray assets = root.value(QStringLiteral("assets")).toArray();
+    for (const auto& value : assets) {
+        const QJsonObject asset = value.toObject();
+        const QString digest = asset.value(QStringLiteral("digest")).toString();
+        if (asset.value(QStringLiteral("name")).toString() == QLatin1String(s_AssetName)
+                && digest.startsWith(QLatin1String("sha256:"))) {
+            m_sha256 = digest.mid(7).toLower().toLatin1();
+        }
+    }
+    if (m_sha256.size() != 64) {
+        fail(QStringLiteral("GitHub gives no checksum for Deno"));
+        return;
+    }
+
     m_installingVersion = tag;
     const QUrl url(QStringLiteral("https://github.com/denoland/deno/releases/download/%1/%2")
                    .arg(tag, QString::fromLatin1(s_AssetName)));
@@ -224,16 +250,32 @@ void FFDenoInstaller::onZipFinished()
         return;
     }
 
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    if (!m_zip.open(QIODevice::ReadOnly) || !hash.addData(&m_zip) || hash.result().toHex() != m_sha256) {
+        fail(QStringLiteral("The checksum of the downloaded file does not match"));
+        return;
+    }
+    m_zip.close();
+
     // Extract with Python's zipfile module: python3 is required for
     // yt-dlp anyway, and there is no unzip on a stock Sailfish OS.
+    // The installed version stays until the new one is complete.
     setStatus(StatusInstalling);
-    QFile::remove(dir() + QStringLiteral("/deno"));
+    QDir(newDir()).removeRecursively();
     m_extract = new QProcess(this);
     connect(m_extract.data(), static_cast<void (QProcess::*)(int, QProcess::ExitStatus)>(&QProcess::finished),
             this, &FFDenoInstaller::onExtractFinished);
+    connect(m_extract.data(), &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
+        if (error != QProcess::FailedToStart || !m_extract) {
+            return;                     // finished() follows
+        }
+        m_extract->deleteLater();
+        m_extract.clear();
+        fail(QStringLiteral("Cannot start python3"));
+    });
     m_extract->start(QStringLiteral("/usr/bin/python3"),
                      QStringList() << QStringLiteral("-m") << QStringLiteral("zipfile")
-                                   << QStringLiteral("-e") << zipPath() << dir());
+                                   << QStringLiteral("-e") << zipPath() << newDir());
 }
 
 void FFDenoInstaller::onExtractFinished()
@@ -243,7 +285,7 @@ void FFDenoInstaller::onExtractFinished()
     process->deleteLater();
     QFile::remove(zipPath());
 
-    const QString binary = dir() + QStringLiteral("/deno");
+    const QString binary = newDir() + QStringLiteral("/deno");
     if (process->exitStatus() != QProcess::NormalExit || process->exitCode() != 0
             || !QFileInfo::exists(binary)) {
         fail(QStringLiteral("Extracting Deno failed: %1")
@@ -254,6 +296,13 @@ void FFDenoInstaller::onExtractFinished()
     QFile(binary).setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner
                                  | QFile::ReadGroup | QFile::ExeGroup
                                  | QFile::ReadOther | QFile::ExeOther);
+    // rename() replaces the old file in one step
+    if (::rename(QFile::encodeName(binary).constData(),
+                 QFile::encodeName(dir() + QStringLiteral("/deno")).constData()) != 0) {
+        fail(QStringLiteral("Cannot replace %1").arg(dir() + QStringLiteral("/deno")));
+        return;
+    }
+    QDir(newDir()).removeRecursively();
 
     QFile versionFile(versionFilePath());
     if (!versionFile.open(QIODevice::WriteOnly | QIODevice::Truncate)
