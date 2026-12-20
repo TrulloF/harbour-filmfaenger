@@ -73,7 +73,7 @@ public:
     void setUsePartFiles(bool value);
 
 public slots:
-    void startFetchMetaData(qint64 token, const QString& url, const QVariant& userData = QVariant());
+    void startFetchMetaData(qint64 token, const QString& url, const QVariant& userData = QVariant(), int firstEntry = 1);
     void startFetchPlaylist(qint64 token, const VMPlaylistDownloadRequest& request, VMPlaylistDownload* result = nullptr);
     void cancelFetchPlaylist(qint64 token, bool deleteFile);
     void clearCache() { m_MetaDataCache.clear(); }
@@ -107,6 +107,7 @@ private:
     void appendAudioFormat(VMVodData& data, const QJsonObject& json) const;
     void appendAvFormat(VMVodData& data, const QJsonObject& json) const;
     bool appendVod(VMPlaylistData& data, const QJsonObject& json) const;
+    void parseCollection(VMPlaylistData& data, const QJsonObject& json) const;
     bool available() const;
     QProcess* createProcess();
     static bool parseJson(const QByteArray& bytes, QVector<int>* starts, QVector<int>* ends);

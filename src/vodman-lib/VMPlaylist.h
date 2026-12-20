@@ -202,8 +202,13 @@ struct VMVodData : public QSharedData
     QString title;
     QString fullTitle;
     QString id;
+    // entries of a collection only, see VMPlaylistData::collection
+    QString liveStatus;  // yt-dlp's live_status: is_live, is_upcoming, ...
     int durationS;
     int playlistIndex;
+    bool link;           // has an address of its own (webPageUrl)
+    bool list;           // is a list itself, e.g. a tab of a channel
+    bool unavailable;    // private or deleted
 
     VMVodData();
 };
@@ -221,6 +226,10 @@ class VMVod
     Q_PROPERTY(QString id READ id CONSTANT)
     Q_PROPERTY(int duration READ duration CONSTANT)
     Q_PROPERTY(int playlistIndex READ playlistIndex CONSTANT)
+    Q_PROPERTY(QString liveStatus READ liveStatus CONSTANT)
+    Q_PROPERTY(bool link READ link CONSTANT)
+    Q_PROPERTY(bool list READ list CONSTANT)
+    Q_PROPERTY(bool unavailable READ unavailable CONSTANT)
 
 public:
     ~VMVod() = default;
@@ -245,6 +254,10 @@ public:
     inline QString id() const { return d->id; }
     inline int duration() const { return d->durationS; }
     inline int playlistIndex() const { return d->playlistIndex; }
+    inline QString liveStatus() const { return d->liveStatus; }
+    inline bool link() const { return d->link; }
+    inline bool list() const { return d->list; }
+    inline bool unavailable() const { return d->unavailable; }
     bool isValid() const;
 
 public:
@@ -261,6 +274,10 @@ struct VMPlaylistData : public QSharedData
     QString webPageUrl;
     QString title;
     QString id;
+    int firstEntry;   // position of vods[0] in the whole list, from 1
+    bool collection;  // a playlist or channel to choose from; the entries may lack formats
+    bool hasMore;     // the list goes on after the last entry
+    bool selection;   // chosen entries: download only the vods' playlist indices
 
     VMPlaylistData();
 };
@@ -273,6 +290,9 @@ class VMPlaylist
     Q_PROPERTY(QString title READ title CONSTANT)
     Q_PROPERTY(QString id READ id CONSTANT)
     Q_PROPERTY(int duration READ duration CONSTANT)
+    Q_PROPERTY(int firstEntry READ firstEntry CONSTANT)
+    Q_PROPERTY(bool collection READ collection CONSTANT)
+    Q_PROPERTY(bool hasMore READ hasMore CONSTANT)
 public:
     ~VMPlaylist() = default;
     VMPlaylist();
@@ -284,6 +304,10 @@ public:
     inline const QVector<VMVod>& _vods() const { return d->vods; }
     Q_INVOKABLE QVariant vod(int index) const;
     int duration() const;
+    inline int firstEntry() const { return d->firstEntry; }
+    inline bool collection() const { return d->collection; }
+    inline bool hasMore() const { return d->hasMore; }
+    inline bool selection() const { return d->selection; }
     inline QString webPageUrl() const { return d->webPageUrl; }
     inline QString title() const { return d->title; }
     inline QString id() const { return d->id; }

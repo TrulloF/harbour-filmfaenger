@@ -116,6 +116,16 @@ VMQuickVodPlaylistDownloadModel::onMetaDataDownloadCompleted(qint64 token, const
 
     emit busyChanged();
 
+    if (download.playlist().firstEntry() > 1) {
+        if (download.isValid()) {
+            emit moreEntriesReady(token, download.playlist());
+        } else {
+            qWarning() << "no more entries:" << download.errorMessage();
+            emit moreEntriesFailed(token);
+        }
+        return;
+    }
+
     if (download.isValid()) {
         Q_ASSERT(VMVodEnums::VM_ErrorNone == download.error());
         emit metaDataDownloadSucceeded(token, download.playlist());
@@ -166,6 +176,19 @@ void
 VMQuickVodPlaylistDownloadModel::startDownloadMetaData(
         qint64 token, const QString& url, const QVariant& userData)
 {
+    startMetaData(token, url, userData, 1);
+}
+
+void
+VMQuickVodPlaylistDownloadModel::startDownloadMoreEntries(qint64 token, const QString& url, int firstEntry)
+{
+    startMetaData(token, url, QVariant(), firstEntry);
+}
+
+void
+VMQuickVodPlaylistDownloadModel::startMetaData(
+        qint64 token, const QString& url, const QVariant& userData, int firstEntry)
+{
     if (url.isEmpty()) {
         qDebug() << "empty url";
         return;
@@ -182,7 +205,55 @@ VMQuickVodPlaylistDownloadModel::startDownloadMetaData(
 
     emit busyChanged();
 
-    m_Ytdl->startFetchMetaData(token, url, userData);
+    m_Ytdl->startFetchMetaData(token, url, userData, firstEntry);
+}
+
+QVariantList
+VMQuickVodPlaylistDownloadModel::selectionDownloads(
+        const VMPlaylist& collection, const QVariantList& indices) const
+{
+    QVariantList result;
+    VMPlaylist shared;
+    shared.data().title = collection.title();
+    shared.data().id = collection.id();
+    shared.data().webPageUrl = collection.webPageUrl();
+    shared.data().selection = true;
+
+    for (const auto& value : indices) {
+        const int index = value.toInt();
+        if (index < 0 || index >= collection.vods()) {
+            continue;
+        }
+
+        const VMVod& vod = collection._vods()[index];
+        if (!vod.link()) {
+            shared.data().vods.append(vod);
+            continue;
+        }
+
+        // if the address turns out to be a list, only its first video is taken
+        VMVod single;
+        single.data().title = vod.title();
+        single.data().fullTitle = vod.fullTitle();
+        single.data().id = vod.id();
+        single.data().webPageUrl = vod.webPageUrl();
+        single.data().thumbnailUrl = vod.thumbnailUrl();
+        single.data().durationS = vod.duration();
+        single.data().playlistIndex = 1;
+        VMPlaylist playlist;
+        playlist.data().title = vod.title();
+        playlist.data().id = vod.id();
+        playlist.data().webPageUrl = vod.webPageUrl();
+        playlist.data().selection = true;
+        playlist.data().vods.append(single);
+        result << QVariant::fromValue(playlist);
+    }
+
+    if (shared.isValid()) {
+        result << QVariant::fromValue(shared);
+    }
+
+    return result;
 }
 
 void
@@ -215,6 +286,11 @@ VMQuickVodPlaylistDownloadModel::startDownloadPlaylist(
     req.format = format;
     req.playlist = playlist;
     req.userData = userData;
+    if (playlist.selection()) {
+        for (const auto& vod : playlist._vods()) {
+            req.indices << vod.playlistIndex();
+        }
+    }
 
     if (!req.isValid()) {
         qWarning() << "invalid params";
@@ -253,8 +329,9 @@ VMQuickVodPlaylistDownloadModel::cancelDownloads(bool deleteFiles) {
         return;
     }
 
-    for (auto i = 0; i < m_Rows.size(); ++i) {
-        auto handle = m_Rows[i];
+    // not m_Rows: a download has no row before yt-dlp's first output
+    const auto handles = m_UrlsBeingDownloaded.keys();
+    for (auto handle : handles) {
         qDebug() << "cancel" << handle;
         m_Ytdl->cancelFetchPlaylist(handle, deleteFiles);
     }

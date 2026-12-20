@@ -57,6 +57,11 @@ public:
 public:
     Q_INVOKABLE qint64 newToken();
     Q_INVOKABLE void startDownloadMetaData(qint64 token, const QString& url, const QVariant& userData = QVariant());
+    // the next entries of a playlist or channel: answered with moreEntriesReady/moreEntriesFailed
+    Q_INVOKABLE void startDownloadMoreEntries(qint64 token, const QString& url, int firstEntry);
+    // one download per chosen entry (indices into the collection's vods); entries
+    // without an address of their own share one
+    Q_INVOKABLE QVariantList selectionDownloads(const VMPlaylist& collection, const QVariantList& indices) const;
     Q_INVOKABLE void startDownloadPlaylist(qint64 token, const VMPlaylist& playlist, QString format, const QString& filePath, const QVariant& userData = QVariant());
     Q_INVOKABLE void cancelDownload(int index, bool deleteFile);
     Q_INVOKABLE void cancelDownloads(bool deleteFiles);
@@ -72,6 +77,8 @@ public:
 Q_SIGNALS:
     void metaDataDownloadSubmitted(const QString& url, qint64 token);
     void metaDataDownloadSucceeded(qint64 token, VMPlaylist playlist);
+    void moreEntriesReady(qint64 token, VMPlaylist playlist);
+    void moreEntriesFailed(qint64 token);
     void downloadFailed(QString url, int error, QString filePath);
     void downloadSucceeded(QVariant download);
     void isOnlineChanged();
@@ -88,6 +95,7 @@ private slots:
     void onOnlineChanged(bool online);
 
 private:
+    void startMetaData(qint64 token, const QString& url, const QVariant& userData, int firstEntry);
     int getHandleRow(qint64 handle) const;
     void playlistDownloadAdded(qint64 handle, const VMPlaylistDownload& download);
 

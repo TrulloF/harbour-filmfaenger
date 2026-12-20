@@ -77,6 +77,13 @@ ApplicationWindow {
         defaultValue: "{title} ({resolution})"
     }
 
+    // videos chosen from a playlist or channel go into a folder named after it
+    ConfigValue {
+        id: settingPlaylistFolder
+        key: "/playlist/folder"
+        defaultValue: true
+    }
+
     ConfigValue {
         id: debugApp
         key: "/debug"

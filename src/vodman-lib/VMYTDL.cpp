@@ -57,6 +57,8 @@ const QString s_Download = QLatin1String("download");
 const QString s_Indices = QLatin1String("indices");
 const QString s_Duration = QLatin1String("duration");
 const QString s_NoColor = QLatin1String("--no-color");
+// entries of a playlist or channel that are fetched at a time
+const int s_EntriesPerPage = 100;
 
 
 
@@ -195,7 +197,7 @@ VMYTDL::available() const
 }
 
 void
-VMYTDL::startFetchMetaData(qint64 token, const QString& _url, const QVariant& userData) {
+VMYTDL::startFetchMetaData(qint64 token, const QString& _url, const QVariant& userData, int firstEntry) {
 
     VMMetaDataDownload download;
     VMMetaDataDownloadData& data = download.data();
@@ -205,6 +207,7 @@ VMYTDL::startFetchMetaData(qint64 token, const QString& _url, const QVariant& us
 
     data.userData = userData;
     data.url = url;
+    data.playlist.data().firstEntry = firstEntry;
     if (!available()) {
         data.errorMessage = QStringLiteral("path to " VM_GEN_YOUTUBE_DL_NAME " no set");
         data.error = VMVodEnums::VM_ErrorNoYoutubeDl;
@@ -216,7 +219,7 @@ VMYTDL::startFetchMetaData(qint64 token, const QString& _url, const QVariant& us
     qDebug() << "Fetching video meta data for" << url;
 
     auto cacheEntryPtr = m_MetaDataCache[download.data().url];
-    if (cacheEntryPtr) {
+    if (cacheEntryPtr && firstEntry == 1) {
         auto now = QDateTime::currentDateTime();
         if (m_MetaDataSecondsValid < 0 || now <= cacheEntryPtr->fetchTime.addSecs(m_MetaDataSecondsValid)) {
             qDebug() << "Response for" << download.data().url << "available in cache, using it";
@@ -246,7 +249,13 @@ VMYTDL::startFetchMetaData(qint64 token, const QString& _url, const QVariant& us
         arguments << QStringLiteral("--cache-dir") << m_CacheDirectory;
     }
 
-    arguments << QStringLiteral("--dump-json")
+    // One JSON object: a video with its formats, or a playlist/channel whose
+    // entries are only listed, not looked up one by one. One entry more than
+    // needed tells whether the list goes on.
+    arguments << QStringLiteral("--dump-single-json")
+              << QStringLiteral("--flat-playlist")
+              << QStringLiteral("--playlist-items")
+              << QStringLiteral("%1:%2").arg(firstEntry).arg(firstEntry + s_EntriesPerPage)
               << s_NoColor
               << m_CustomOptions
               << QStringLiteral("--")
@@ -558,18 +567,19 @@ VMYTDL::onMetaDataProcessFinished(int code, QProcess::ExitStatus status)
     vodPlaylistData.webPageUrl = download.url();
 
 
-    auto playlistId = root.value(QStringLiteral("playlist_id")).toString();
-    if (playlistId.isEmpty()) {
-        // simple vod, forward vod data
-        vodPlaylistData.title = root.value(QStringLiteral("title")).toString();
-        vodPlaylistData.id = root.value(QStringLiteral("id")).toString();
-    } else {
-        // playlist
-        vodPlaylistData.title = root.value(QStringLiteral("playlist_title")).toString();
-        vodPlaylistData.id = root.value(QStringLiteral("playlist_id")).toString();
+    if (root.value(QStringLiteral("_type")).toString() == QLatin1String("playlist")) {
+        parseCollection(vodPlaylistData, root);
+        if (vodPlaylistData.vods.isEmpty()) {
+            downLoadData.error = VMVodEnums::VM_ErrorNoVideo;
+            downLoadData.errorMessage = QStringLiteral("The list is empty");
+        }
+        // not cached: channels and playlists change
+        emit metaDataDownloadCompleted(id, download);
+        return;
     }
 
-    vodPlaylistData.vods.reserve(ends.size());
+    vodPlaylistData.title = root.value(QStringLiteral("title")).toString();
+    vodPlaylistData.id = root.value(QStringLiteral("id")).toString();
 
     if (!appendVod(vodPlaylistData, root)) {
         QString message = QStringLiteral("No format has video");
@@ -578,30 +588,6 @@ VMYTDL::onMetaDataProcessFinished(int code, QProcess::ExitStatus status)
         downLoadData.errorMessage = message;
         emit metaDataDownloadCompleted(id, download);
         return;
-    }
-
-    for (int i = 1; i < ends.size(); ++i) {
-        qDebug("JSON object %d at [%d-%d)\n", i, starts[i], ends[i]);
-        auto bytes = output.mid(starts[i], ends[i] - starts[i]);
-        doc = QJsonDocument::fromJson(bytes, &error);
-        if (error.error != QJsonParseError::NoError) {
-            downLoadData.error = VMVodEnums::VM_ErrorInvalidResponse;
-            downLoadData.errorMessage = QStringLiteral("JSON parse error: %1").arg(error.errorString());
-            qCritical() << "JSON parse error:" << error.errorString();
-            qDebug("%s\n", bytes.data());
-            emit metaDataDownloadCompleted(id, download);
-            return;
-        }
-
-        root = doc.object();
-        if (!appendVod(vodPlaylistData, root)) {
-            QString message = QStringLiteral("No format has video");
-            qCritical() << message;
-            downLoadData.error = VMVodEnums::VM_ErrorNoVideo;
-            downLoadData.errorMessage = message;
-            emit metaDataDownloadCompleted(id, download);
-            return;
-        }
     }
 
     auto cacheEntry = new CacheEntry;
@@ -676,14 +662,90 @@ VMYTDL::appendAvFormat(VMVodData& data, const QJsonObject& format) const
     qDebug() << "added av format" << avFormat;
 }
 
+// The entries of a playlist or channel. Most are links to the video's own page
+// without formats. Some sites deliver complete videos that all share the
+// address of the list; those can only be downloaded by their position.
+void
+VMYTDL::parseCollection(VMPlaylistData& data, const QJsonObject& root) const
+{
+    data.title = root.value(QStringLiteral("title")).toString();
+    data.id = root.value(QStringLiteral("id")).toString();
+    data.collection = true;
+
+    const QJsonArray entries = root.value(QStringLiteral("entries")).toArray();
+    data.hasMore = entries.size() > s_EntriesPerPage;
+    const int count = qMin(entries.size(), s_EntriesPerPage);
+    data.vods.reserve(count);
+
+    for (int i = 0; i < count; ++i) {
+        const QJsonObject entry = entries[i].toObject();
+        if (entry.isEmpty()) {
+            continue;   // null: yt-dlp could not read it
+        }
+
+        const int position = data.firstEntry + i;
+        if (entry.contains(QStringLiteral("formats"))) {
+            if (appendVod(data, entry)) {
+                data.vods.last().data().playlistIndex = position;
+            } else {
+                data.vods.removeLast();
+            }
+            continue;
+        }
+
+        VMVod vod;
+        VMVodData& vodData = vod.data();
+        const bool isList = entry.value(QStringLiteral("_type")).toString() == QLatin1String("playlist");
+        const QString extractor = entry.value(QStringLiteral("ie_key")).toString();
+        vodData.webPageUrl = entry.value(isList ? QStringLiteral("webpage_url") : QStringLiteral("url")).toString();
+        // "smuggled" addresses carry data that only works inside yt-dlp
+        vodData.link = (vodData.webPageUrl.startsWith(QLatin1String("https://"))
+                        || vodData.webPageUrl.startsWith(QLatin1String("http://")))
+                && !vodData.webPageUrl.contains(QLatin1String("#__youtubedl_smuggle"));
+        vodData.list = vodData.link
+                && (isList
+                    || extractor.endsWith(QLatin1String("Tab"))
+                    || extractor.endsWith(QLatin1String("Playlist"))
+                    || extractor.endsWith(QLatin1String("Channel")));
+        vodData.playlistIndex = position;
+        vodData.id = entry.value(QStringLiteral("id")).toString();
+        vodData.title = entry.value(QStringLiteral("title")).toString();
+        vodData.unavailable = vodData.title == QLatin1String("[Private video]")
+                || vodData.title == QLatin1String("[Deleted video]");
+        if (vodData.title.isEmpty()) {
+            vodData.title = vodData.link ? vodData.webPageUrl : vodData.id;
+        }
+        vodData.fullTitle = vodData.title;
+        vodData.durationS = qRound(entry.value(QStringLiteral("duration")).toDouble());
+        vodData.liveStatus = entry.value(QStringLiteral("live_status")).toString();
+
+        // a tab of a channel has only the banner: show its newest video
+        const QJsonObject pictured = isList
+                ? entry.value(QStringLiteral("entries")).toArray().first().toObject() : entry;
+        vodData.thumbnailUrl = pictured.value(QStringLiteral("thumbnail")).toString();
+        if (vodData.thumbnailUrl.isEmpty()) {
+            // sorted by size: the first one that is wide enough for a list
+            const QJsonArray thumbnails = pictured.value(QStringLiteral("thumbnails")).toArray();
+            for (const auto& value : thumbnails) {
+                const QJsonObject thumbnail = value.toObject();
+                vodData.thumbnailUrl = thumbnail.value(QStringLiteral("url")).toString();
+                if (thumbnail.value(QStringLiteral("width")).toInt() >= 240) {
+                    break;
+                }
+            }
+        }
+
+        data.vods.append(vod);
+    }
+}
+
 bool
 VMYTDL::appendVod(VMPlaylistData& vodPlaylistData, const QJsonObject& root) const
 {
     vodPlaylistData.vods.append(VMVod());
     auto& vod = vodPlaylistData.vods.last();
     auto& vodData = vod.data();
-    auto vodDuration = root.value("duration").toInt();
-    vodData.durationS = vodDuration;
+    vodData.durationS = qRound(root.value("duration").toDouble()); // toInt() is 0 for 59.77
     vodData.playlistIndex = root.value("playlist_index").toInt();
     vodData.webPageUrl = root.value(QStringLiteral("webpage_url")).toString();
     vodData.thumbnailUrl = root.value(QStringLiteral("thumbnail")).toString();

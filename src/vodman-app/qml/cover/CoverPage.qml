@@ -154,7 +154,7 @@ CoverBackground {
             onTriggered: {
                 if (Clipboard.hasText) {
                     console.debug("url: " + Clipboard.text)
-                    vodDownloadModel.startDownloadMetaData(Clipboard.text)
+                    vodDownloadModel.startDownloadMetaData(vodDownloadModel.newToken(), Clipboard.text)
                 }
             }
         }

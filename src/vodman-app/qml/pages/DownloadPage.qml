@@ -111,6 +111,144 @@ Page {
         onPendingChanged: page._startSharedDownloads()
     }
 
+    // Playlists and channels: the user chooses in SelectVideosDialog, the
+    // chosen videos wait in _queue and are downloaded two at a time.
+    readonly property int _parallelDownloads: 2
+    property var _queue: []
+    property int _queued: 0         // length of _queue, for bindings
+    property var _active: ({})      // address -> title of the running ones
+    property var _batch: ({ "done": 0, "failed": [], "skipped": 0 })
+    property var _pendingLists: []  // lists whose dialog could not be opened yet
+
+    function download(url) {
+        _download(url)
+    }
+
+    function downloadMoreEntries(token, url, firstEntry) {
+        _withOptionsFor(url, function() {
+            vodDownloadModel.startDownloadMoreEntries(token, url, firstEntry)
+        })
+    }
+
+    // the video of a YouTube link like watch?v=...&list=..., which yt-dlp
+    // treats as the playlist
+    function _linkedVideo(url) {
+        if (!/[?&]list=/.test(url)) {
+            return ""
+        }
+        var match = /^https?:\/\/(?:[a-z]+\.)?youtube\.com\/watch\?(?:[^#]*&)?v=([\w-]{11})(?:[&#]|$)/.exec(url)
+                || /^https?:\/\/youtu\.be\/([\w-]{11})(?:[?#]|$)/.exec(url)
+        return match ? "https://www.youtube.com/watch?v=" + match[1] : ""
+    }
+
+    function _showList(playlist) {
+        _pendingLists.push(playlist)
+        _openPendingList()
+    }
+
+    // not while a page is moving, and not on top of a dialog, except for the
+    // sub-list the dialog asked for
+    function _openPendingList() {
+        if (_pendingLists.length === 0 || pageStack.busy) {
+            return
+        }
+        var current = pageStack.currentPage
+        var nested = false
+        if (current && current.canAccept !== undefined) {
+            nested = !!current.openingUrl && current.openingUrl === _pendingLists[0].webPageUrl
+            if (!nested) {
+                return
+            }
+        }
+        var playlist = _pendingLists.shift()
+        var format = _defaultFormat()
+        pageStack.push(Qt.resolvedUrl("SelectVideosDialog.qml"), {
+                           "downloadPage": page,
+                           "playlist": playlist,
+                           "returnPage": nested ? current.returnPage : current,
+                           "singleUrl": _linkedVideo(playlist.webPageUrl),
+                           // one question per video would make no sense here
+                           "format": format === VM.VM_Any ? VM.VM_1080p : format
+                       })
+    }
+
+    Connections {
+        target: pageStack
+        onBusyChanged: page._openPendingList()
+        onCurrentPageChanged: page._openPendingList()
+    }
+
+    // the dialog waits for a sub-list that will not come
+    function _subListGone(url) {
+        var current = pageStack.currentPage
+        if (current && current.openingUrl !== undefined && current.openingUrl === url) {
+            current.openingUrl = ""
+        }
+    }
+
+    // folder: title of the list, or "" for no folder of its own
+    function downloadSelection(downloads, formatId, folder) {
+        var res = _findBestFormat(null, formatId)
+        var queue = _queue
+        for (var i = 0; i < downloads.length; ++i) {
+            var url = downloads[i].webPageUrl
+            var known = !!_active[url]
+            for (var j = 0; j < queue.length && !known; ++j) {
+                known = queue[j].playlist.webPageUrl === url
+            }
+            if (!known) {
+                queue.push({ "playlist": downloads[i], "search": _sortOptions(res[0]),
+                             "path": _targetPath(folder), "displayFormat": res[1] })
+            }
+        }
+        _queue = queue
+        _queued = queue.length
+        queueTimer.restart()
+    }
+
+    function cancelQueue() {
+        _batch.skipped += _queue.length
+        _queue = []
+        _queued = 0
+        queueTimer.restart()
+    }
+
+    // started from a timer, not from inside the model's signals
+    Timer {
+        id: queueTimer
+        interval: 0
+        onTriggered: {
+            while (page._queue.length > 0
+                   && Object.keys(page._active).length < page._parallelDownloads) {
+                var next = page._queue.shift()
+                page._queued = page._queue.length
+                page._active[next.playlist.webPageUrl] = next.playlist.title
+                page._startPlaylistDownload(vodDownloadModel.newToken(), next.playlist,
+                                            next.search, next.path, next.displayFormat)
+            }
+            if (page._queue.length === 0 && Object.keys(page._active).length === 0) {
+                page._finishBatch()
+            }
+        }
+    }
+
+    function _finishBatch() {
+        var batch = _batch
+        _batch = { "done": 0, "failed": [], "skipped": 0 }
+        if (batch.done === 0 && batch.failed.length === 0) {
+            return
+        }
+        //% "%1 of %2 videos downloaded"
+        batchNotification.body = qsTrId("notification-batch-finished-body")
+                .arg(batch.done).arg(batch.done + batch.failed.length + batch.skipped)
+        if (batch.failed.length > 0) {
+            //% "Failed: %1"
+            batchNotification.body += "\n" + qsTrId("notification-batch-failed").arg(batch.failed.join(", "))
+        }
+        batchNotification.previewBody = batchNotification.body
+        batchNotification.publish()
+    }
+
     function _selectVideoFormat(vod, more) {
         if (vod.videoFormats > 1) {
             var labels = []
@@ -221,30 +359,22 @@ Page {
 //        console.debug("token=" + token + ", playlist=" + playlist)
         console.debug("#vods=" + playlist.vods)
 
-        var formatId
-        switch (settingBearerMode.value) {
-        case Global.bearerModeBroadband:
-            console.debug("force broadband format selection")
-            formatId = settingBroadbandDefaultFormat.value
-            break
-        case Global.bearerModeMobile:
-            console.debug("force mobile format selection")
-            formatId = settingMobileDefaultFormat.value
-            break
-        default:
-            if (vodDownloadModel.isOnBroadband) {
-                console.debug("use broadband format selection")
-                formatId = settingBroadbandDefaultFormat.value
-            } else if (vodDownloadModel.isOnMobile) {
-                console.debug("use mobile format selection")
-                formatId = settingMobileDefaultFormat.value
-            } else {
-                console.debug("unknown bearer using mobile default format")
-                formatId = settingMobileDefaultFormat.value
+        if (playlist.collection) {
+            var first = playlist.vod(0)
+            if (playlist.vods > 1 || playlist.hasMore || first.webPageUrl === playlist.webPageUrl && first.list) {
+                _showList(playlist)
+                return
             }
-            break
+            if (first.link && first.webPageUrl !== playlist.webPageUrl) {
+                // one video only: nothing to choose
+                _subListGone(playlist.webPageUrl)
+                _download(first.webPageUrl)
+                return
+            }
         }
 
+        _subListGone(playlist.webPageUrl)
+        var formatId = _defaultFormat()
         console.debug("format=" + formatId)
         if (VM.VM_Any === formatId) {
             var vod = playlist.vod(0)
@@ -270,6 +400,35 @@ Page {
         var search = res[0]
         var displayFormat = res[1]
         _metaDataDownloadSucceededEx(token, playlist, search, displayFormat)
+    }
+
+    // the format from the settings for the current kind of network
+    function _defaultFormat() {
+        var formatId
+        switch (settingBearerMode.value) {
+        case Global.bearerModeBroadband:
+            console.debug("force broadband format selection")
+            formatId = settingBroadbandDefaultFormat.value
+            break
+        case Global.bearerModeMobile:
+            console.debug("force mobile format selection")
+            formatId = settingMobileDefaultFormat.value
+            break
+        default:
+            if (vodDownloadModel.isOnBroadband) {
+                console.debug("use broadband format selection")
+                formatId = settingBroadbandDefaultFormat.value
+            } else if (vodDownloadModel.isOnMobile) {
+                console.debug("use mobile format selection")
+                formatId = settingMobileDefaultFormat.value
+            } else {
+                console.debug("unknown bearer using mobile default format")
+                formatId = settingMobileDefaultFormat.value
+            }
+            break
+        }
+
+        return formatId
     }
 
     function _findBestFormat(playlist, formatId) {
@@ -308,6 +467,11 @@ Page {
     }
 
     function _metaDataDownloadSucceededEx(token, playlist, search, displayFormat) {
+        _startPlaylistDownload(token, playlist, _sortOptions(search), _targetPath(""), displayFormat)
+    }
+
+    // yt-dlp output template; folder: title of a list, or ""
+    function _targetPath(folder) {
         var path = settingDefaultDirectory.value
         if (!path) {
             path = StandardPaths.download
@@ -321,8 +485,17 @@ Page {
 //        if (playlist.vods > 1) { // youtube-dl meta var
 //            fileName += "_%(playlist_index)s"
 //        }
-        path = path + "/" + fileName + ".%(ext)s"
+        // a folder name, not a path, and no yt-dlp template
+        folder = folder.replace(/[\/\\:*?"<>|\x00-\x1f]/g, "_").replace(/^[.\s]+/, "")
+                       .substring(0, 80).replace(/[.\s]+$/, "").replace(/%/g, "%%")
+        if (folder) {
+            path += "/" + folder
+        }
+        return path + "/" + fileName + ".%(ext)s"
+    }
 
+    // yt-dlp's -S
+    function _sortOptions(search) {
         if (settingPreferHwCodecs.value) {
             // The J2's hardware decoders (H.264, HEVC, VP9) stop at 2560x1440,
             // so "best" means at most 1440p; a resolution picked from the list
@@ -336,8 +509,7 @@ Page {
         }
 
         console.debug("search=" + search)
-        console.debug("path=" + path)
-        _startPlaylistDownload(token, playlist, search, path, displayFormat)
+        return search
     }
 
     function _startPlaylistDownload(token, playlist, search, path, displayFormat) {
@@ -360,6 +532,29 @@ Page {
             _retryUrls.push(url)
             retryTimer.restart()
             return
+        }
+        _subListGone(url)
+        if (_active[url] !== undefined) {
+            // one of the videos chosen from a list: reported together at the end
+            if (error === VM.VM_ErrorCanceled) {
+                _batch.skipped += 1
+            } else {
+                _batch.failed.push(_active[url])
+            }
+            delete _active[url]
+            queueTimer.restart()
+            switch (error) {
+            case VM.VM_ErrorNetworkDown:
+            case VM.VM_ErrorTemporaryFailureNameResolution:
+            case VM.VM_ErrorNoSpaceLeftOnDevice:
+            case VM.VM_ErrorTooManyRequests:
+            case VM.VM_ErrorNoYoutubeDl:
+                // the others would fail as well; say why
+                cancelQueue()
+                break
+            default:
+                return
+            }
         }
         switch (error) {
         case VM.VM_ErrorNone:
@@ -476,6 +671,13 @@ Page {
 
     function downloadSucceeded(download) {
         console.debug("download=" + download)
+        var url = download.playlist.webPageUrl
+        if (_active[url] !== undefined) {
+            delete _active[url]
+            _batch.done += download.playlist.vods
+            queueTimer.restart()
+            return
+        }
         successNotification.body = download.playlist.title
         successNotification.previewBody = download.playlist.title
         successNotification.remoteActions = [ {
@@ -594,6 +796,16 @@ Page {
         appIcon: "/usr/share/icons/hicolor/86x86/apps/harbour-filmfaenger.png"
         icon: appIcon
         //% "Download finished"
+        summary: qsTrId("nofification-download-finished-summary")
+        previewSummary: summary
+    }
+
+    Notification {
+        id: batchNotification
+        category: "x-nemo.transfer.complete"
+        appName: App.displayName
+        appIcon: "/usr/share/icons/hicolor/86x86/apps/harbour-filmfaenger.png"
+        icon: appIcon
         summary: qsTrId("nofification-download-finished-summary")
         previewSummary: summary
     }
@@ -744,24 +956,24 @@ Page {
             MenuItem {
                 //% "Cancel all downloads"
                 text: qsTrId("menu-item-cancel-all-downloads")
-                visible: listView.count > 0
+                visible: listView.count > 0 || page._queued > 0
                 onClicked: {
                       remorse.execute(
                           //% "Stopping all downloads"
                           qsTrId("remorse-cancel-all-downloads"),
-                          function() { vodDownloadModel.cancelDownloads(false) })
+                          function() { cancelQueue(); vodDownloadModel.cancelDownloads(false) })
                 }
             }
 
             MenuItem {
                 //% "Cancel all downloads and delete files"
                 text: qsTrId("menu-item-cancel-all-downloads-delete")
-                visible: listView.count > 0
+                visible: listView.count > 0 || page._queued > 0
                 onClicked: {
                       remorse.execute(
                           //% "Purging all downloads"
                           qsTrId("remorse-cancel-all-downloads-delete"),
-                          function() { vodDownloadModel.cancelDownloads(true) })
+                          function() { cancelQueue(); vodDownloadModel.cancelDownloads(true) })
                 }
             }
 
@@ -786,6 +998,8 @@ Page {
             header: PageHeader {
                 //% "Downloads"
                 title: qsTrId("download-page-header")
+                //% "%1 more waiting"
+                description: page._queued > 0 ? qsTrId("download-page-queued").arg(page._queued) : ""
 
                 BusyIndicator {
                     running: YTDLDownloader.downloadStatus === YTDLDownloader.StatusDownloading || vodDownloadModel.metaDataDownloadsPending

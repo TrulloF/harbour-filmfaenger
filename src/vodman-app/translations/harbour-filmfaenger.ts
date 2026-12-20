@@ -11,11 +11,13 @@
     </message>
     <message id="format-best">
         <location filename="../qml/FormatComboBox.qml" line="41"/>
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="215"/>
         <source>best quality (largest)</source>
         <translation>best quality (largest)</translation>
     </message>
     <message id="format-worst">
         <location filename="../qml/FormatComboBox.qml" line="45"/>
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="220"/>
         <source>worst quality (smallest)</source>
         <translation>worst quality (smallest)</translation>
     </message>
@@ -229,249 +231,265 @@
         <translation>Click the button below to try again</translation>
     </message>
     <message id="nofification-download-ytdl-update-available-summary">
-        <location filename="../qml/harbour-filmfaenger.qml" line="165"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="172"/>
         <source>Update available</source>
         <oldsource>%1 update available</oldsource>
         <translation>Update available</translation>
     </message>
     <message id="nofification-ytdl-update-available-body">
-        <location filename="../qml/harbour-filmfaenger.qml" line="168"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="175"/>
         <source>%1 version %2 available</source>
         <oldsource>youtube-dl version %1 available</oldsource>
         <translation>%1 version %2 available</translation>
     </message>
     <message id="nofification-ytdl-update-available-action">
-        <location filename="../qml/harbour-filmfaenger.qml" line="173"/>
+        <location filename="../qml/harbour-filmfaenger.qml" line="180"/>
         <source>Update</source>
         <oldsource>Update youtube-dl</oldsource>
         <translation>Update</translation>
     </message>
+    <message id="notification-batch-finished-body">
+        <location filename="../qml/pages/DownloadPage.qml" line="242"/>
+        <source>%1 of %2 videos downloaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="notification-batch-failed">
+        <location filename="../qml/pages/DownloadPage.qml" line="246"/>
+        <source>Failed: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="select-video-format-dialog-title">
-        <location filename="../qml/pages/DownloadPage.qml" line="149"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="287"/>
         <source>Select video format</source>
         <translation>Select video format</translation>
     </message>
     <message id="select-audio-format-dialog-title">
-        <location filename="../qml/pages/DownloadPage.qml" line="175"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="313"/>
         <source>Select audio format</source>
         <translation>Select audio format</translation>
     </message>
     <message id="select-av-format-dialog-title">
-        <location filename="../qml/pages/DownloadPage.qml" line="208"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="346"/>
         <source>Select a format</source>
         <translation>Select a format</translation>
     </message>
     <message id="error-youtube-dl-not-working">
-        <location filename="../qml/pages/DownloadPage.qml" line="371"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="566"/>
         <source>%1 not working</source>
         <translation>%1 not working</translation>
     </message>
     <message id="error-youtube-dl-process-crashed">
-        <location filename="../qml/pages/DownloadPage.qml" line="376"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="571"/>
         <source>%1 process crashed</source>
         <oldsource>^ process crashed</oldsource>
         <translation>%1 process crashed</translation>
     </message>
     <message id="error-download-timed-out">
-        <location filename="../qml/pages/DownloadPage.qml" line="381"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="576"/>
         <source>Download timed out</source>
         <translation>Download timed out</translation>
     </message>
     <message id="error-invalid-response">
-        <location filename="../qml/pages/DownloadPage.qml" line="386"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="581"/>
         <source>Host delivered an invalid response to VOD format request</source>
         <translation>Host delivered an invalid response to VOD format request</translation>
     </message>
     <message id="error-unsupported-url">
-        <location filename="../qml/pages/DownloadPage.qml" line="391"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="586"/>
         <source>%1 doesn&apos;t know how to handle that URL</source>
         <translation>%1 doesn&apos;t know how to handle that URL</translation>
     </message>
     <message id="error-no-video">
-        <location filename="../qml/pages/DownloadPage.qml" line="396"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="591"/>
         <source>No video content for URL</source>
         <translation>No video content for URL</translation>
     </message>
     <message id="error-format-not-available">
-        <location filename="../qml/pages/DownloadPage.qml" line="401"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="596"/>
         <source>The format you selected is not available. Try again or choose another format.</source>
         <translation>The format you selected is not available. Try again or choose another format.</translation>
     </message>
     <message id="error-network-down">
-        <location filename="../qml/pages/DownloadPage.qml" line="406"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="601"/>
         <source>Network down.</source>
         <translation>Network down.</translation>
     </message>
     <message id="error-invalid-url-preview-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="410"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="605"/>
         <source>Invalid URL</source>
         <translation>Invalid URL</translation>
     </message>
     <message id="error-invalid-url-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="412"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="607"/>
         <source>Invalid URL &apos;%1&apos;</source>
         <translation>Invalid URL &apos;%1&apos;</translation>
     </message>
     <message id="error-no-space">
-        <location filename="../qml/pages/DownloadPage.qml" line="417"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="612"/>
         <source>No space left on device.</source>
         <translation>No space left on device.</translation>
     </message>
     <message id="error-already-downloading">
-        <location filename="../qml/pages/DownloadPage.qml" line="421"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="616"/>
         <source>Already downloading %1</source>
         <translation>Already downloading %1</translation>
     </message>
     <message id="error-content-gone-preview-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="427"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="622"/>
         <source>Video gone</source>
         <translation>Video gone</translation>
     </message>
     <message id="error-content-gone-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="429"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="624"/>
         <source>Video &apos;%1&apos; is no longer available.</source>
         <translation>Video &apos;%1&apos; is no longer available.</translation>
     </message>
     <message id="error-signature-extraction-failed-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="433"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="628"/>
         <source>Failed to locate video signature. Update %1 and try again.</source>
         <translation>Failed to locate video signature. Update %1 and try again.</translation>
     </message>
     <message id="error-temporary-name-resolution-failure-body">
-        <location filename="../qml/pages/DownloadPage.qml" line="437"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="632"/>
         <source>Temporary name resolution failure. Try again later.</source>
         <translation>Temporary name resolution failure. Try again later.</translation>
     </message>
     <message id="error-access">
-        <location filename="../qml/pages/DownloadPage.qml" line="441"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="636"/>
         <source>Access denied</source>
         <translation>Access denied</translation>
     </message>
     <message id="error-too-many-requests">
-        <location filename="../qml/pages/DownloadPage.qml" line="445"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="640"/>
         <source>Too many requests. Try again later or update %1.</source>
         <translation>Too many requests. Try again later or update %1.</translation>
     </message>
     <message id="error-ssl-cert-verify">
-        <location filename="../qml/pages/DownloadPage.qml" line="449"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="644"/>
         <source>SSL certificate verfication failed.</source>
         <translation>SSL certificate verfication failed.</translation>
     </message>
     <message id="error-different-streams-codecs">
-        <location filename="../qml/pages/DownloadPage.qml" line="453"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="648"/>
         <source>Different streams/codecs detected. Files may be incomplete and/or not play.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="error-unknown">
-        <location filename="../qml/pages/DownloadPage.qml" line="458"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="653"/>
         <source>Yikes! An unknown error has occured :/</source>
         <translation>Yikes! An unknown error has occured :/</translation>
     </message>
     <message id="retry">
-        <location filename="../qml/pages/DownloadPage.qml" line="465"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="660"/>
         <source>Retry</source>
         <translation>Retry</translation>
     </message>
     <message id="play">
-        <location filename="../qml/pages/DownloadPage.qml" line="484"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="992"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="686"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1206"/>
         <source>Play</source>
         <translation>Play</translation>
     </message>
     <message id="nofification-download-started-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="543"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="745"/>
         <source>Started download of &apos;%1&apos;</source>
         <translation>Started download of &apos;%1&apos;</translation>
     </message>
     <message id="notification-busy">
-        <location filename="../qml/pages/DownloadPage.qml" line="553"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="564"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="755"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="766"/>
         <source>%1 is busy. Try again later.</source>
         <translation>%1 is busy. Try again later.</translation>
     </message>
     <message id="nofification-download-failed-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="578"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="780"/>
         <source>Download failed</source>
         <translation>Download failed</translation>
     </message>
     <message id="nofification-download-finished-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="597"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="799"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="809"/>
         <source>Download finished</source>
         <translation>Download finished</translation>
     </message>
     <message id="nofification-download-started-preview-summary">
-        <location filename="../qml/pages/DownloadPage.qml" line="607"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="819"/>
         <source>Download started</source>
         <translation>Download started</translation>
     </message>
     <message id="menu-item-about-vodman">
-        <location filename="../qml/pages/DownloadPage.qml" line="619"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="831"/>
         <source>About %1</source>
         <translation>About %1</translation>
     </message>
     <message id="menu-item-settings">
-        <location filename="../qml/pages/DownloadPage.qml" line="625"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="837"/>
         <source>Settings</source>
         <translation>Settings</translation>
     </message>
     <message id="menu-item-clear-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="737"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="949"/>
         <source>Clear clipboard</source>
         <translation>Clear clipboard</translation>
     </message>
     <message id="menu-item-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="746"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="958"/>
         <source>Cancel all downloads</source>
         <translation>Cancel all downloads</translation>
     </message>
     <message id="remorse-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="751"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="963"/>
         <source>Stopping all downloads</source>
         <translation>Stopping all downloads</translation>
     </message>
     <message id="menu-item-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="758"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="970"/>
         <source>Cancel all downloads and delete files</source>
         <translation>Cancel all downloads and delete files</translation>
     </message>
     <message id="remorse-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="763"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="975"/>
         <source>Purging all downloads</source>
         <translation>Purging all downloads</translation>
     </message>
     <message id="menu-item-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="770"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="982"/>
         <source>Download from clipboard</source>
         <translation>Download from clipboard</translation>
     </message>
     <message id="download-page-header">
-        <location filename="../qml/pages/DownloadPage.qml" line="788"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1000"/>
         <source>Downloads</source>
         <translation>Downloads</translation>
     </message>
+    <message id="download-page-queued">
+        <location filename="../qml/pages/DownloadPage.qml" line="1002"/>
+        <source>%1 more waiting</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="download-item-remorse-cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="808"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1022"/>
         <source>Stopping %1</source>
         <translation>Stopping %1</translation>
     </message>
     <message id="unit-gb">
-        <location filename="../qml/pages/DownloadPage.qml" line="915"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="920"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1129"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1134"/>
         <source>%1 GB</source>
         <translation>%1 GB</translation>
     </message>
     <message id="unit-mb">
-        <location filename="../qml/pages/DownloadPage.qml" line="924"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1138"/>
         <source>%1 MB</source>
         <translation>%1 MB</translation>
     </message>
     <message id="download-item-vod-file">
-        <location filename="../qml/pages/DownloadPage.qml" line="940"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1154"/>
         <source>file %1</source>
         <translation>file %1</translation>
     </message>
     <message id="download-item-cancel-and-delete" numerus="yes">
-        <location filename="../qml/pages/DownloadPage.qml" line="980"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1194"/>
         <source>Cancel and delete file</source>
         <translation>
             <numerusform>Cancel and delete file</numerusform>
@@ -479,42 +497,42 @@
         </translation>
     </message>
     <message id="cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="986"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1200"/>
         <source>Cancel</source>
         <translation>Cancel</translation>
     </message>
     <message id="download-item-open-webpage">
-        <location filename="../qml/pages/DownloadPage.qml" line="999"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1213"/>
         <source>Open webpage</source>
         <translation>Open webpage</translation>
     </message>
     <message id="download-item-copy-file-path-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1009"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1223"/>
         <source>Copy file path to clipboard</source>
         <translation>Copy file path to clipboard</translation>
     </message>
     <message id="download-placeholder-text-metadata-download">
-        <location filename="../qml/pages/DownloadPage.qml" line="1021"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1235"/>
         <source>Downloading VOD metadata</source>
         <translation>Downloading VOD metadata</translation>
     </message>
     <message id="download-placeholder-text-waiting-for-download-to-start">
-        <location filename="../qml/pages/DownloadPage.qml" line="1026"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1240"/>
         <source>Download will start momentarily</source>
         <translation>Download will start momentarily</translation>
     </message>
     <message id="download-placeholder-text-no-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="1030"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1244"/>
         <source>No downloads at present</source>
         <translation>No downloads at present</translation>
     </message>
     <message id="download-placeholder-hint-pull-down-to-start-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1040"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1254"/>
         <source>Pull down to start download using the URL in the clipboard</source>
         <translation>Pull down to start download using the URL in the clipboard</translation>
     </message>
     <message id="download-placeholder-hint-copy-url-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1044"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1258"/>
         <source>Copy a URL to the clipboard then pull down to start the download</source>
         <translation>Copy a URL to the clipboard then pull down to start the download</translation>
     </message>
@@ -793,6 +811,66 @@
         <location filename="../qml/pages/SettingsPage.qml" line="600"/>
         <source>Settings</source>
         <translation>Settings</translation>
+    </message>
+    <message id="select-videos-none">
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="174"/>
+        <source>Select none</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="select-videos-all">
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="180"/>
+        <source>Select all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="select-videos-accept">
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="193"/>
+        <source>Download (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="select-videos-accept-none">
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="195"/>
+        <source>Download</source>
+        <translation type="unfinished">Download</translation>
+    </message>
+    <message id="select-videos-only-linked">
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="202"/>
+        <source>Only the linked video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="select-videos-quality">
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="212"/>
+        <source>Quality</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="select-videos-folder">
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="232"/>
+        <source>Own folder for this list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="select-videos-list">
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="312"/>
+        <source>List</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="select-videos-live">
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="316"/>
+        <source>Live now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="select-videos-upcoming">
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="320"/>
+        <source>Not started yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="select-videos-more-failed">
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="362"/>
+        <source>Failed. Try again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="select-videos-more">
+        <location filename="../qml/pages/SelectVideosDialog.qml" line="364"/>
+        <source>Show more</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

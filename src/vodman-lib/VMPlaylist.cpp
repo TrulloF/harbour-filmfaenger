@@ -86,6 +86,9 @@ VMVodData::VMVodData()
 {
     durationS = 0;
     playlistIndex = 0;
+    link = false;
+    list = false;
+    unavailable = false;
 }
 
 VMVod::VMVod()
@@ -131,6 +134,10 @@ QVariant VMVod::avFormat(int index) const
 
 VMPlaylistData::VMPlaylistData()
 {
+    firstEntry = 1;
+    collection = false;
+    hasMore = false;
+    selection = false;
 
 }
 

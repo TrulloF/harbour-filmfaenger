@@ -1,7 +1,7 @@
 # known to qmake
 VER_MAJ = 0
-VER_MIN = 2
-VER_PAT = 6
+VER_MIN = 3
+VER_PAT = 0
 
 VERSION = $${VER_MAJ}.$${VER_MIN}.$${VER_PAT}
 
@@ -30,6 +30,7 @@ DISTFILES += qml/harbour-filmfaenger.qml \
     qml/cover/CoverPage.qml \
     qml/pages/DownloadPage.qml \
     qml/pages/SelectFormatDialog.qml \
+    qml/pages/SelectVideosDialog.qml \
     qml/pages/SettingsPage.qml \
     qml/pages/AboutPage.qml \
     qml/FormatComboBox.qml \
