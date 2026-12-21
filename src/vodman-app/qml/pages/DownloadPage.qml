@@ -826,11 +826,6 @@ Page {
         anchors.fill: parent
 
         PullDownMenu {
-            MenuItem {
-                //% "About %1"
-                text: qsTrId("menu-item-about-vodman").arg(App.displayName)
-                onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml"))
-            }
 
             MenuItem {
                 //% "Settings"
@@ -1015,6 +1010,7 @@ Page {
                 contentHeight: Theme.itemSizeHuge
                 width: ListView.view.width
                 ListView.onRemove: animateRemoval(listItem)
+                onClicked: openMenu() // a tap did nothing before
 
                 function cancelDownload(deleteFile) {
                     remorseAction(
@@ -1190,18 +1186,6 @@ Page {
                     id: contextMenu
                     ContextMenu {
                         MenuItem {
-                            //% "Cancel and delete file"
-                            text: qsTrId("download-item-cancel-and-delete", download.data.playlist.vods)
-                            onClicked: cancelDownload(true)
-                        }
-
-                        MenuItem {
-                            //% "Cancel"
-                            text: qsTrId("cancel")
-                            onClicked: cancelDownload(false)
-                        }
-
-                        MenuItem {
                             //% "Play"
                             text: qsTrId("play")
                             visible: !!download.data.file(0).filePath
@@ -1222,6 +1206,18 @@ Page {
                             //% "Copy file path to clipboard"
                             text: qsTrId("download-item-copy-file-path-to-clipboard")
                             onClicked: Clipboard.text = download.data.file(0).filePath
+                        }
+
+                        MenuItem {
+                            //% "Cancel"
+                            text: qsTrId("cancel")
+                            onClicked: cancelDownload(false)
+                        }
+
+                        MenuItem {
+                            //% "Cancel and delete file"
+                            text: qsTrId("download-item-cancel-and-delete", download.data.playlist.vods)
+                            onClicked: cancelDownload(true)
                         }
                     }
                 }

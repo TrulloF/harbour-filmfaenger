@@ -386,7 +386,7 @@
     </message>
     <message id="play">
         <location filename="../qml/pages/DownloadPage.qml" line="686"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="1206"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1190"/>
         <source>Play</source>
         <translation>Play</translation>
     </message>
@@ -418,78 +418,78 @@
         <translation>Download started</translation>
     </message>
     <message id="menu-item-about-vodman">
-        <location filename="../qml/pages/DownloadPage.qml" line="831"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="602"/>
         <source>About %1</source>
         <translation>About %1</translation>
     </message>
     <message id="menu-item-settings">
-        <location filename="../qml/pages/DownloadPage.qml" line="837"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="832"/>
         <source>Settings</source>
         <translation>Settings</translation>
     </message>
     <message id="menu-item-clear-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="949"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="944"/>
         <source>Clear clipboard</source>
         <translation>Clear clipboard</translation>
     </message>
     <message id="menu-item-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="958"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="953"/>
         <source>Cancel all downloads</source>
         <translation>Cancel all downloads</translation>
     </message>
     <message id="remorse-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="963"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="958"/>
         <source>Stopping all downloads</source>
         <translation>Stopping all downloads</translation>
     </message>
     <message id="menu-item-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="970"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="965"/>
         <source>Cancel all downloads and delete files</source>
         <translation>Cancel all downloads and delete files</translation>
     </message>
     <message id="remorse-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="975"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="970"/>
         <source>Purging all downloads</source>
         <translation>Purging all downloads</translation>
     </message>
     <message id="menu-item-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="982"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="977"/>
         <source>Download from clipboard</source>
         <translation>Download from clipboard</translation>
     </message>
     <message id="download-page-header">
-        <location filename="../qml/pages/DownloadPage.qml" line="1000"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="995"/>
         <source>Downloads</source>
         <translation>Downloads</translation>
     </message>
     <message id="download-page-queued">
-        <location filename="../qml/pages/DownloadPage.qml" line="1002"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="997"/>
         <source>%1 more waiting</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="download-item-remorse-cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="1022"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1018"/>
         <source>Stopping %1</source>
         <translation>Stopping %1</translation>
     </message>
     <message id="unit-gb">
-        <location filename="../qml/pages/DownloadPage.qml" line="1129"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="1134"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1125"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1130"/>
         <source>%1 GB</source>
         <translation>%1 GB</translation>
     </message>
     <message id="unit-mb">
-        <location filename="../qml/pages/DownloadPage.qml" line="1138"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1134"/>
         <source>%1 MB</source>
         <translation>%1 MB</translation>
     </message>
     <message id="download-item-vod-file">
-        <location filename="../qml/pages/DownloadPage.qml" line="1154"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1150"/>
         <source>file %1</source>
         <translation>file %1</translation>
     </message>
     <message id="download-item-cancel-and-delete" numerus="yes">
-        <location filename="../qml/pages/DownloadPage.qml" line="1194"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1219"/>
         <source>Cancel and delete file</source>
         <translation>
             <numerusform>Cancel and delete file</numerusform>
@@ -497,42 +497,42 @@
         </translation>
     </message>
     <message id="cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="1200"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1213"/>
         <source>Cancel</source>
         <translation>Cancel</translation>
     </message>
     <message id="download-item-open-webpage">
-        <location filename="../qml/pages/DownloadPage.qml" line="1213"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1197"/>
         <source>Open webpage</source>
         <translation>Open webpage</translation>
     </message>
     <message id="download-item-copy-file-path-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1223"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1207"/>
         <source>Copy file path to clipboard</source>
         <translation>Copy file path to clipboard</translation>
     </message>
     <message id="download-placeholder-text-metadata-download">
-        <location filename="../qml/pages/DownloadPage.qml" line="1235"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1231"/>
         <source>Downloading VOD metadata</source>
         <translation>Downloading VOD metadata</translation>
     </message>
     <message id="download-placeholder-text-waiting-for-download-to-start">
-        <location filename="../qml/pages/DownloadPage.qml" line="1240"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1236"/>
         <source>Download will start momentarily</source>
         <translation>Download will start momentarily</translation>
     </message>
     <message id="download-placeholder-text-no-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="1244"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1240"/>
         <source>No downloads at present</source>
         <translation>No downloads at present</translation>
     </message>
     <message id="download-placeholder-hint-pull-down-to-start-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1254"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1250"/>
         <source>Pull down to start download using the URL in the clipboard</source>
         <translation>Pull down to start download using the URL in the clipboard</translation>
     </message>
     <message id="download-placeholder-hint-copy-url-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1258"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1254"/>
         <source>Copy a URL to the clipboard then pull down to start the download</source>
         <translation>Copy a URL to the clipboard then pull down to start the download</translation>
     </message>
@@ -808,7 +808,7 @@
         <translation>Partial download files are used by default to keep track of download progress. With the setting off, video data is written directly to the target file. Some downloads will only succeed with this setting turned off.</translation>
     </message>
     <message id="settings-page-header">
-        <location filename="../qml/pages/SettingsPage.qml" line="600"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="609"/>
         <source>Settings</source>
         <translation>Settings</translation>
     </message>

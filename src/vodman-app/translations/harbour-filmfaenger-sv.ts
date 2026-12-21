@@ -386,7 +386,7 @@
     </message>
     <message id="play">
         <location filename="../qml/pages/DownloadPage.qml" line="686"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="1206"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1190"/>
         <source>Play</source>
         <translation>Spela</translation>
     </message>
@@ -418,78 +418,78 @@
         <translation>Nerladdning påbörjad</translation>
     </message>
     <message id="menu-item-about-vodman">
-        <location filename="../qml/pages/DownloadPage.qml" line="831"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="602"/>
         <source>About %1</source>
         <translation>Om %1</translation>
     </message>
     <message id="menu-item-settings">
-        <location filename="../qml/pages/DownloadPage.qml" line="837"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="832"/>
         <source>Settings</source>
         <translation>Inställningar</translation>
     </message>
     <message id="menu-item-clear-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="949"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="944"/>
         <source>Clear clipboard</source>
         <translation>Rensa urklipp</translation>
     </message>
     <message id="menu-item-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="958"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="953"/>
         <source>Cancel all downloads</source>
         <translation>Avbryt alla nerladdningar</translation>
     </message>
     <message id="remorse-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="963"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="958"/>
         <source>Stopping all downloads</source>
         <translation>Stoppar alla nerladdningar</translation>
     </message>
     <message id="menu-item-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="970"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="965"/>
         <source>Cancel all downloads and delete files</source>
         <translation>Avbryt alla nerladdningar och ta bort filerna</translation>
     </message>
     <message id="remorse-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="975"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="970"/>
         <source>Purging all downloads</source>
         <translation>Tar bort alla nerladdningar</translation>
     </message>
     <message id="menu-item-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="982"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="977"/>
         <source>Download from clipboard</source>
         <translation>Ladda ner från urklipp</translation>
     </message>
     <message id="download-page-header">
-        <location filename="../qml/pages/DownloadPage.qml" line="1000"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="995"/>
         <source>Downloads</source>
         <translation>Nerladdningar</translation>
     </message>
     <message id="download-page-queued">
-        <location filename="../qml/pages/DownloadPage.qml" line="1002"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="997"/>
         <source>%1 more waiting</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="download-item-remorse-cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="1022"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1018"/>
         <source>Stopping %1</source>
         <translation>Stoppar %1</translation>
     </message>
     <message id="unit-gb">
-        <location filename="../qml/pages/DownloadPage.qml" line="1129"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="1134"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1125"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1130"/>
         <source>%1 GB</source>
         <translation>%1 GB</translation>
     </message>
     <message id="unit-mb">
-        <location filename="../qml/pages/DownloadPage.qml" line="1138"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1134"/>
         <source>%1 MB</source>
         <translation>%1 MB</translation>
     </message>
     <message id="download-item-vod-file">
-        <location filename="../qml/pages/DownloadPage.qml" line="1154"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1150"/>
         <source>file %1</source>
         <translation>fil %1</translation>
     </message>
     <message id="download-item-cancel-and-delete" numerus="yes">
-        <location filename="../qml/pages/DownloadPage.qml" line="1194"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1219"/>
         <source>Cancel and delete file</source>
         <translation>
             <numerusform>Avbryt och ta bort filen</numerusform>
@@ -497,42 +497,42 @@
         </translation>
     </message>
     <message id="cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="1200"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1213"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
     <message id="download-item-open-webpage">
-        <location filename="../qml/pages/DownloadPage.qml" line="1213"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1197"/>
         <source>Open webpage</source>
         <translation>Öppna webbsidan</translation>
     </message>
     <message id="download-item-copy-file-path-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1223"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1207"/>
         <source>Copy file path to clipboard</source>
         <translation>&gt;Kopiera filsökväg till urklipp</translation>
     </message>
     <message id="download-placeholder-text-metadata-download">
-        <location filename="../qml/pages/DownloadPage.qml" line="1235"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1231"/>
         <source>Downloading VOD metadata</source>
         <translation>Laddar ner VOD metadata</translation>
     </message>
     <message id="download-placeholder-text-waiting-for-download-to-start">
-        <location filename="../qml/pages/DownloadPage.qml" line="1240"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1236"/>
         <source>Download will start momentarily</source>
         <translation>Nerladdningen börjar omedelbart</translation>
     </message>
     <message id="download-placeholder-text-no-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="1244"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1240"/>
         <source>No downloads at present</source>
         <translation>Inga nerladdningar just nu</translation>
     </message>
     <message id="download-placeholder-hint-pull-down-to-start-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1254"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1250"/>
         <source>Pull down to start download using the URL in the clipboard</source>
         <translation>Dra neråt för att starta nerladdning från URL i urklipp</translation>
     </message>
     <message id="download-placeholder-hint-copy-url-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1258"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1254"/>
         <source>Copy a URL to the clipboard then pull down to start the download</source>
         <translation>Kopiera URL till urklipp och dra sedan neråt för att starta nerladdningen</translation>
     </message>
@@ -808,7 +808,7 @@
         <translation>Partiellt nerladdade filer används som standard för att hålla reda på nerladdningsförloppet. När inställningen är avstängd skrivs videodata direkt till målfilen. Vissa nerladdningar lyckas bara när den här inställningen är avstängd.</translation>
     </message>
     <message id="settings-page-header">
-        <location filename="../qml/pages/SettingsPage.qml" line="600"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="609"/>
         <source>Settings</source>
         <translation>Inställningar</translation>
     </message>

@@ -386,7 +386,7 @@
     </message>
     <message id="play">
         <location filename="../qml/pages/DownloadPage.qml" line="686"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="1206"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1190"/>
         <source>Play</source>
         <translation>‎Lire</translation>
     </message>
@@ -418,78 +418,78 @@
         <translation>‎Téléchargement démaré</translation>
     </message>
     <message id="menu-item-about-vodman">
-        <location filename="../qml/pages/DownloadPage.qml" line="831"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="602"/>
         <source>About %1</source>
         <translation>‎À propos de %1‎</translation>
     </message>
     <message id="menu-item-settings">
-        <location filename="../qml/pages/DownloadPage.qml" line="837"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="832"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
     <message id="menu-item-clear-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="949"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="944"/>
         <source>Clear clipboard</source>
         <translation>‎Effacer le presse-papiers‎</translation>
     </message>
     <message id="menu-item-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="958"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="953"/>
         <source>Cancel all downloads</source>
         <translation>‎Annuler les téléchargements‎</translation>
     </message>
     <message id="remorse-cancel-all-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="963"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="958"/>
         <source>Stopping all downloads</source>
         <translation>‎Arrêt des téléchargements‎</translation>
     </message>
     <message id="menu-item-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="970"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="965"/>
         <source>Cancel all downloads and delete files</source>
         <translation>‎Annuler les téléchargements et supprimer les fichiers‎</translation>
     </message>
     <message id="remorse-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="975"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="970"/>
         <source>Purging all downloads</source>
         <translation>‎Purge les téléchargements‎</translation>
     </message>
     <message id="menu-item-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="982"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="977"/>
         <source>Download from clipboard</source>
         <translation>‎Télécharger depuis presse-papiers</translation>
     </message>
     <message id="download-page-header">
-        <location filename="../qml/pages/DownloadPage.qml" line="1000"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="995"/>
         <source>Downloads</source>
         <translation>‎Téléchargements‎</translation>
     </message>
     <message id="download-page-queued">
-        <location filename="../qml/pages/DownloadPage.qml" line="1002"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="997"/>
         <source>%1 more waiting</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="download-item-remorse-cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="1022"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1018"/>
         <source>Stopping %1</source>
         <translation>‎Arrêt de %1‎</translation>
     </message>
     <message id="unit-gb">
-        <location filename="../qml/pages/DownloadPage.qml" line="1129"/>
-        <location filename="../qml/pages/DownloadPage.qml" line="1134"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1125"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1130"/>
         <source>%1 GB</source>
         <translation>%1 Go</translation>
     </message>
     <message id="unit-mb">
-        <location filename="../qml/pages/DownloadPage.qml" line="1138"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1134"/>
         <source>%1 MB</source>
         <translation>%1 Mo</translation>
     </message>
     <message id="download-item-vod-file">
-        <location filename="../qml/pages/DownloadPage.qml" line="1154"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1150"/>
         <source>file %1</source>
         <translation>fichier %1</translation>
     </message>
     <message id="download-item-cancel-and-delete" numerus="yes">
-        <location filename="../qml/pages/DownloadPage.qml" line="1194"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1219"/>
         <source>Cancel and delete file</source>
         <translation>
             <numerusform>‎Annuler et supprimer le fichier</numerusform>
@@ -497,42 +497,42 @@
         </translation>
     </message>
     <message id="cancel">
-        <location filename="../qml/pages/DownloadPage.qml" line="1200"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1213"/>
         <source>Cancel</source>
         <translation>‎Annuler‎</translation>
     </message>
     <message id="download-item-open-webpage">
-        <location filename="../qml/pages/DownloadPage.qml" line="1213"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1197"/>
         <source>Open webpage</source>
         <translation>‎Ouvrir la page Web‎</translation>
     </message>
     <message id="download-item-copy-file-path-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1223"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1207"/>
         <source>Copy file path to clipboard</source>
         <translation>‎Copier le chemin du fichier (presse-papiers)</translation>
     </message>
     <message id="download-placeholder-text-metadata-download">
-        <location filename="../qml/pages/DownloadPage.qml" line="1235"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1231"/>
         <source>Downloading VOD metadata</source>
         <translation>‎Téléchargement des métadonnées VOD‎</translation>
     </message>
     <message id="download-placeholder-text-waiting-for-download-to-start">
-        <location filename="../qml/pages/DownloadPage.qml" line="1240"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1236"/>
         <source>Download will start momentarily</source>
         <translation>‎Le téléchargement commencera sous peu</translation>
     </message>
     <message id="download-placeholder-text-no-downloads">
-        <location filename="../qml/pages/DownloadPage.qml" line="1244"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1240"/>
         <source>No downloads at present</source>
         <translation>‎Aucun téléchargement en cours</translation>
     </message>
     <message id="download-placeholder-hint-pull-down-to-start-download-from-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1254"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1250"/>
         <source>Pull down to start download using the URL in the clipboard</source>
         <translation>‎Tirez vers le bas pour commencer à téléchargement grâce au lien dans le presse-papiers‎</translation>
     </message>
     <message id="download-placeholder-hint-copy-url-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1258"/>
+        <location filename="../qml/pages/DownloadPage.qml" line="1254"/>
         <source>Copy a URL to the clipboard then pull down to start the download</source>
         <translation>‎Copiez un lien dans le presse-papiers, puis tirez vers le bas pour démarrer le téléchargement‎</translation>
     </message>
@@ -808,7 +808,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message id="settings-page-header">
-        <location filename="../qml/pages/SettingsPage.qml" line="600"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="609"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>

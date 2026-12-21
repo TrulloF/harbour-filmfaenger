@@ -595,6 +595,15 @@ Page {
             id: listView
             anchors.fill: parent
             model: model
+
+            PullDownMenu {
+                MenuItem {
+                    //% "About %1"
+                    text: qsTrId("menu-item-about-vodman").arg(App.displayName)
+                    onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml"))
+                }
+            }
+
             header: PageHeader {
                 //% "Settings"
                 title: qsTrId("settings-page-header")
