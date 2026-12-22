@@ -41,10 +41,12 @@
 
 namespace
 {
-// Filmfaenger: yt-dlp comes straight from its GitHub releases. The reply is
+// Filmfaenger: yt-dlp comes straight from its GitHub releases, the daily
+// builds (sites change often, fixes arrive there first; same assets and
+// checksums as the stable releases). The reply is
 // turned into Vodman's configuration file format (version 1) so the rest of
 // the download/update logic stays as it was.
-const QString s_ConfigFileUrl = QStringLiteral("https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest");
+const QString s_ConfigFileUrl = QStringLiteral("https://api.github.com/repos/yt-dlp/yt-dlp-nightly-builds/releases/latest");
 
 QByteArray githubReleaseToConfig(const QByteArray& bytes)
 {
@@ -224,8 +226,9 @@ VMQuickYTDLDownloader::VMQuickYTDLDownloader(QObject* parent)
     m_dead = false;
     m_stage = None;
     m_mode = ModeRelease;
-    /* /home/nemo/.cache/harbour-filmfaenger/harbour-filmfaenger */
-    m_BaseDir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+    /* ~/.local/share/io.github.trullof/harbour-filmfaenger: a downloaded
+       program is data, not cache (Vodman kept it in the cache) */
+    m_BaseDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
 
     connect(&m_networkAccessManager, &QNetworkAccessManager::finished, this, &VMQuickYTDLDownloader::requestFinished);
     connect(&m_networkConfigurationManager, &QNetworkConfigurationManager::onlineStateChanged, this, &VMQuickYTDLDownloader::onlineStateChanged);

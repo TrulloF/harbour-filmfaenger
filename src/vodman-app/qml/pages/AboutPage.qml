@@ -26,191 +26,101 @@ import Sailfish.Silica 1.0
 import org.duckdns.jgressmann 1.0
 import Vodman 2.1
 
+// The same layout in all of our apps (github/CLAUDE.md, "About pages"): icon,
+// name and version, what the app does, notes, then license and components.
 Page {
+    id: page
+
     SilicaFlickable {
         anchors.fill: parent
-        contentWidth: parent.width
-        contentHeight: column.height
-
-        VerticalScrollDecorator {}
+        contentHeight: column.height + Theme.paddingLarge
 
         Column {
             id: column
             width: parent.width
+            spacing: Theme.paddingLarge
 
             PageHeader {
                 //% "About %1"
                 title: qsTrId("about-page-header").arg(App.displayName)
             }
 
-            Column {
-                spacing: Theme.paddingLarge
-                width: parent.width
+            Image {
+                anchors.horizontalCenter: parent.horizontalCenter
+                source: "/usr/share/icons/hicolor/172x172/apps/harbour-filmfaenger.png"
+                width: Theme.iconSizeExtraLarge
+                height: width
 
-                Image {
-                    source: "/usr/share/icons/hicolor/128x128/apps/harbour-filmfaenger.png"
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    fillMode: Image.PreserveAspectFit
-                    width: Theme.iconSizeLarge
-                    height: Theme.iconSizeLarge
-
-                    MouseArea {
-                        id: debugEnabler
-                        property int clicks: 0
-                        anchors.fill: parent
-
-                        onClicked: {
-                            timer.running = true
-                            clicks = clicks + 1
+                // ten taps within three seconds switch on Vodman's debug menu
+                MouseArea {
+                    id: debugEnabler
+                    property int clicks: 0
+                    anchors.fill: parent
+                    onClicked: {
+                        timer.running = true
+                        clicks = clicks + 1
+                    }
+                    function timerDone() {
+                        if (clicks >= 10) {
+                            debugApp.value = true
                         }
-
-                        function timerDone() {
-//                            console.debug("triggered")
-                            if (clicks >= 10) {
-                                debugApp.value = true
-                            }
-
-                            clicks = 0
-                        }
-
-                        Timer {
-                            id: timer
-                            interval: 3000; running: false; repeat: false
-                            onTriggered: debugEnabler.timerDone()
-                        }
+                        clicks = 0
+                    }
+                    Timer {
+                        id: timer
+                        interval: 3000; running: false; repeat: false
+                        onTriggered: debugEnabler.timerDone()
                     }
                 }
-
-                Label {
-                    //% "%1 %2"
-                    text: qsTrId("about-version-text").arg(App.displayName).arg(App.version)
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    font.pixelSize: Theme.fontSizeLarge
-                    color: Theme.highlightColor
-                }
-
-                Label {
-                    text: "SailYT-DL"
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    font.pixelSize: Theme.fontSizeMedium
-                    color: Theme.secondaryHighlightColor
-                }
-
-                Label {
-                    visible: YTDLDownloader.downloadStatus === YTDLDownloader.StatusReady
-                    text: YTDLDownloader.ytdlName + " " + YTDLDownloader.ytdlVersion
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    font.pixelSize: Theme.fontSizeMedium
-                    color: Theme.highlightColor
-                }
-
-                Button {
-                    text: "Disable debugging"
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    visible: debugApp.value
-                    onClicked: debugApp.value = false
-                 }
             }
 
-            SectionHeader {
-                //% "Description"
-                text: qsTrId("about-description-header")
+            Label {
+                anchors.horizontalCenter: parent.horizontalCenter
+                //% "%1 %2"
+                text: qsTrId("about-version-text").arg(App.displayName).arg(App.version)
+                font.pixelSize: Theme.fontSizeLarge
+                color: Theme.highlightColor
             }
 
-            LinkedLabel {
+            Button {
+                text: "Disable debugging"
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: debugApp.value
+                onClicked: debugApp.value = false
+            }
+
+            Label {
                 x: Theme.horizontalPageMargin
-                width: parent.width - 2*x
+                width: parent.width - 2 * x
+                wrapMode: Text.Wrap
+                color: Theme.highlightColor
                 //% "%1 downloads videos from the many sites %2 supports and plays them with Flimmer."
                 text: qsTrId("ff-about-description-text").arg(App.displayName).arg(YTDLDownloader.ytdlNameOrDefault)
-                wrapMode: Text.WordWrap
-                font.pixelSize: Theme.fontSizeSmall
-                color: Theme.secondaryHighlightColor
-                linkColor: Theme.secondaryColor
             }
 
-            SectionHeader {
-                //% "Licensing"
-                text: qsTrId("about-licensing-header")
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                visible: YTDLDownloader.downloadStatus === YTDLDownloader.StatusReady
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeSmall
+                color: Theme.secondaryHighlightColor
+                text: YTDLDownloader.ytdlName + " " + YTDLDownloader.ytdlVersion
+                      + (Deno.status === Deno.StatusReady ? ", Deno " + Deno.version : "")
             }
 
             LinkedLabel {
                 x: Theme.horizontalPageMargin
-                width: parent.width - 2*x
+                width: parent.width - 2 * x
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeSmall
+                color: Theme.secondaryColor
+                linkColor: Theme.secondaryHighlightColor
                 //% "%1 is a fork of <a href='https://github.com/jgressmann/harbour-vodman'>Vodman</a>, Copyright © 2018-2024 Jean Gressmann.<br/><br/>%1 is available under the <a href='https://opensource.org/licenses/MIT'>MIT</a> license.<br/>%1 uses %2 which is in the <a href='http://unlicense.org/'>public domain</a>."
                 text: qsTrId("ff-about-licensing-text").arg(App.displayName).arg(YTDLDownloader.ytdlNameOrDefault)
-                wrapMode: Text.WordWrap
-                font.pixelSize: Theme.fontSizeSmall
-                color: Theme.secondaryHighlightColor
-                linkColor: Theme.secondaryColor
-            }
-
-            SectionHeader {
-                //% "Sources"
-                text: qsTrId("about-sources-header")
-            }
-
-            LinkedLabel {
-                x: Theme.horizontalPageMargin
-                width: parent.width - 2*x
-                //% "The sources of Vodman are available on <a href='https://github.com/jgressmann/harbour-vodman'>GitHub</a>."
-                text: qsTrId("ff-about-sources-text")
-                wrapMode: Text.WordWrap
-                font.pixelSize: Theme.fontSizeSmall
-                color: Theme.secondaryHighlightColor
-                linkColor: Theme.secondaryColor
-            }
-
-            SectionHeader {
-                //% "Translations"
-                text: qsTrId("about-translations-header")
-            }
-
-            Column {
-                x: Theme.horizontalPageMargin
-                width: parent.width - 2*x
-                spacing: Theme.paddingSmall
-
-                DetailItem {
-                    //% "English"
-                    label: qsTrId("about-translations-english-label")
-                    //% "English translator names"
-                    value: qsTrId("about-translations-english-value")
-                }
-
-                DetailItem {
-                    //% "German"
-                    label: qsTrId("about-translations-german-label")
-                    //% "German translator names"
-                    value: qsTrId("about-translations-german-value")
-                }
-
-                DetailItem {
-                    //% "Swedish"
-                    label: qsTrId("about-translations-swedish-label")
-                    //% "Swedish translator names"
-                    value: qsTrId("about-translations-swedish-value")
-                }
-
-                DetailItem {
-                    //% "Chinese (People's Republic of China)"
-                    label: qsTrId("about-translations-zh-cn-label")
-                    //% "Chinese translator names"
-                    value: qsTrId("about-translations-zh-cn-value")
-                }
-
-                DetailItem {
-                    //% "French"
-                    label: qsTrId("about-translations-french-label")
-                    //% "French translator names"
-                    value: qsTrId("about-translations-french-value")
-                }
-            }
-
-            Item {
-                width: parent.width
-                height: Theme.paddingLarge
             }
         }
+
+        VerticalScrollDecorator {}
     }
 }
-

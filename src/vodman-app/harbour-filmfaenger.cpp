@@ -27,6 +27,9 @@
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QSettings>
+#include <QDir>
+#include <QFileInfo>
+#include <QStandardPaths>
 
 #include <sailfishapp.h>
 
@@ -58,16 +61,55 @@ static QObject *vmYTDLProvider(QQmlEngine *, QJSEngine *)
     return new VMYTDL();
 }
 
+// One-time move into our common folder layout (github/CLAUDE.md, "Folders"):
+// ~/.config, ~/.local/share and ~/.cache/io.github.trullof/<app>. Only while
+// the new place is still free, so a newer state is never overwritten.
+static bool moveOnce(const QString& from, const QString& to)
+{
+    if (!QFileInfo::exists(from) || QFileInfo::exists(to))
+        return false;
+    QDir().mkpath(QFileInfo(to).absolutePath());
+    if (!QDir().rename(from, to)) {
+        qWarning("Could not move %s to %s", qPrintable(from), qPrintable(to));
+        return false;
+    }
+    return true;
+}
+
+// up to 0.3.4: ~/.config|.local/share|.cache/harbour-filmfaenger[/harbour-filmfaenger];
+// yt-dlp itself was in the cache and is data now (its metadata cache stays)
+static void migrateFolders()
+{
+    const QString home = QDir::homePath();
+    const QString config = QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation);
+    const QString data = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    const QString cache = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+    moveOnce(home + QStringLiteral("/.config/harbour-filmfaenger/harbour-filmfaenger.conf"), config + QStringLiteral("/harbour-filmfaenger.conf"));
+    QDir().rmdir(home + QStringLiteral("/.config/harbour-filmfaenger"));
+    moveOnce(home + QStringLiteral("/.local/share/harbour-filmfaenger/harbour-filmfaenger"), data);
+    QDir().rmdir(home + QStringLiteral("/.local/share/harbour-filmfaenger"));
+    const QString oldCache = home + QStringLiteral("/.cache/harbour-filmfaenger/harbour-filmfaenger");
+    moveOnce(oldCache + QStringLiteral("/youtube-dl/config.json"), data + QStringLiteral("/youtube-dl/config.json"));
+    moveOnce(oldCache + QStringLiteral("/youtube-dl/release"), data + QStringLiteral("/youtube-dl/release"));
+    moveOnce(oldCache + QStringLiteral("/youtube-dl/test"), data + QStringLiteral("/youtube-dl/test"));
+    moveOnce(oldCache, cache);
+    QDir().rmdir(home + QStringLiteral("/.cache/harbour-filmfaenger"));
+}
+
 int main(int argc, char *argv[])
 {
     QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
-    // setting this has no effect
-//    app->setApplicationName(QStringLiteral(VODMAN_APP_NAME));
+    // our common folders (github/CLAUDE.md, "Folders"); unsandboxed, the app
+    // got no organization of its own before (up to 0.3.4)
+    app->setOrganizationName(QStringLiteral("io.github.trullof"));
+    app->setApplicationName(QStringLiteral(VODMAN_APP_NAME));
+    migrateFolders();
     app->setApplicationVersion(QStringLiteral("%1.%2.%3").arg(QString::number(VODMAN_VERSION_MAJOR), QString::number(VODMAN_VERSION_MINOR), QString::number(VODMAN_VERSION_PATCH)));
 
     qInfo("%s version %s\n", qPrintable(app->applicationName()), qPrintable(app->applicationVersion()));
 
-    QSettings settings;
+    QSettings settings(QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation)
+                       + QStringLiteral("/harbour-filmfaenger.conf"), QSettings::IniFormat);
     VMQuickConfigValue::SetSettings(&settings);
 
     qmlRegisterType<VMQuickVodPlaylistDownloadModel>(VODMAN_NAMESPACE, 1, 0, "DownloadModel");

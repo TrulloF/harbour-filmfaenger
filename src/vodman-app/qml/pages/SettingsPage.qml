@@ -485,16 +485,6 @@ Page {
             onClicked: pageStack.push(cookieFilePicker)
         }
 
-        Component {
-            id: cookieFilePicker
-            FilePickerPage {
-                nameFilters: [ "*.txt" ]
-                onSelectedContentPropertiesChanged: {
-                    settingCookieFile.value = selectedContentProperties.filePath
-                }
-            }
-        }
-
         SectionHeader {
             text: YTDLDownloader.ytdlName
         }
@@ -511,7 +501,18 @@ Page {
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width-2*x
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeSmall
+                color: Theme.secondaryHighlightColor
+                //% "%1 uses the daily builds of %2: sites change often, and fixes arrive there first."
+                text: qsTrId("settings-ytdl-nightly").arg(App.displayName).arg(YTDLDownloader.ytdlNameOrDefault)
+            }
 
+            Label {
+                readonly property bool checked: YTDLDownloader.updateStatus === YTDLDownloader.StatusReady
+                x: Theme.horizontalPageMargin
+                width: parent.width-2*x
+                wrapMode: Text.Wrap
                 color: Theme.highlightColor
                 text: {
                     switch (YTDLDownloader.downloadStatus) {
@@ -522,39 +523,39 @@ Page {
                     case YTDLDownloader.StatusUnavailable:
                         //% "Update is not available"
                         return qsTrId("settings-ytdl-unavailable")
-                    default:
-                        //% "%1 version %2"
-                        return qsTrId("settings-ytdl-version").arg(YTDLDownloader.ytdlName).arg(YTDLDownloader.ytdlVersion)
                     }
+                    if (YTDLDownloader.updateStatus === YTDLDownloader.StatusDownloading) {
+                        //% "Checking for an update…"
+                        return qsTrId("settings-ytdl-checking")
+                    }
+                    if (YTDLDownloader.isUpdateAvailable) {
+                        //% "%1 version %2 is installed, version %3 is available."
+                        return qsTrId("settings-ytdl-installed-update").arg(YTDLDownloader.ytdlName)
+                                .arg(YTDLDownloader.ytdlVersion).arg(YTDLDownloader.updateVersion)
+                    }
+                    if (checked) {
+                        //% "%1 version %2 is up to date."
+                        return qsTrId("settings-ytdl-current").arg(YTDLDownloader.ytdlName).arg(YTDLDownloader.ytdlVersion)
+                    }
+                    //% "%1 version %2"
+                    return qsTrId("settings-ytdl-version").arg(YTDLDownloader.ytdlName).arg(YTDLDownloader.ytdlVersion)
                 }
             }
 
-            Label {
-                x: Theme.horizontalPageMargin
-                width: parent.width-2*x
-                visible: YTDLDownloader.isUpdateAvailable
-                font.pixelSize: Theme.fontSizeExtraSmall
-                color: Theme.highlightColor
-                //% "%1 version %2 is available for update"
-                text: qsTrId("settings-ytdl-update-available").arg(YTDLDownloader.updateName).arg(YTDLDownloader.updateVersion)
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                enabled: YTDLDownloader.isOnline && !YTDLDownloader.busy && !vodDownloadModel.busy
+                text: YTDLDownloader.isUpdateAvailable
+                      //% "Update to %1"
+                      ? qsTrId("settings-ytdl-update-to").arg(YTDLDownloader.updateVersion)
+                      //% "Check for update"
+                      : qsTrId("settings-ytdl-check")
+                onClicked: YTDLDownloader.isUpdateAvailable ? YTDLDownloader.download() : YTDLDownloader.checkForUpdate()
             }
 
-            ButtonLayout {
+            Item {
+                height: Theme.paddingSmall
                 width: parent.width
-                Button {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    enabled: YTDLDownloader.isOnline &&
-                             YTDLDownloader.downloadStatus !== YTDLDownloader.StatusDownloading &&
-                             !vodDownloadModel.busy
-                    //% "Update"
-                    text: qsTrId("settings-ytdl-update")
-                    onClicked: YTDLDownloader.download()
-                }
-
-                Item {
-                    height: Theme.paddingSmall
-                    width: parent.width
-                }
             }
 
             TextSwitch {
@@ -582,6 +583,18 @@ Page {
             // dummy item to have some space at bottom of the page
             width: parent.width
             height: Theme.paddingLarge
+        }
+    }
+
+    // outside the VisualItemModel: a Component there counts as an entry the
+    // list cannot place, and every entry after it disappeared (0.2.1-0.3.3)
+    Component {
+        id: cookieFilePicker
+        FilePickerPage {
+            nameFilters: [ "*.txt" ]
+            onSelectedContentPropertiesChanged: {
+                settingCookieFile.value = selectedContentProperties.filePath
+            }
         }
     }
 

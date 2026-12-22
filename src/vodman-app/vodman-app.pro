@@ -1,7 +1,12 @@
 # known to qmake
-VER_MAJ = 0
-VER_MIN = 3
-VER_PAT = 2
+# The version lives only in the spec (Version:). qmake runs in the build
+# engine, so it can read the spec from the source tree (About page).
+APP_VERSION = $$system("grep -m1 '^Version:' $$_PRO_FILE_PWD_/../../rpm/harbour-filmfaenger.spec | tr -s ' ' | cut -d' ' -f2 | tr -cd '[:alnum:].'")
+isEmpty(APP_VERSION): error("Could not read Version: from rpm/harbour-filmfaenger.spec")
+APP_VERSION_PARTS = $$split(APP_VERSION, .)
+VER_MAJ = $$member(APP_VERSION_PARTS, 0)
+VER_MIN = $$member(APP_VERSION_PARTS, 1)
+VER_PAT = $$member(APP_VERSION_PARTS, 2)
 
 VERSION = $${VER_MAJ}.$${VER_MIN}.$${VER_PAT}
 

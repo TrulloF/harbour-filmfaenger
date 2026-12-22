@@ -27,107 +27,25 @@
         <translation>总是询问</translation>
     </message>
     <message id="about-page-header">
-        <location filename="../qml/pages/AboutPage.qml" line="43"/>
+        <location filename="../qml/pages/AboutPage.qml" line="45"/>
         <source>About %1</source>
         <oldsource>About Vodman</oldsource>
         <translation>关于 %1</translation>
     </message>
     <message id="about-version-text">
-        <location filename="../qml/pages/AboutPage.qml" line="86"/>
+        <location filename="../qml/pages/AboutPage.qml" line="80"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
-    <message id="about-description-header">
-        <location filename="../qml/pages/AboutPage.qml" line="117"/>
-        <source>Description</source>
-        <translation>描述</translation>
-    </message>
-    <message id="about-licensing-header">
-        <location filename="../qml/pages/AboutPage.qml" line="133"/>
-        <source>Licensing</source>
-        <translation>许可证</translation>
-    </message>
-    <message id="about-sources-header">
-        <location filename="../qml/pages/AboutPage.qml" line="149"/>
-        <source>Sources</source>
-        <translation>源</translation>
-    </message>
-    <message id="about-translations-header">
-        <location filename="../qml/pages/AboutPage.qml" line="165"/>
-        <source>Translations</source>
-        <translation>翻译</translation>
-    </message>
-    <message id="about-translations-english-label">
-        <location filename="../qml/pages/AboutPage.qml" line="175"/>
-        <source>English</source>
-        <oldsource>names of translators</oldsource>
-        <translation>英语</translation>
-    </message>
-    <message id="about-translations-english-value">
-        <location filename="../qml/pages/AboutPage.qml" line="177"/>
-        <source>English translator names</source>
-        <oldsource>names of translators</oldsource>
-        <translation>Jean Gressmann</translation>
-    </message>
-    <message id="about-translations-french-label">
-        <location filename="../qml/pages/AboutPage.qml" line="203"/>
-        <source>French</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="about-translations-french-value">
-        <location filename="../qml/pages/AboutPage.qml" line="205"/>
-        <source>French translator names</source>
-        <translation>Bérenger Arnaud</translation>
-    </message>
-    <message id="about-translations-german-label">
-        <location filename="../qml/pages/AboutPage.qml" line="182"/>
-        <source>German</source>
-        <oldsource>names of translators</oldsource>
-        <translation>德语</translation>
-    </message>
     <message id="ff-about-description-text">
-        <location filename="../qml/pages/AboutPage.qml" line="124"/>
+        <location filename="../qml/pages/AboutPage.qml" line="98"/>
         <source>%1 downloads videos from the many sites %2 supports and plays them with Flimmer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="ff-about-licensing-text">
-        <location filename="../qml/pages/AboutPage.qml" line="140"/>
+        <location filename="../qml/pages/AboutPage.qml" line="120"/>
         <source>%1 is a fork of &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;Vodman&lt;/a&gt;, Copyright © 2018-2024 Jean Gressmann.&lt;br/&gt;&lt;br/&gt;%1 is available under the &lt;a href=&apos;https://opensource.org/licenses/MIT&apos;&gt;MIT&lt;/a&gt; license.&lt;br/&gt;%1 uses %2 which is in the &lt;a href=&apos;http://unlicense.org/&apos;&gt;public domain&lt;/a&gt;.</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message id="ff-about-sources-text">
-        <location filename="../qml/pages/AboutPage.qml" line="156"/>
-        <source>The sources of Vodman are available on &lt;a href=&apos;https://github.com/jgressmann/harbour-vodman&apos;&gt;GitHub&lt;/a&gt;.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="about-translations-german-value">
-        <location filename="../qml/pages/AboutPage.qml" line="184"/>
-        <source>German translator names</source>
-        <oldsource>names of translators</oldsource>
-        <translation>Jean Gressmann</translation>
-    </message>
-    <message id="about-translations-swedish-label">
-        <location filename="../qml/pages/AboutPage.qml" line="189"/>
-        <source>Swedish</source>
-        <oldsource>names of translators</oldsource>
-        <translation>瑞典语</translation>
-    </message>
-    <message id="about-translations-swedish-value">
-        <location filename="../qml/pages/AboutPage.qml" line="191"/>
-        <source>Swedish translator names</source>
-        <oldsource>names of translators</oldsource>
-        <translation>Åke Engelbrektson</translation>
-    </message>
-    <message id="about-translations-zh-cn-label">
-        <location filename="../qml/pages/AboutPage.qml" line="196"/>
-        <source>Chinese (People&apos;s Republic of China)</source>
-        <translation>汉语</translation>
-    </message>
-    <message id="about-translations-zh-cn-value">
-        <location filename="../qml/pages/AboutPage.qml" line="198"/>
-        <source>Chinese translator names</source>
-        <oldsource>names of translators</oldsource>
-        <translation>dashinfantry, Zichen Wang</translation>
     </message>
     <message id="cover-no-downloads">
         <location filename="../qml/cover/CoverPage.qml" line="56"/>
@@ -418,7 +336,7 @@
         <translation>下载开始</translation>
     </message>
     <message id="menu-item-about-vodman">
-        <location filename="../qml/pages/SettingsPage.qml" line="602"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="615"/>
         <source>About %1</source>
         <translation>关于 %1</translation>
     </message>
@@ -767,47 +685,66 @@
         <source>Choose</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="settings-ytdl-nightly">
+        <location filename="../qml/pages/SettingsPage.qml" line="508"/>
+        <source>%1 uses the daily builds of %2: sites change often, and fixes arrive there first.</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="settings-ytdl-downloading">
-        <location filename="../qml/pages/SettingsPage.qml" line="520"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="521"/>
         <source>Update is being downloaded</source>
         <oldsource>%1 is being downloaded</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message id="settings-ytdl-unavailable">
-        <location filename="../qml/pages/SettingsPage.qml" line="524"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="525"/>
         <source>Update is not available</source>
         <oldsource>%1 is not available</oldsource>
         <translation type="unfinished"></translation>
     </message>
+    <message id="settings-ytdl-checking">
+        <location filename="../qml/pages/SettingsPage.qml" line="529"/>
+        <source>Checking for an update…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-ytdl-installed-update">
+        <location filename="../qml/pages/SettingsPage.qml" line="533"/>
+        <source>%1 version %2 is installed, version %3 is available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-ytdl-current">
+        <location filename="../qml/pages/SettingsPage.qml" line="538"/>
+        <source>%1 version %2 is up to date.</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="settings-ytdl-version">
-        <location filename="../qml/pages/SettingsPage.qml" line="527"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="541"/>
         <source>%1 version %2</source>
         <translation>%1 版本 %2</translation>
     </message>
-    <message id="settings-ytdl-update-available">
-        <location filename="../qml/pages/SettingsPage.qml" line="539"/>
-        <source>%1 version %2 is available for update</source>
-        <oldsource>%1 version %1 is available for update</oldsource>
-        <translation>版本 %1 %2 可供更新</translation>
-    </message>
-    <message id="settings-ytdl-update">
+    <message id="settings-ytdl-update-to">
         <location filename="../qml/pages/SettingsPage.qml" line="550"/>
-        <source>Update</source>
-        <translation>更新 youtube-dl</translation>
+        <source>Update to %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="settings-ytdl-check">
+        <location filename="../qml/pages/SettingsPage.qml" line="552"/>
+        <source>Check for update</source>
+        <translation type="unfinished"></translation>
     </message>
     <message id="settings-ytdl-use-part-files-text">
-        <location filename="../qml/pages/SettingsPage.qml" line="562"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="563"/>
         <source>Use .part files</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="settings-ytdl-use-part-files-desc">
-        <location filename="../qml/pages/SettingsPage.qml" line="564"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="565"/>
         <source>Partial download files are used by default to keep track of download progress. With the setting off, video data is written directly to the target file. Some downloads will only succeed with this setting turned off.</source>
         <oldsource>Partial download files are used by default to keep track of download progress. With the setting off, output is written directly to the target file. Some downloads will only succeed with this setting turned off.</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message id="settings-page-header">
-        <location filename="../qml/pages/SettingsPage.qml" line="609"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="622"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>

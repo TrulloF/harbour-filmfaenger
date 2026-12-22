@@ -5,7 +5,7 @@
 
 Name:       harbour-filmfaenger
 Summary:    Video downloader (yt-dlp) for Sailfish OS
-Version:    0.3.2
+Version:    0.3.5
 Release:    1
 Group:      Applications/Multimedia
 License:    MIT
