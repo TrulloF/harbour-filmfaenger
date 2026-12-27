@@ -37,6 +37,7 @@ ApplicationWindow {
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
 
     allowedOrientations: defaultAllowedOrientations
+    _defaultPageOrientations: Orientation.All // pages are portrait only otherwise
     property bool _hasCheckedForYtdlUpdate: false
 
 
