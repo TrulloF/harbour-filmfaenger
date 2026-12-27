@@ -360,16 +360,6 @@
         <source>Stopping all downloads</source>
         <translation>‎Arrêt des téléchargements‎</translation>
     </message>
-    <message id="menu-item-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="965"/>
-        <source>Cancel all downloads and delete files</source>
-        <translation>‎Annuler les téléchargements et supprimer les fichiers‎</translation>
-    </message>
-    <message id="remorse-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="970"/>
-        <source>Purging all downloads</source>
-        <translation>‎Purge les téléchargements‎</translation>
-    </message>
     <message id="menu-item-download-from-clipboard">
         <location filename="../qml/pages/DownloadPage.qml" line="977"/>
         <source>Download from clipboard</source>
@@ -406,14 +396,6 @@
         <source>file %1</source>
         <translation>fichier %1</translation>
     </message>
-    <message id="download-item-cancel-and-delete" numerus="yes">
-        <location filename="../qml/pages/DownloadPage.qml" line="1219"/>
-        <source>Cancel and delete file</source>
-        <translation>
-            <numerusform>‎Annuler et supprimer le fichier</numerusform>
-            <numerusform>‎Annuler et supprimer les fichiers‎</numerusform>
-        </translation>
-    </message>
     <message id="cancel">
         <location filename="../qml/pages/DownloadPage.qml" line="1213"/>
         <source>Cancel</source>
@@ -448,11 +430,6 @@
         <location filename="../qml/pages/DownloadPage.qml" line="1250"/>
         <source>Pull down to start download using the URL in the clipboard</source>
         <translation>‎Tirez vers le bas pour commencer à téléchargement grâce au lien dans le presse-papiers‎</translation>
-    </message>
-    <message id="download-placeholder-hint-copy-url-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1254"/>
-        <source>Copy a URL to the clipboard then pull down to start the download</source>
-        <translation>‎Copiez un lien dans le presse-papiers, puis tirez vers le bas pour démarrer le téléchargement‎</translation>
     </message>
     <message id="settings-network-header">
         <location filename="../qml/pages/SettingsPage.qml" line="133"/>
@@ -808,6 +785,26 @@
         <location filename="../qml/pages/SelectVideosDialog.qml" line="364"/>
         <source>Show more</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message id="download-page-link-placeholder">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>Paste or type a link</source>
+        <translation>Collez ou saisissez un lien</translation>
+    </message>
+    <message id="download-page-link-invalid">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>This is not a web address</source>
+        <translation>Ce n’est pas une adresse web</translation>
+    </message>
+    <message id="download-page-link-label">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>Link to a video, playlist or channel</source>
+        <translation>Lien vers une vidéo, une playlist ou une chaîne</translation>
+    </message>
+    <message id="download-placeholder-hint-enter-link">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>Enter a link above or share one from the browser</source>
+        <translation>Saisissez un lien ci-dessus ou partagez-en un depuis le navigateur</translation>
     </message>
 </context>
 </TS>

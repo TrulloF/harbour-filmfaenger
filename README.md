@@ -10,6 +10,7 @@ Filmfänger is a fork of [Vodman](https://github.com/jgressmann/harbour-vodman) 
 - Cookies from the Sailfish Browser or a cookies.txt file.
 - Playlists and channels: choose the videos of a list, two downloads at a time.
 - Formats the phone decodes in hardware are preferred.
+- Link field on the main page, for links that are typed or pasted.
 - Share target: share a link from the browser to the app.
 - German translation, new icon, fixes for Sailfish OS 5.
 

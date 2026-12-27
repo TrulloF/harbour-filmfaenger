@@ -49,6 +49,7 @@ const QRegExp s_YTDLVideoNumberRegexp("^\\[download\\]\\s+Downloading (?:video|i
 const QRegExp s_YTDLDestinationRegexp("^\\[download\\]\\s+Destination:\\s+(.+)\\s*$");
 const QRegExp s_YTDLAlreadyDownloadedRegexp("^\\[download\\]\\s+(.+)\\s+has already been downloaded\\s*$");
 const QRegExp s_YTDLProgressRegexp("^\\[download\\]\\s+(\\d+(?:\\.\\d+)?)%\\s+");
+const QRegExp s_YTDLStreamFileRegexp("\\.f(?:\\d|hls|dash|http)[^.\\s/]*\\.[^./]+$");
 const QRegExp s_YTDLFileMergerRegexp("^\\[Merger\\] Merging formats into\\s+\"\([^\"]+)\"\\s*$");
 const QString s_Token = QLatin1String("token");
 const QString s_Type = QLatin1String("type");
@@ -124,7 +125,11 @@ void ParseYtdlOutput(QString& str, VMPlaylistDownloadData& downloadData, const Q
         auto capture = s_YTDLAlreadyDownloadedRegexp.cap(1);
         auto& fileDownload = downloadData.files[downloadData.currentFileIndex].data();
         fileDownload.filePath = capture;
-        fileDownload.fileArtifacts.insert(capture);
+        // a video from an earlier download must survive cancelling; only the
+        // single streams that wait for merging (name.f251.webm) are ours
+        if (s_YTDLStreamFileRegexp.indexIn(capture) != -1) {
+            fileDownload.fileArtifacts.insert(capture);
+        }
     } else if (s_YTDLFileMergerRegexp.indexIn(str) != -1) {
         auto capture = s_YTDLFileMergerRegexp.cap(1);
         auto& fileDownload = downloadData.files[downloadData.currentFileIndex].data();
@@ -412,7 +417,8 @@ VMYTDL::cancelFetchPlaylist(qint64 token, bool deleteFile) {
         process->kill();
 
         if (deleteFile) {
-            for (auto i = 0; i < data.files.size(); ++i) {
+            // the files before the current one are finished videos: they stay
+            for (auto i = data.currentFileIndex; i < data.files.size(); ++i) {
                 auto const& fileDownloadData = data.files[i].data();
                 for (auto const& filePath : fileDownloadData.fileArtifacts) {
                     removeArtifacts(filePath);

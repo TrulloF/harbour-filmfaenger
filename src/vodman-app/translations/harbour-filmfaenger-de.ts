@@ -350,16 +350,6 @@
         <source>Stopping all downloads</source>
         <translation>Beende alle Downloads</translation>
     </message>
-    <message id="menu-item-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="965"/>
-        <source>Cancel all downloads and delete files</source>
-        <translation>Alle Downloads abbrechen und Dateien löschen</translation>
-    </message>
-    <message id="remorse-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="970"/>
-        <source>Purging all downloads</source>
-        <translation>Beende alle Downloads</translation>
-    </message>
     <message id="menu-item-download-from-clipboard">
         <location filename="../qml/pages/DownloadPage.qml" line="977"/>
         <source>Download from clipboard</source>
@@ -390,14 +380,6 @@
         <location filename="../qml/pages/DownloadPage.qml" line="1150"/>
         <source>file %1</source>
         <translation>Datei %1</translation>
-    </message>
-    <message id="download-item-cancel-and-delete" numerus="yes">
-        <location filename="../qml/pages/DownloadPage.qml" line="1219"/>
-        <source>Cancel and delete file</source>
-        <translation>
-            <numerusform>Abbrechen und Datei löschen</numerusform>
-            <numerusform>Abbrechen und Dateien löschen</numerusform>
-        </translation>
     </message>
     <message id="cancel">
         <location filename="../qml/pages/DownloadPage.qml" line="1213"/>
@@ -433,11 +415,6 @@
         <location filename="../qml/pages/DownloadPage.qml" line="1250"/>
         <source>Pull down to start download using the URL in the clipboard</source>
         <translation>Zieh nach unten, um die URL in der Zwischenablage herunterzuladen.</translation>
-    </message>
-    <message id="download-placeholder-hint-copy-url-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1254"/>
-        <source>Copy a URL to the clipboard then pull down to start the download</source>
-        <translation>Kopiere eine Video URL in die Zwischenablage und zieh dann nach unten um den Download zu starten.</translation>
     </message>
     <message id="settings-network-header">
         <location filename="../qml/pages/SettingsPage.qml" line="133"/>
@@ -808,6 +785,26 @@
         <location filename="../qml/pages/DownloadPage.qml" line="997"/>
         <source>%1 more waiting</source>
         <translation>%1 weitere warten</translation>
+    </message>
+    <message id="download-page-link-placeholder">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>Paste or type a link</source>
+        <translation>Link einfügen oder eintippen</translation>
+    </message>
+    <message id="download-page-link-invalid">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>This is not a web address</source>
+        <translation>Das ist keine Webadresse</translation>
+    </message>
+    <message id="download-page-link-label">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>Link to a video, playlist or channel</source>
+        <translation>Link zu einem Video, einer Playlist oder einem Kanal</translation>
+    </message>
+    <message id="download-placeholder-hint-enter-link">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>Enter a link above or share one from the browser</source>
+        <translation>Gib oben einen Link ein oder teile ihn aus dem Browser.</translation>
     </message>
 </context>
 </TS>

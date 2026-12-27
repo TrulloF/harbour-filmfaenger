@@ -53,6 +53,19 @@ Page {
         })
     }
 
+    // from the link field: people leave out the "https://"
+    function _downloadTyped(text) {
+        var url = String(text).trim()
+        if (/^[\w-]+(\.[\w-]+)+([\/?#:]|$)/.test(url)) {
+            url = "https://" + url
+        }
+        if (!canStartDownload || !vodDownloadModel.isUrl(url)) {
+            return false
+        }
+        _download(url)
+        return true
+    }
+
     // Links that failed with HTTP 403 while cookies were on. YouTube refuses
     // the video data of a signed-in session without a PO token, so these are
     // retried once, and from then on fetched without cookies.
@@ -956,18 +969,7 @@ Page {
                       remorse.execute(
                           //% "Stopping all downloads"
                           qsTrId("remorse-cancel-all-downloads"),
-                          function() { cancelQueue(); vodDownloadModel.cancelDownloads(false) })
-                }
-            }
-
-            MenuItem {
-                //% "Cancel all downloads and delete files"
-                text: qsTrId("menu-item-cancel-all-downloads-delete")
-                visible: listView.count > 0 || page._queued > 0
-                onClicked: {
-                      remorse.execute(
-                          //% "Purging all downloads"
-                          qsTrId("remorse-cancel-all-downloads-delete"),
+                          // finished videos stay, unfinished files are removed
                           function() { cancelQueue(); vodDownloadModel.cancelDownloads(true) })
                 }
             }
@@ -990,17 +992,72 @@ Page {
             visible: YTDLDownloader.downloadStatus === YTDLDownloader.StatusDownloading || YTDLDownloader.downloadStatus === YTDLDownloader.StatusReady
             anchors.fill: parent
             model: vodDownloadModel
-            header: PageHeader {
-                //% "Downloads"
-                title: qsTrId("download-page-header")
-                //% "%1 more waiting"
-                description: page._queued > 0 ? qsTrId("download-page-queued").arg(page._queued) : ""
+            header: Column {
+                width: listView.width
 
-                BusyIndicator {
-                    running: YTDLDownloader.downloadStatus === YTDLDownloader.StatusDownloading || vodDownloadModel.metaDataDownloadsPending
-                    size: BusyIndicatorSize.Small
-                    x: Theme.horizontalPageMargin
-                    anchors.verticalCenter: parent.verticalCenter
+                PageHeader {
+                    //% "Downloads"
+                    title: qsTrId("download-page-header")
+                    //% "%1 more waiting"
+                    description: page._queued > 0 ? qsTrId("download-page-queued").arg(page._queued) : ""
+
+                    BusyIndicator {
+                        running: YTDLDownloader.downloadStatus === YTDLDownloader.StatusDownloading || vodDownloadModel.metaDataDownloadsPending
+                        size: BusyIndicatorSize.Small
+                        x: Theme.horizontalPageMargin
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+                }
+
+                TextField {
+                    id: linkField
+
+                    property bool rejected: false
+
+                    function submit() {
+                        if (page._downloadTyped(text)) {
+                            text = ""
+                            focus = false
+                        } else {
+                            rejected = true
+                        }
+                    }
+
+                    width: parent.width
+                    enabled: page.canStartDownload
+                    //% "Paste or type a link"
+                    placeholderText: qsTrId("download-page-link-placeholder")
+                    label: rejected
+                             //% "This is not a web address"
+                           ? qsTrId("download-page-link-invalid")
+                             //% "Link to a video, playlist or channel"
+                           : qsTrId("download-page-link-label")
+                    errorHighlight: rejected
+                    inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
+                    onTextChanged: rejected = false
+
+                    EnterKey.enabled: text.trim().length > 0
+                    EnterKey.iconSource: "image://theme/icon-m-enter-accept"
+                    EnterKey.onClicked: submit()
+
+                    // empty: take the link from the clipboard; else: start
+                    rightItem: IconButton {
+                        readonly property bool paste: linkField.text.length === 0
+
+                        width: icon.width + 2 * Theme.paddingMedium
+                        height: icon.height
+                        enabled: linkField.enabled && (!paste || page.clipBoardHasUrl)
+                        opacity: enabled || !paste ? 1.0 : 0.0
+                        icon.source: paste ? "image://theme/icon-m-clipboard" : "image://theme/icon-m-cloud-download"
+                        onClicked: {
+                            if (paste) {
+                                linkField.text = Clipboard.text.trim()
+                            } else {
+                                linkField.submit()
+                            }
+                        }
+                        Behavior on opacity { FadeAnimation { } }
+                    }
                 }
             }
 
@@ -1012,13 +1069,14 @@ Page {
                 ListView.onRemove: animateRemoval(listItem)
                 onClicked: openMenu() // a tap did nothing before
 
-                function cancelDownload(deleteFile) {
+                // finished videos stay, the unfinished file is removed
+                function cancelDownload() {
                     remorseAction(
                         //% "Stopping %1"
                         qsTrId("download-item-remorse-cancel").arg(download.data.playlist.title),
                         function() {
                             if (typeof(index) === "number") { // list item could have been removed
-                                vodDownloadModel.cancelDownload(index, deleteFile)
+                                vodDownloadModel.cancelDownload(index, true)
                             }
                         })
                 }
@@ -1211,13 +1269,7 @@ Page {
                         MenuItem {
                             //% "Cancel"
                             text: qsTrId("cancel")
-                            onClicked: cancelDownload(false)
-                        }
-
-                        MenuItem {
-                            //% "Cancel and delete file"
-                            text: qsTrId("download-item-cancel-and-delete", download.data.playlist.vods)
-                            onClicked: cancelDownload(true)
+                            onClicked: cancelDownload()
                         }
                     }
                 }
@@ -1225,6 +1277,9 @@ Page {
 
             ViewPlaceholder {
                 enabled: listView.count === 0
+                // in landscape the usual place is too high: below the link field
+                verticalOffset: Math.max(0, (listView.headerItem ? listView.headerItem.height : 0)
+                                            + Theme.paddingLarge - (page.height / 3 - height / 2))
                 text: {
                     if (vodDownloadModel.metaDataDownloadsPending) {
                         //% "Downloading VOD metadata"
@@ -1250,8 +1305,8 @@ Page {
                         return qsTrId("download-placeholder-hint-pull-down-to-start-download-from-clipboard")
                     }
 
-                    //% "Copy a URL to the clipboard then pull down to start the download"
-                    return qsTrId("download-placeholder-hint-copy-url-to-clipboard")
+                    //% "Enter a link above or share one from the browser"
+                    return qsTrId("download-placeholder-hint-enter-link")
                 }
             }
         }

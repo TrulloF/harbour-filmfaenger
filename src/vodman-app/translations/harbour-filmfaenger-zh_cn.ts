@@ -360,16 +360,6 @@
         <source>Stopping all downloads</source>
         <translation>停止所有的下载</translation>
     </message>
-    <message id="menu-item-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="965"/>
-        <source>Cancel all downloads and delete files</source>
-        <translation>取消所有的下载并删除文件</translation>
-    </message>
-    <message id="remorse-cancel-all-downloads-delete">
-        <location filename="../qml/pages/DownloadPage.qml" line="970"/>
-        <source>Purging all downloads</source>
-        <translation>清除所有的下载</translation>
-    </message>
     <message id="menu-item-download-from-clipboard">
         <location filename="../qml/pages/DownloadPage.qml" line="977"/>
         <source>Download from clipboard</source>
@@ -406,13 +396,6 @@
         <source>file %1</source>
         <translation>%1 文件</translation>
     </message>
-    <message id="download-item-cancel-and-delete" numerus="yes">
-        <location filename="../qml/pages/DownloadPage.qml" line="1219"/>
-        <source>Cancel and delete file</source>
-        <translation>
-            <numerusform>取消并删除文件</numerusform>
-        </translation>
-    </message>
     <message id="cancel">
         <location filename="../qml/pages/DownloadPage.qml" line="1213"/>
         <source>Cancel</source>
@@ -447,11 +430,6 @@
         <location filename="../qml/pages/DownloadPage.qml" line="1250"/>
         <source>Pull down to start download using the URL in the clipboard</source>
         <translation>下拉以开始下载剪切板中的网址</translation>
-    </message>
-    <message id="download-placeholder-hint-copy-url-to-clipboard">
-        <location filename="../qml/pages/DownloadPage.qml" line="1254"/>
-        <source>Copy a URL to the clipboard then pull down to start the download</source>
-        <translation>复制一个网址到剪切板然后下拉以开始下载</translation>
     </message>
     <message id="settings-network-header">
         <location filename="../qml/pages/SettingsPage.qml" line="133"/>
@@ -807,6 +785,26 @@
         <location filename="../qml/pages/SelectVideosDialog.qml" line="364"/>
         <source>Show more</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message id="download-page-link-placeholder">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>Paste or type a link</source>
+        <translation>粘贴或输入链接</translation>
+    </message>
+    <message id="download-page-link-invalid">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>This is not a web address</source>
+        <translation>这不是网址</translation>
+    </message>
+    <message id="download-page-link-label">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>Link to a video, playlist or channel</source>
+        <translation>视频、播放列表或频道的链接</translation>
+    </message>
+    <message id="download-placeholder-hint-enter-link">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>Enter a link above or share one from the browser</source>
+        <translation>在上方输入链接，或从浏览器分享链接</translation>
     </message>
 </context>
 </TS>
