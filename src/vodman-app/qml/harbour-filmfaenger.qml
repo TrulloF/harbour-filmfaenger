@@ -85,6 +85,13 @@ ApplicationWindow {
         defaultValue: true
     }
 
+    // downloads that run at the same time, the others wait (see DownloadPage)
+    ConfigValue {
+        id: settingParallelDownloads
+        key: "/downloads/parallel"
+        defaultValue: 2
+    }
+
     ConfigValue {
         id: debugApp
         key: "/debug"

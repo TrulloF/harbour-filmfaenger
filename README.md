@@ -8,7 +8,8 @@ Filmfänger is a fork of [Vodman](https://github.com/jgressmann/harbour-vodman) 
 - Separate video and audio streams are merged with the system ffmpeg (`ffmpeg-tools`).
 - Optional [Deno](https://deno.com) download for YouTube's JavaScript challenges, which makes all formats available.
 - Cookies from the Sailfish Browser or a cookies.txt file.
-- Playlists and channels: choose the videos of a list, two downloads at a time.
+- Playlists and channels: choose the videos of a list.
+- Download queue for links and lists; the number of parallel downloads is in the settings (default 2).
 - Formats the phone decodes in hardware are preferred.
 - Link field on the main page, for links that are typed or pasted.
 - Share target: share a link from the browser to the app.

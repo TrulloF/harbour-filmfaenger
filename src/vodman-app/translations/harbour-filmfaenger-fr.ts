@@ -806,5 +806,20 @@
         <source>Enter a link above or share one from the browser</source>
         <translation>Saisissez un lien ci-dessus ou partagez-en un depuis le navigateur</translation>
     </message>
+    <message id="settings-parallel-downloads-label">
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Parallel downloads</source>
+        <translation>Téléchargements simultanés</translation>
+    </message>
+    <message id="settings-parallel-downloads-desc">
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Further links and videos from playlists wait until one is finished.</source>
+        <translation>Les autres liens et vidéos de playlists attendent la fin d&apos;un téléchargement.</translation>
+    </message>
+    <message id="download-item-waiting">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>Waiting</source>
+        <translation>En attente</translation>
+    </message>
 </context>
 </TS>

@@ -161,6 +161,25 @@ Page {
             }
         }
 
+        ComboBox {
+            width: parent.width
+            //% "Parallel downloads"
+            label: qsTrId("settings-parallel-downloads-label")
+            //% "Further links and videos from playlists wait until one is finished."
+            description: qsTrId("settings-parallel-downloads-desc")
+            menu: ContextMenu {
+                MenuItem { text: "1" }
+                MenuItem { text: "2" }
+                MenuItem { text: "3" }
+                MenuItem { text: "4" }
+                MenuItem { text: "5" }
+            }
+
+            Component.onCompleted: currentIndex = Math.max(1, Math.min(5, settingParallelDownloads.value)) - 1
+
+            onCurrentIndexChanged: settingParallelDownloads.value = currentIndex + 1
+        }
+
         SectionHeader {
             //% "Format"
             text: qsTrId("format-label")

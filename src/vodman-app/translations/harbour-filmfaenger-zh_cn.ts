@@ -806,5 +806,20 @@
         <source>Enter a link above or share one from the browser</source>
         <translation>在上方输入链接，或从浏览器分享链接</translation>
     </message>
+    <message id="settings-parallel-downloads-label">
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Parallel downloads</source>
+        <translation>同时下载数</translation>
+    </message>
+    <message id="settings-parallel-downloads-desc">
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Further links and videos from playlists wait until one is finished.</source>
+        <translation>其他链接和播放列表中的视频会等待前面的下载完成。</translation>
+    </message>
+    <message id="download-item-waiting">
+        <location filename="../qml/pages/DownloadPage.qml"/>
+        <source>Waiting</source>
+        <translation>等待中</translation>
+    </message>
 </context>
 </TS>

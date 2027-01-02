@@ -124,12 +124,16 @@ Page {
         onPendingChanged: page._startSharedDownloads()
     }
 
-    // Playlists and channels: the user chooses in SelectVideosDialog, the
-    // chosen videos wait in _queue and are downloaded two at a time.
-    readonly property int _parallelDownloads: 2
+    // Every download waits in _queue for its turn: single links (once their
+    // metadata is there and the format is chosen), and the videos chosen from
+    // a playlist or channel in SelectVideosDialog. Single ones report
+    // themselves, those of a list ("batch") are reported together at the end.
+    readonly property int _parallelDownloads: Math.max(1, Math.min(5, settingParallelDownloads.value))
     property var _queue: []
     property int _queued: 0         // length of _queue, for bindings
-    property var _active: ({})      // address -> title of the running ones
+    property var _waiting: []       // the next ones of _queue, for the list
+    readonly property int _maxWaitingRows: 20
+    property var _active: ({})      // address -> { title, single } of the running ones
     property var _batch: ({ "done": 0, "failed": [], "skipped": 0 })
     property var _pendingLists: []  // lists whose dialog could not be opened yet
 
@@ -204,27 +208,47 @@ Page {
         var res = _findBestFormat(null, formatId)
         var queue = _queue
         for (var i = 0; i < downloads.length; ++i) {
-            var url = downloads[i].webPageUrl
-            var known = !!_active[url]
-            for (var j = 0; j < queue.length && !known; ++j) {
-                known = queue[j].playlist.webPageUrl === url
-            }
-            if (!known) {
+            if (!_isKnown(downloads[i].webPageUrl)) {
                 queue.push({ "playlist": downloads[i], "search": _sortOptions(res[0]),
-                             "path": _targetPath(folder), "displayFormat": res[1] })
+                             "path": _targetPath(folder), "displayFormat": res[1], "single": false })
             }
         }
+        _setQueue(queue)
+    }
+
+    // running or waiting
+    function _isKnown(url) {
+        return !!_active[url] || _queue.some(function(entry) { return entry.playlist.webPageUrl === url })
+    }
+
+    function _setQueue(queue) {
         _queue = queue
         _queued = queue.length
+        _waiting = queue.slice(0, _maxWaitingRows).map(function(entry) {
+            return { "title": entry.playlist.title, "url": entry.playlist.webPageUrl }
+        })
         queueTimer.restart()
     }
 
-    function cancelQueue() {
-        _batch.skipped += _queue.length
-        _queue = []
-        _queued = 0
-        queueTimer.restart()
+    // takes the waiting downloads for which drop(entry) is true out of the queue
+    function _dropQueued(drop) {
+        var batch = _batch
+        _setQueue(_queue.filter(function(entry) {
+            if (!drop(entry)) {
+                return true
+            }
+            if (!entry.single) {
+                batch.skipped += 1
+            }
+            return false
+        }))
     }
+
+    function cancelQueue() {
+        _dropQueued(function() { return true })
+    }
+
+    on_ParallelDownloadsChanged: queueTimer.restart()
 
     // started from a timer, not from inside the model's signals
     Timer {
@@ -233,13 +257,15 @@ Page {
         onTriggered: {
             while (page._queue.length > 0
                    && Object.keys(page._active).length < page._parallelDownloads) {
-                var next = page._queue.shift()
-                page._queued = page._queue.length
-                page._active[next.playlist.webPageUrl] = next.playlist.title
+                var next = page._queue[0]
+                page._active[next.playlist.webPageUrl] = { "title": next.playlist.title, "single": next.single }
+                page._setQueue(page._queue.slice(1))
                 page._startPlaylistDownload(vodDownloadModel.newToken(), next.playlist,
                                             next.search, next.path, next.displayFormat)
             }
-            if (page._queue.length === 0 && Object.keys(page._active).length === 0) {
+            var active = page._active
+            if (!page._queue.some(function(entry) { return !entry.single })
+                    && !Object.keys(active).some(function(url) { return !active[url].single })) {
                 page._finishBatch()
             }
         }
@@ -480,7 +506,13 @@ Page {
     }
 
     function _metaDataDownloadSucceededEx(token, playlist, search, displayFormat) {
-        _startPlaylistDownload(token, playlist, _sortOptions(search), _targetPath(""), displayFormat)
+        var url = playlist.webPageUrl
+        if (_isKnown(url)) {
+            _notifyAlreadyDownloading(url, "")
+            return
+        }
+        _setQueue(_queue.concat([{ "playlist": playlist, "search": _sortOptions(search),
+                                   "path": _targetPath(""), "displayFormat": displayFormat, "single": true }]))
     }
 
     // yt-dlp output template; folder: title of a list, or ""
@@ -535,6 +567,13 @@ Page {
         })
     }
 
+    function _notifyAlreadyDownloading(url, filePath) {
+        //% "Already downloading %1"
+        transientNotification.previewSummary = transientNotification.summary = qsTrId("error-already-downloading").arg(url)
+        transientNotification.previewBody = errorNotification.previewBody = filePath
+        transientNotification.publish()
+    }
+
     function downloadFailed(url, error, filePath) {
         console.debug("url=" + url + ", error=" + error, ", path=" + filePath)
         if (error === VM.VM_ErrorAccess && settingCookieSource.value !== 0 && !_noCookieUrls[url]) {
@@ -547,23 +586,26 @@ Page {
             return
         }
         _subListGone(url)
-        if (_active[url] !== undefined) {
+        var active = _active[url]
+        if (active) {
+            delete _active[url]
+            queueTimer.restart()
+        }
+        if (active && !active.single) {
             // one of the videos chosen from a list: reported together at the end
             if (error === VM.VM_ErrorCanceled) {
                 _batch.skipped += 1
             } else {
-                _batch.failed.push(_active[url])
+                _batch.failed.push(active.title)
             }
-            delete _active[url]
-            queueTimer.restart()
             switch (error) {
             case VM.VM_ErrorNetworkDown:
             case VM.VM_ErrorTemporaryFailureNameResolution:
             case VM.VM_ErrorNoSpaceLeftOnDevice:
             case VM.VM_ErrorTooManyRequests:
             case VM.VM_ErrorNoYoutubeDl:
-                // the others would fail as well; say why
-                cancelQueue()
+                // the others of the list would fail as well; say why
+                _dropQueued(function(entry) { return !entry.single })
                 break
             default:
                 return
@@ -625,10 +667,7 @@ Page {
                     qsTrId("error-no-space")
             break
         case VM.VM_ErrorAlreadyDownloading:
-            //% "Already downloading %1"
-            transientNotification.previewSummary = transientNotification.summary = qsTrId("error-already-downloading").arg(url)
-            transientNotification.previewBody = errorNotification.previewBody = filePath
-            transientNotification.publish()
+            _notifyAlreadyDownloading(url, filePath)
             return
         case VM.VM_ErrorContentGone:
             //% "Video gone"
@@ -685,10 +724,13 @@ Page {
     function downloadSucceeded(download) {
         console.debug("download=" + download)
         var url = download.playlist.webPageUrl
-        if (_active[url] !== undefined) {
+        var active = _active[url]
+        if (active) {
             delete _active[url]
-            _batch.done += download.playlist.vods
             queueTimer.restart()
+        }
+        if (active && !active.single) {
+            _batch.done += download.playlist.vods
             return
         }
         successNotification.body = download.playlist.title
@@ -992,6 +1034,39 @@ Page {
             visible: YTDLDownloader.downloadStatus === YTDLDownloader.StatusDownloading || YTDLDownloader.downloadStatus === YTDLDownloader.StatusReady
             anchors.fill: parent
             model: vodDownloadModel
+
+            // When rows disappear, ListView can leave the header too far down:
+            // at the top, stay there. In an empty list the header moves to its
+            // place only when its height changes (_nudge).
+            property int _nudge: 0
+            property bool keepTop: true
+            onMovementEnded: keepTop = contentY - headerItem.y < Theme.paddingLarge
+            onOriginYChanged: if (keepTop) keepTopTimer.restart()
+            onContentHeightChanged: if (keepTop) keepTopTimer.restart()
+            onCountChanged: {
+                if (count === 0) emptyTimer.restart()
+                if (keepTop) keepTopTimer.restart()
+            }
+            Timer {
+                id: keepTopTimer
+                interval: 0
+                onTriggered: if (!listView.moving) listView.contentY = listView.headerItem.y
+            }
+            Timer {
+                id: emptyTimer
+                interval: 400 // the last row fades out, or the next download starts
+                onTriggered: {
+                    if (listView.count > 0 || page._queued > 0) {
+                        return
+                    }
+                    listView.keepTop = true
+                    if (Math.abs(listView.headerItem.y + listView.headerItem.height) > 1) {
+                        listView._nudge = 1 - listView._nudge
+                    }
+                    keepTopTimer.restart()
+                }
+            }
+
             header: Column {
                 width: listView.width
 
@@ -1053,6 +1128,56 @@ Page {
                                 linkField.text = Clipboard.text.trim()
                             } else {
                                 linkField.submit()
+                            }
+                        }
+                    }
+                }
+
+                Item { width: 1; height: listView._nudge }
+            }
+
+            // the next downloads in the queue; the header has the number of all
+            footer: Column {
+                width: listView.width
+
+                Repeater {
+                    model: page._waiting
+
+                    ListItem {
+                        id: waitingItem
+                        contentHeight: Theme.itemSizeMedium
+                        onClicked: openMenu()
+                        menu: Component {
+                            ContextMenu {
+                                MenuItem {
+                                    text: qsTrId("cancel")
+                                    onClicked: {
+                                        var url = modelData.url
+                                        page._dropQueued(function(entry) { return entry.playlist.webPageUrl === url })
+                                    }
+                                }
+                            }
+                        }
+
+                        Column {
+                            x: Theme.horizontalPageMargin
+                            width: parent.width - 2 * x
+                            anchors.verticalCenter: parent.verticalCenter
+
+                            Label {
+                                width: parent.width
+                                text: modelData.title
+                                font.pixelSize: Theme.fontSizeSmall
+                                color: waitingItem.highlighted ? Theme.highlightColor : Theme.primaryColor
+                                truncationMode: TruncationMode.Fade
+                            }
+
+                            Label {
+                                width: parent.width
+                                //% "Waiting"
+                                text: qsTrId("download-item-waiting")
+                                font.pixelSize: Theme.fontSizeTiny
+                                color: Theme.secondaryHighlightColor
                             }
                         }
                     }
@@ -1274,7 +1399,7 @@ Page {
             }
 
             ViewPlaceholder {
-                enabled: listView.count === 0
+                enabled: listView.count === 0 && page._queued === 0
                 // in landscape the usual place is too high: below the link field
                 verticalOffset: Math.max(0, (listView.headerItem ? listView.headerItem.height : 0)
                                             + Theme.paddingLarge - (page.height / 3 - height / 2))
