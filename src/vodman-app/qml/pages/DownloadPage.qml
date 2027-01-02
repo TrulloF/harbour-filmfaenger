@@ -1040,14 +1040,13 @@ Page {
                     EnterKey.iconSource: "image://theme/icon-m-enter-accept"
                     EnterKey.onClicked: submit()
 
-                    // empty: take the link from the clipboard; else: start
+                    // empty: take the link from the clipboard (dimmed without one); else: start
                     rightItem: IconButton {
                         readonly property bool paste: linkField.text.length === 0
 
                         width: icon.width + 2 * Theme.paddingMedium
                         height: icon.height
                         enabled: linkField.enabled && (!paste || page.clipBoardHasUrl)
-                        opacity: enabled || !paste ? 1.0 : 0.0
                         icon.source: paste ? "image://theme/icon-m-clipboard" : "image://theme/icon-m-cloud-download"
                         onClicked: {
                             if (paste) {
@@ -1056,7 +1055,6 @@ Page {
                                 linkField.submit()
                             }
                         }
-                        Behavior on opacity { FadeAnimation { } }
                     }
                 }
             }
